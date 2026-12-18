@@ -1,4 +1,4 @@
-# [SEO Directory Submit](https://github.com/xwzhong/seo-directory-submit)
+<h1 align="center"><a href="https://github.com/xwzhong/seo-directory-submit">SEO Directory Submit</a></h1>
 
 <p align="center">
   <a href="../../README.md">🇺🇸&nbsp;English</a> | <a href="../../README.zh-CN.md">🇨🇳&nbsp;简体中文</a> | <a href="README.zh-Hant.md">🇭🇰&nbsp;繁體中文</a> | <a href="README.ja.md">🇯🇵&nbsp;日本語</a> | <a href="README.es.md">🇪🇸&nbsp;Español</a> | <a href="README.de.md">🇩🇪&nbsp;Deutsch</a><br>
@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="../../skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-62-087F71" alt="Diretórios"></a>
-  <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/v1.0.0-preview-4C6380" alt="Versão"></a>
+  <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.1-4C6380" alt="Versão"></a>
   <a href="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml"><img src="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg" alt="Testes"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="Licença"></a>
 </p>
@@ -36,7 +36,7 @@ Envie example.com para diretórios de sites gratuitos.
 
 [Codex, Claude Code e Cursor](../../docs/guide.md#installation) · [ZIP para WorkBuddy](../../docs/guide.md#workbuddy) · [Outros agentes (guia em inglês)](../../docs/guide.md#agent-support)
 
-> **Versão preliminar** · A instalação nos clientes e os envios reais ainda precisam de validação. O agente precisa de acesso ao terminal e à rede. Os formulários também exigem um navegador.
+> **Requisitos** · O agente precisa de acesso ao terminal e à rede. Os formulários também exigem um navegador.
 
 ## O que você recebe
 

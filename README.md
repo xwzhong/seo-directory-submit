@@ -1,4 +1,4 @@
-# [SEO Directory Submit](https://github.com/xwzhong/seo-directory-submit)
+<h1 align="center"><a href="https://github.com/xwzhong/seo-directory-submit">SEO Directory Submit</a></h1>
 
 <p align="center">
   <strong>🇺🇸&nbsp;English</strong> | <a href="README.zh-CN.md">🇨🇳&nbsp;简体中文</a> | <a href="docs/i18n/README.zh-Hant.md">🇭🇰&nbsp;繁體中文</a> | <a href="docs/i18n/README.ja.md">🇯🇵&nbsp;日本語</a> | <a href="docs/i18n/README.es.md">🇪🇸&nbsp;Español</a> | <a href="docs/i18n/README.de.md">🇩🇪&nbsp;Deutsch</a><br>
@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-62-087F71" alt="Directories"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/v1.0.0-preview-4C6380" alt="Version"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.1-4C6380" alt="Version"></a>
   <a href="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml"><img src="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg" alt="Tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="License"></a>
 </p>
@@ -32,11 +32,11 @@ In your agent, replace `example.com` with a domain you’re authorized to promot
 Submit example.com to free website directories.
 ```
 
-**Prefer to look first?** Ask “Which directories fit example.com? Preview only.” The agent reads your homepage without submitting anything.
+**Prefer to look first?** Ask “Show me which directories fit example.com without submitting.” The agent reads your homepage without submitting anything.
 
 [Codex, Claude Code & Cursor](docs/guide.md#installation) · [WorkBuddy ZIP](docs/guide.md#workbuddy) · [Other agents](docs/guide.md#agent-support)
 
-> **Preview status** · Client installation and live submission testing are pending. Your agent needs shell and network access. Web forms also need browser access.
+> **Requirements** · Your agent needs shell and network access. Web forms also need browser access.
 
 ## What you get back
 

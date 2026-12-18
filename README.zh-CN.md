@@ -1,4 +1,4 @@
-# [SEO Directory Submit](https://github.com/xwzhong/seo-directory-submit)
+<h1 align="center"><a href="https://github.com/xwzhong/seo-directory-submit">SEO Directory Submit</a></h1>
 
 <p align="center">
   <a href="README.md">🇺🇸&nbsp;English</a> | <strong>🇨🇳&nbsp;简体中文</strong> | <a href="docs/i18n/README.zh-Hant.md">🇭🇰&nbsp;繁體中文</a> | <a href="docs/i18n/README.ja.md">🇯🇵&nbsp;日本語</a> | <a href="docs/i18n/README.es.md">🇪🇸&nbsp;Español</a> | <a href="docs/i18n/README.de.md">🇩🇪&nbsp;Deutsch</a><br>
@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-62-087F71" alt="目录数量"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/v1.0.0-preview-4C6380" alt="版本"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.1-4C6380" alt="版本"></a>
   <a href="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml"><img src="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg" alt="测试"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="许可证"></a>
 </p>
@@ -32,11 +32,11 @@ npx skills add xwzhong/seo-directory-submit -g
 提交 example.com 到导航网站
 ```
 
-**想先看看能投哪些？** 说“预览 example.com 适合哪些导航站，先不投稿”。智能体读取网站首页并匹配目录，不会发出投稿。
+**想先看看能投哪些？** 说“看看 example.com 适合哪些导航站，先不投稿”。智能体读取网站首页并匹配目录，不会发出投稿。
 
 [Codex、Claude Code 和 Cursor](docs/guide.zh-CN.md#安装) · [WorkBuddy 技能包](docs/guide.zh-CN.md#workbuddy) · [其他客户端](docs/guide.zh-CN.md#客户端支持)
 
-> **开发预览版** · 客户端安装和真实投稿仍待验收。智能体需要运行命令和联网的权限，网页投稿还需要浏览器。
+> **运行条件** · 智能体需要运行命令和联网的权限，网页投稿还需要浏览器。
 
 ## 投完能看到什么？
 

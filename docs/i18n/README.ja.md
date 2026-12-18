@@ -1,4 +1,4 @@
-# [SEO Directory Submit](https://github.com/xwzhong/seo-directory-submit)
+<h1 align="center"><a href="https://github.com/xwzhong/seo-directory-submit">SEO Directory Submit</a></h1>
 
 <p align="center">
   <a href="../../README.md">🇺🇸&nbsp;English</a> | <a href="../../README.zh-CN.md">🇨🇳&nbsp;简体中文</a> | <a href="README.zh-Hant.md">🇭🇰&nbsp;繁體中文</a> | <strong>🇯🇵&nbsp;日本語</strong> | <a href="README.es.md">🇪🇸&nbsp;Español</a> | <a href="README.de.md">🇩🇪&nbsp;Deutsch</a><br>
@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="../../skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-62-087F71" alt="ディレクトリ"></a>
-  <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/v1.0.0-preview-4C6380" alt="バージョン"></a>
+  <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.1-4C6380" alt="バージョン"></a>
   <a href="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml"><img src="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg" alt="テスト"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="ライセンス"></a>
 </p>
@@ -36,7 +36,7 @@ example.com を無料のウェブディレクトリに登録申請して。
 
 [Codex、Claude Code、Cursor](../../docs/guide.md#installation) · [WorkBuddy 用 ZIP](../../docs/guide.md#workbuddy) · [その他のエージェント（英語）](../../docs/guide.md#agent-support)
 
-> **プレビュー版** · 各クライアントへのインストールと実際の申請は検証前です。コマンドの実行とネットワーク接続が必要です。フォームの操作にはブラウザも使用します。
+> **動作要件** · コマンドの実行とネットワーク接続が必要です。フォームの操作にはブラウザも使用します。
 
 ## 結果の見方
 

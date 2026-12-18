@@ -1,4 +1,4 @@
-# [SEO Directory Submit](https://github.com/xwzhong/seo-directory-submit)
+<h1 align="center"><a href="https://github.com/xwzhong/seo-directory-submit">SEO Directory Submit</a></h1>
 
 <p align="center">
   <a href="../../README.md">🇺🇸&nbsp;English</a> | <a href="../../README.zh-CN.md">🇨🇳&nbsp;简体中文</a> | <strong>🇭🇰&nbsp;繁體中文</strong> | <a href="README.ja.md">🇯🇵&nbsp;日本語</a> | <a href="README.es.md">🇪🇸&nbsp;Español</a> | <a href="README.de.md">🇩🇪&nbsp;Deutsch</a><br>
@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="../../skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-62-087F71" alt="目錄數量"></a>
-  <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/v1.0.0-preview-4C6380" alt="版本"></a>
+  <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.1-4C6380" alt="版本"></a>
   <a href="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml"><img src="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg" alt="測試"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="授權條款"></a>
 </p>
@@ -36,7 +36,7 @@ npx skills add xwzhong/seo-directory-submit -g
 
 [Codex、Claude Code 和 Cursor](../../docs/guide.zh-CN.md#安装) · [WorkBuddy 技能套件](../../docs/guide.zh-CN.md#workbuddy) · [其他用戶端（簡體中文指南）](../../docs/guide.zh-CN.md#客户端支持)
 
-> **開發預覽版** · 仍待驗證各用戶端的安裝和實際提交。助理需要執行命令和連線至網絡的權限，網頁表單還需要瀏覽器。
+> **執行條件** · 助理需要執行命令和連線至網絡的權限，網頁表單還需要瀏覽器。
 
 ## 提交後會看到甚麼？
 

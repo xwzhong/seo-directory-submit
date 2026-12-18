@@ -31,7 +31,7 @@ npx skills add xwzhong/seo-directory-submit -g
 ### WorkBuddy
 
 1. 在仓库根目录使用 Python 3.10 或更高版本运行 `python scripts/package.py`。
-2. 在 `dist/` 目录中找到 `seo-directory-submit-v1.0.0.zip` 和对应的 `.sha256` 校验文件。导入前核对摘要，并确认压缩包根目录有 `SKILL.md`。从 GitHub 下载的整个仓库 ZIP 需要先解压，再运行上一步的打包命令。
+2. 在 `dist/` 目录中找到 `seo-directory-submit-v1.0.1.zip` 和对应的 `.sha256` 校验文件。导入前核对摘要，并确认压缩包根目录有 `SKILL.md`。从 GitHub 下载的整个仓库 ZIP 需要先解压，再运行上一步的打包命令。
 3. 在 WorkBuddy 中进入 **技能 → 添加技能 → 上传技能**，选择生成的技能包。详见 [WorkBuddy 官方上传说明](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)。
 
 ### 手动复制

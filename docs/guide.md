@@ -31,7 +31,7 @@ For a local checkout, run `npx skills add . -g` in the repository root.
 ### WorkBuddy
 
 1. From a checkout of this repository, run `python scripts/package.py` with Python 3.10 or later.
-2. Find `dist/seo-directory-submit-v1.0.0.zip` and its `.sha256` file. Check the digest before importing. The skill ZIP has `SKILL.md` at its root. GitHub’s repository ZIP contains the full project and needs the build step.
+2. Find `dist/seo-directory-submit-v1.0.1.zip` and its `.sha256` file. Check the digest before importing. The skill ZIP has `SKILL.md` at its root. GitHub’s repository ZIP contains the full project and needs the build step.
 3. In WorkBuddy, open **技能 → 添加技能 → 上传技能** and select the skill ZIP. See [WorkBuddy’s upload guide](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market).
 
 ### Manual copy
