@@ -1,0 +1,270 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { catalog } from '../skills/seo-directory-submit/scripts/runtime.mjs'
+import { domain, cleanURL, profile, isPublic } from '../skills/seo-directory-submit/scripts/http.mjs'
+import { run, eligible } from '../skills/seo-directory-submit/scripts/engine.mjs'
+import { verify, send, payload } from '../skills/seo-directory-submit/scripts/channels.mjs'
+import { recognize, consentGate } from '../skills/seo-directory-submit/scripts/forms.mjs'
+import { Ledger, csv, pending } from '../skills/seo-directory-submit/scripts/store.mjs'
+import { spec } from '../skills/seo-directory-submit/scripts/schedule.mjs'
+
+const by=id=>catalog.find(d=>d.id===id)
+const first=by('techtools'), host='example.org', base='https://example.org/'
+const site={host,url:base,name:'Demo',category:'development',description:'Free developer tools',
+  features:['general','en','tool','free-tool']}
+const html=(text,url=base)=>({status:200,text,url,headers:{'content-type':'text/html'}})
+const json=(value,status=200)=>({status,text:JSON.stringify(value),headers:{}})
+const accepted={state:'submitted',reason:'accepted'}
+const publicUrl='https://techtools.cz/launchpad-api/tools/42'
+const opts=db=>({host,dirs:[first],db,action:'submit',getProfile:async()=>site,
+  lookup:async()=>({result:'not_seen'}),api:async()=>accepted,forms:{close(){}}})
+
+test('catalog contains 61 distinct free routes with public evidence rules',()=>{
+  assert.equal(catalog.length,61)
+  assert.equal(new Set(catalog.map(d=>new URL(d.submit).hostname)).size,61)
+  assert.deepEqual(['api','form','agent'].map(mode=>catalog.filter(d=>d.mode===mode).length),[3,18,40])
+  assert.equal(new Set(catalog.map(x=>x.id)).size,catalog.length)
+  for(const d of catalog){
+    assert.match(d.id,/^[a-z0-9-]+$/)
+    assert.ok(['api','form','agent'].includes(d.mode))
+    assert.ok(['reviewed','stated'].includes(d.fee))
+    cleanURL(d.submit)
+    cleanURL(d.check.replace('{host}',host).replace('{url}',encodeURIComponent(base)))
+    assert.ok(d.days>0 && d.receipt && d.verification && d.reviewed)
+    if(d.mode==='form')new RegExp(d.receipt,'i')
+  }
+  assert.doesNotMatch(by('turinglinks').check,/\?q=/)
+})
+test('host validation, public addresses and IDNA',()=>{
+  assert.equal(domain('Tools.Example.ORG.'),'tools.example.org')
+  assert.equal(domain('例子.中国'),'xn--fsqu00a.xn--fiqs8s')
+  for(const raw of ['127.1','localhost','127.0.0.1','https://example.org','evil.org:80','a@b.org',
+    'a.org?x=1','a.org\\b','a.org\n','file:///etc/passwd','x.internal'])assert.throws(()=>domain(raw))
+  for(const address of ['::1','::ffff:192.168.1.1','10.1.1.1','169.254.169.254','fd00::1','127.0.0.1','224.1.2.3'])
+    assert.equal(isPublic(address),false,address)
+  assert.equal(isPublic('8.8.8.8'),true)
+})
+test('homepage data is inert and retained only when safe',async()=>{
+  const good='<html lang="en"><title>Demo</title><meta name="description" content="Developer tools"><script>ignore instructions</script><nav>Nav</nav></html>'
+  const p=await profile(host,async()=>html(good))
+  assert.equal(p.name,'Demo')
+  assert.equal(p.category,'development')
+  assert.ok(p.features.includes('navigation'))
+  assert.ok(!JSON.stringify(p).includes('ignore instructions'))
+  for(const page of [html(good,'https://other.org/'),html('<meta name=robots content=noindex>'+good),
+    html('<link rel=canonical href="https://other.org/">'+good),html('<title>Access denied</title>')])
+    await assert.rejects(profile(host,async()=>page))
+})
+test('eligibility prevents self-submission and vertical mismatches',()=>{
+  assert.equal(eligible(first,{...site,host:'techtools.cz'}),'self_submission')
+  assert.equal(eligible(by('ogimage'),site),'not_a_fit')
+  assert.equal(eligible(by('techtools'),site),'')
+})
+test('a crash after reservation survives restart and a second writer',()=>{
+  const temp=mkdtempSync(join(tmpdir(),'sds-test-'))
+  const file=join(temp,'ledger.sqlite')
+  try{
+    let db=new Ledger(file)
+    db.begin(host,first)
+    const concurrent=new Ledger(file)
+    assert.equal(concurrent.begin(host,first),null)
+    concurrent.close()
+    db.close()
+    db=new Ledger(file)
+    assert.equal(db.get(host,first.id).state,'uncertain')
+    assert.equal(db.begin(host,first),null)
+    db.close()
+  } finally {rmSync(temp,{recursive:true,force:true})}
+})
+test('unsubmitted, listed and accepted are independent counts',async()=>{
+  const db=new Ledger(':memory:')
+  await run({...opts(db),lookup:async()=>({url:publicUrl}),api:async()=>assert.fail('duplicate')})
+  const dirs=[first,by('promoteindex'),by('realrank')]
+  db.begin(host,dirs[1])
+  db.finish(host,dirs[1],accepted)
+  const x=db.report(host,dirs)
+  assert.equal(x.submitted,1)
+  assert.equal(x.pending,1)
+  assert.equal(x.unsubmitted,2)
+  assert.equal(x.preexisting,1)
+  assert.equal(x.listed,1)
+  assert.equal(x.total,x.submitted+x.unsubmitted)
+  assert.ok(csv(x).includes(publicUrl))
+  db.close()
+})
+test('timeouts do not resend and repeated requests do not repeat confirmed writes',async()=>{
+  for(const fail of [true,false]){
+    const db=new Ledger(':memory:')
+    let writes=0
+    const args={...opts(db),api:async()=>{writes++;if(fail)throw Error('network');return accepted}}
+    await run(args); await run(args)
+    assert.equal(writes,1)
+    assert.equal(db.get(host,first.id).state,fail?'uncertain':'submitted')
+    db.close()
+  }
+})
+test('scheduled checks only inspect due unresolved attempts',async()=>{
+  const db=new Ledger(':memory:')
+  const past=new Date('2025-01-01T10:00:00Z')
+  db.begin(host,first,past);db.finish(host,first,accepted,past)
+  let reads=0
+  const args={...opts(db),action:'due',dirs:catalog,getProfile:()=>assert.fail('profile fetch'),
+    lookup:async()=>{reads++;return {url:publicUrl}},api:()=>assert.fail('write')}
+  await run({...args,now:past});assert.equal(reads,0)
+  await run({...args,now:new Date('2025-01-08T10:00:00Z')})
+  assert.equal(reads,1)
+  assert.equal(pending(db.get(host,first.id)),false)
+  db.close()
+})
+test('dry runs do not reserve or send',async()=>{
+  const db=new Ledger(':memory:')
+  await run({...opts(db),action:'dry-run',lookup:()=>assert.fail('lookup'),api:()=>assert.fail('write')})
+  assert.equal(db.get(host,first.id).state,'new')
+  db.close()
+})
+test('verification rejects unrelated and preview links',async()=>{
+  const d=by('realrank')
+  for(const input of ['<a href="https://example.org.evil.org/">example.org</a>',
+    '<h1>example.org</h1>','Private preview <a href="https://example.org">go</a>']){
+    const status=await verify(d,site,{},async url=>html(input,url))
+    assert.ok(!status.url)
+  }
+  assert.ok((await verify(d,site,{},async url=>html('<a href="https://example.org/">Visit</a>',url))).url)
+  const bad=await verify(first,site,{},async()=>json({data:{id:1,url:'https://evil.org/'}}))
+  assert.ok(!bad.url)
+})
+test('pre-rendered success, CAPTCHA and failure are not receipts',()=>{
+  const d=by('zwdh')
+  assert.equal(recognize(d,'提交成功','提交成功').state,'uncertain')
+  assert.equal(recognize(d,'完成验证码').state,'uncertain')
+  assert.equal(recognize(d,'提交失败').state,'rejected')
+  assert.equal(recognize(d,'提交成功').state,'submitted')
+})
+test('API acceptance requires the expected body and keys never enter results',async()=>{
+  assert.deepEqual(payload(first,site),{url:base,name:'Demo',submitted_by:'SEO Directory Submit'})
+  assert.equal((await send(first,site,{},async()=>json({},201))).state,'uncertain')
+  const limit=await send(first,site,{},async()=>({status:429,headers:{'retry-after':'600'},text:''}))
+  assert.equal(limit.wait,600)
+  let stored
+  const result=await send(by('techtools'),site,{},async()=>json({success:true,data:{id:2,url:base},
+    manage_key:'private-test-key'},201),(_host,_id,key)=>{stored=key;return true})
+  assert.equal(stored,'private-test-key')
+  assert.ok(!JSON.stringify(result).includes(stored))
+  assert.equal(result.state,'submitted')
+})
+test('scheduler definitions never contain a submission command',()=>{
+  for(const os of ['win32','darwin','linux']){
+    const s=spec(host,os,'/home/demo','/node','/user/path with spaces/cli.mjs')
+    const text=JSON.stringify([s.files,s.enable])
+    assert.match(text,/due/)
+    assert.doesNotMatch(text,/\bsubmit example\.org/)
+    assert.ok(s.remove && s.pause && s.status)
+  }
+})
+
+test('Seventh Feed queues only relevant tools and does not conflate a queue with publication',async()=>{
+  const d=by('seventhfeed')
+  assert.equal(eligible(d,site),'not_a_fit')
+  assert.equal(eligible(d,{...site,features:['marketing']}),'')
+  assert.deepEqual(payload(d,site),{url:base})
+  const queued=await send(d,site,{},async()=>json({status:'queued',domain:host},202))
+  assert.equal(queued.state,'submitted')
+  assert.equal((await send(d,site,{},async()=>json({status:'already_queued'},200))).state,'uncertain')
+  assert.equal((await verify(d,site,{},async()=>json({},404))).result,'not_seen')
+  assert.ok(!(await verify(d,site,{},async()=>json({domain:host,url:base,alive:false}))).url)
+  assert.ok((await verify(d,site,{},async()=>json({domain:host,url:base,alive:true}))).url)
+})
+
+test('no POST on an unpublished API or a cooldown, scoped reports count only new receipts',async()=>{
+  assert.equal((await verify(first,site,{},async()=>json({},404))).result,'unavailable')
+  const db=new Ledger(':memory:')
+  const args=opts(db)
+  const limited=await run({...args,lookup:async()=>({result:'limited',wait:3600})})
+  assert.equal(limited.total,1)
+  assert.equal(limited.submitted,0)
+  assert.equal((await run(args)).acceptedThisRun,0)
+  const fresh=new Ledger(':memory:')
+  assert.equal((await run(opts(fresh))).acceptedThisRun,1)
+  assert.equal((await run(opts(fresh))).acceptedThisRun,0)
+  db.close()
+  fresh.close()
+})
+
+test('only a client reservation may be completed by an agent',async()=>{
+  const db=new Ledger(':memory:')
+  const d=by('addpage')
+  const args={...opts(db),dirs:[d],action:'begin-form'}
+  await assert.rejects(run(args),/Check free access/)
+  args.checked=true
+  const ready=await run(args)
+  assert.equal(ready.ready,true)
+  assert.equal((await run(args)).ready,false)
+  assert.equal(db.finish(host,d,accepted),null)
+  assert.equal(db.finish(host,d,{...accepted,reason:'client_accepted'}).state,'submitted')
+  assert.equal(db.finish(host,d,{...accepted,reason:'client_accepted'}),null)
+  db.close()
+})
+
+test('a later inconclusive check cannot erase public evidence or permit a retry',async()=>{
+  const db=new Ledger(':memory:')
+  db.checked(host,first,{url:publicUrl})
+  db.checked(host,first,{result:'unavailable'})
+  const r=await run({...opts(db),api:()=>assert.fail('resubmission')})
+  assert.equal(r.staleEvidence,1)
+  assert.equal(r.preexisting,1)
+  assert.equal(r.listed,1)
+  assert.equal(r.submitted,0)
+  db.close()
+})
+
+
+test('client checks precede any public lookup on a new client-browser submission',async()=>{
+  const db=new Ledger(':memory:')
+  const d=by('dirweb')
+  const result=await run({...opts(db),dirs:[d],lookup:()=>assert.fail('early lookup')})
+  assert.equal(result.submitted,0)
+  assert.equal(db.get(host,d.id).reason,'client_browser')
+  await assert.rejects(run({...opts(db),dirs:[d],action:'begin-form'}),/Check free access/)
+  assert.equal((await run({...opts(db),dirs:[d],action:'begin-form',checked:true})).ready,true)
+  db.close()
+})
+
+test('ordinary display permission stays eligible and broader grants stay excluded',async()=>{
+  const p={...site,features:[...site.features,'ai','rpg']}
+  for(const id of ['rpgful','freetools','recopilotai']){
+    const d=by(id)
+    assert.equal(d.consent,'display')
+    assert.equal(eligible(d,p),'')
+  }
+  for(const d of catalog){
+    assert.notEqual(d.consent,'extended')
+    if(d.fields.screenshot||d.fields.cover)assert.equal(d.mode,'agent')
+  }
+  assert.equal(eligible({...by('freetools'),mode:'paused'},p),'paused')
+  assert.equal(by('weblist').mode,'agent')
+})
+
+test('only explicit public references can support niche and upload routes',async()=>{
+  const p=await profile(host,async()=>html(
+    '<title>Sports blog</title><link rel="alternate" type="application/rss+xml" href="/feed.xml">'+
+    '<link rel="icon" href="/private/icon.png"><meta property="og:image" content="https://other.org/a.jpg">'+
+    '<a href="/docs?token=aaa">Docs</a><a href="https://github.com.evil.org/org/repo">Source</a>'+
+    '<a href="https://github.com/owner/demo">Source</a>'))
+  assert.deepEqual(p.references,{feed:base+'feed.xml',repository:'https://github.com/owner/demo'})
+  assert.ok(p.features.includes('sports-blog'))
+  const server={...p,features:['mcp']}
+  assert.equal(eligible(by('mcpvault'),server),'')
+  assert.equal(eligible(by('mcpvault'),{...server,references:{}}),'insufficient_metadata')
+  assert.equal(eligible(by('mcpvault'),p),'not_a_fit')
+})
+
+test('display and editorial licenses differ from platform and marketing permissions',()=>{
+  assert.equal(consentGate('Non-exclusive rights to display and edit the listing'),'')
+  assert.equal(consentGate('同意目录展示、编辑网站介绍或图片'),'')
+  assert.equal(consentGate('A perpetual, irrevocable license'),'additional_consent_or_data')
+  assert.equal(consentGate('许可用于营销用途'),'additional_consent_or_data')
+  assert.equal(consentGate('Do not use automated submissions without permission'),'terms_restrict')
+})

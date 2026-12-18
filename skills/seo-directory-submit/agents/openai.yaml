@@ -1,0 +1,6 @@
+interface:
+  display_name: "SEO Directory Submit"
+  short_description: "Submit one website to free directories and track listings"
+  default_prompt: "Use $seo-directory-submit to submit my public website to relevant free directories and track its listings."
+policy:
+  allow_implicit_invocation: true

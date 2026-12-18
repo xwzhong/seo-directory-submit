@@ -1,0 +1,1331 @@
+[
+  {
+    "id": "turinglinks",
+    "name": "TuringLinks",
+    "mode": "form",
+    "submit": "https://turinglinks.com/submit",
+    "requires": [
+      "general"
+    ],
+    "fields": {
+      "url": "url"
+    },
+    "check": "https://turinglinks.com/",
+    "receipt": "link (?:was |has been )?(?:added|submitted)|successfully submitted",
+    "verification": "Single URL only. Respect cooldown and /terms. Check the returned public link page. Never crawl search queries or send bulk requests.",
+    "days": 1,
+    "reviewed": "2026-12-18",
+    "path": "/link/",
+    "fee": "reviewed",
+    "consent": "check",
+    "terms": "https://turinglinks.com/terms"
+  },
+  {
+    "id": "sharely",
+    "name": "Sharely",
+    "mode": "form",
+    "submit": "https://sharely.awpge.com/submit",
+    "requires": [
+      "general"
+    ],
+    "fields": {
+      "url": "url",
+      "name": "title",
+      "description": "description",
+      "category": "category"
+    },
+    "check": "https://sharely.awpge.com/explore?q={host}",
+    "path": "/link\\?id=",
+    "receipt": "your link will appear shortly|your submission has been sent|submitted successfully",
+    "verification": "Only a stable public showcase link counts. Ignore pending cards.",
+    "days": 1,
+    "reviewed": "2026-12-18",
+    "fee": "reviewed",
+    "consent": "check"
+  },
+  {
+    "id": "vellum",
+    "name": "Vellum",
+    "mode": "form",
+    "submit": "https://safelinku.top/add.php",
+    "requires": [
+      "general"
+    ],
+    "fields": {
+      "url": "url",
+      "category": "category_id"
+    },
+    "check": "https://safelinku.top/sites/{host}",
+    "receipt": "(?:your site|website|domain|site) (?:is |has been )?(?:now )?listed|successfully listed|^listed[.!]?$",
+    "verification": "Check the site page or the matching public category. Use single-site submission.",
+    "days": 1,
+    "reviewed": "2026-12-18",
+    "fee": "reviewed",
+    "consent": "check"
+  },
+  {
+    "id": "realrank",
+    "name": "RealRank",
+    "mode": "form",
+    "submit": "https://www.realrank.lol/submit",
+    "requires": [
+      "general"
+    ],
+    "fields": {
+      "url": "url",
+      "name": "name",
+      "tagline": "tagline",
+      "description": "description",
+      "category": "category"
+    },
+    "check": "https://www.realrank.lol/listed/{host}",
+    "receipt": "you.re (?:listed|live)|project (?:is |has been )?(?:listed|added)|listing is live",
+    "verification": "Check the permanent page. No verification badge or analytics access.",
+    "days": 1,
+    "reviewed": "2026-12-18",
+    "fee": "reviewed",
+    "consent": "check"
+  },
+  {
+    "id": "techtools",
+    "name": "TechTools Launchpad",
+    "mode": "api",
+    "submit": "https://techtools.cz/launchpad-api/tools",
+    "requires": [
+      "tool"
+    ],
+    "fields": {
+      "name": "name",
+      "url": "url"
+    },
+    "check": "https://techtools.cz/launchpad-api/tools?url={url}",
+    "receipt": "201 with success and listing ID",
+    "verification": "GET /launchpad-api/tools/{id} must expose the submitted URL.",
+    "days": 1,
+    "reviewed": "2026-12-18",
+    "fee": "reviewed",
+    "consent": "check"
+  },
+  {
+    "id": "promoteindex",
+    "name": "PromoteIndex",
+    "mode": "api",
+    "submit": "https://promoteindex.com/api/v1/projects",
+    "requires": [
+      "free-tool"
+    ],
+    "fields": {
+      "name": "name",
+      "url": "url",
+      "tagline": "tagline",
+      "category": "category"
+    },
+    "check": "https://promoteindex.com/api/v1/projects?q={host}",
+    "receipt": "201, ok and slug",
+    "verification": "Community recommendation only. Check status then public project record. No badge or paid boost.",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "fee": "reviewed",
+    "consent": "check"
+  },
+  {
+    "id": "zwdh",
+    "name": "中文导航",
+    "mode": "form",
+    "submit": "https://www.zwdh.com/submit",
+    "requires": [
+      "zh"
+    ],
+    "fields": {
+      "url": "input[type=url],input[placeholder*=example]",
+      "name": "input[placeholder*=百度]",
+      "description": "textarea"
+    },
+    "check": "https://www.zwdh.com/search?q={host}",
+    "path": "/(site|detail|website)/",
+    "receipt": "提交成功|已提交审核|已进入审核",
+    "verification": "普通审核。搜索域名并检查网站详情，不使用加急。",
+    "days": 3,
+    "reviewed": "2026-12-18",
+    "fee": "reviewed",
+    "consent": "check"
+  },
+  {
+    "id": "ys",
+    "name": "YS 导航",
+    "mode": "agent",
+    "submit": "https://ysxx.win/#site-submission",
+    "requires": [
+      "zh"
+    ],
+    "fields": {
+      "url": "url",
+      "name": "name",
+      "category": "category",
+      "description": "description"
+    },
+    "check": "https://ysxx.win/latest",
+    "receipt": "已收到，等待审核",
+    "verification": "核对首页提交进度和最新收录。仅推荐确认可用的网站。",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "fee": "reviewed",
+    "consent": "check"
+  },
+  {
+    "id": "dh35",
+    "name": "35 导航",
+    "mode": "form",
+    "submit": "https://3553.me/submit/",
+    "requires": [
+      "zh"
+    ],
+    "fields": {
+      "url": "input[placeholder*=https]",
+      "name": "input[placeholder*=GitHub]",
+      "description": "textarea:first-of-type",
+      "category": "@picker"
+    },
+    "check": "https://3553.me/",
+    "receipt": "提交成功|请等待审核",
+    "verification": "查公开栏目中的目标链接。仅申请普通收录，不交换友链。",
+    "days": 3,
+    "reviewed": "2026-12-18",
+    "fee": "reviewed",
+    "consent": "check"
+  },
+  {
+    "id": "nebula",
+    "name": "星云导航",
+    "mode": "form",
+    "submit": "https://dh.xysqcn.com/apply",
+    "requires": [
+      "zh"
+    ],
+    "fields": {
+      "url": "url",
+      "name": "name",
+      "category": "sortId",
+      "description": "description"
+    },
+    "check": "https://dh.xysqcn.com/search?keyword={host}",
+    "path": "/(site|url|detail)/",
+    "receipt": "提交成功|已提交.*审核",
+    "verification": "按完整域名查重。即使疑似误判也不换网址。",
+    "days": 3,
+    "reviewed": "2026-12-18",
+    "fee": "reviewed",
+    "consent": "check"
+  },
+  {
+    "id": "weblist",
+    "name": "WebList",
+    "mode": "agent",
+    "submit": "https://www.appli.st/",
+    "requires": [
+      "tool",
+      "independent"
+    ],
+    "fields": {
+      "url": "url",
+      "name": "name",
+      "description": "desc",
+      "category": "category",
+      "lang": "lang"
+    },
+    "check": "https://www.appli.st/",
+    "receipt": "已加入目录|添加成功|added to the directory",
+    "verification": "Open the submission dialog. Only list independently hosted software under CC0. Verify the public directory feed. Require public proof that the exact material is already available under CC0. Never grant a new waiver.",
+    "days": 1,
+    "reviewed": "2026-12-18",
+    "fee": "reviewed",
+    "consent": "cc0"
+  },
+  {
+    "id": "indexall",
+    "name": "IndexAll",
+    "mode": "form",
+    "submit": "https://indexall.io/submit/",
+    "requires": [
+      "tool"
+    ],
+    "fields": {
+      "name": "name",
+      "url": "website",
+      "category": "index"
+    },
+    "check": "https://indexall.io/",
+    "path": "/(app|brands?|apps)/",
+    "receipt": "thank you for (?:your|the) submission|thanks for submitting|submission received|submitted for review",
+    "verification": "Select App and a matching existing index. Check public directory results.",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "fee": "reviewed",
+    "consent": "check"
+  },
+  {
+    "id": "launches",
+    "name": "Website Launches",
+    "mode": "form",
+    "submit": "https://websitelaunches.com/submit-site.php",
+    "requires": [
+      "launch"
+    ],
+    "fields": {
+      "host": "domain"
+    },
+    "check": "https://websitelaunches.com/",
+    "path": "/(site|launch|website)/",
+    "receipt": "submitted for review|review request (?:received|submitted)|request (?:has been )?received",
+    "verification": "Recent launches only. Look for an independent launch record, not a scan request.",
+    "days": 3,
+    "reviewed": "2026-12-18",
+    "fee": "reviewed",
+    "consent": "check"
+  },
+  {
+    "id": "pithmark",
+    "name": "Pithmark",
+    "mode": "form",
+    "submit": "https://pithmark.com/submit",
+    "requires": [
+      "tool",
+      "icon"
+    ],
+    "fields": {
+      "name": "name",
+      "url": "url",
+      "category": "category",
+      "description": "description"
+    },
+    "check": "https://pithmark.com/llms-full.txt",
+    "path": "/tools/",
+    "receipt": "saved.*pending|received your submission|submitted for review|thanks for (?:submitting|your submission)",
+    "verification": "Verify the favicon first. Check the public tool page and its destination.",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "fee": "reviewed",
+    "consent": "check"
+  },
+  {
+    "id": "freeinstead",
+    "name": "Free Instead",
+    "mode": "form",
+    "submit": "https://freeinstead.app/submit/",
+    "requires": [
+      "free-tool"
+    ],
+    "fields": {
+      "url": "url"
+    },
+    "check": "https://freeinstead.app/",
+    "path": "/(apps?|alternative)/",
+    "receipt": "suggestion (?:was |has been )?(?:saved|received)|thanks for (?:sharing|suggesting)|recommendation saved",
+    "verification": "Suggest a free alternative. Leave the paid competitor blank. Verify an app listing.",
+    "days": 14,
+    "reviewed": "2026-12-18",
+    "fee": "reviewed",
+    "consent": "check"
+  },
+  {
+    "id": "freenosignup",
+    "name": "FreeNoSignup",
+    "mode": "agent",
+    "submit": "https://freenosignup.com/submit/",
+    "requires": [
+      "no-login"
+    ],
+    "fields": {
+      "name": "name",
+      "url": "url",
+      "category": "category",
+      "description": "description"
+    },
+    "check": "https://freenosignup.com/",
+    "receipt": "Your response has been recorded",
+    "verification": "Embedded Google Form. Verify the tool works without an account, then check its public entry.",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "fee": "reviewed",
+    "consent": "check"
+  },
+  {
+    "id": "navsphere",
+    "name": "NavSphere",
+    "mode": "form",
+    "submit": "https://nav.newkit.site/submit",
+    "requires": [
+      "zh",
+      "tool"
+    ],
+    "fields": {
+      "url": "input[placeholder*=https]",
+      "name": "input[placeholder*=GitHub]",
+      "description": "textarea:first-of-type",
+      "category": "@picker"
+    },
+    "check": "https://nav.newkit.site/",
+    "receipt": "投稿成功|提交成功",
+    "verification": "仅使用公开投稿表单。跟踪生成的 Issue，关闭 Issue 不等于公开收录。",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "fee": "reviewed",
+    "consent": "check"
+  },
+  {
+    "id": "teatimes",
+    "name": "TeaTimes",
+    "mode": "agent",
+    "submit": "https://t.hsya.top/",
+    "requires": [
+      "zh",
+      "free-tool"
+    ],
+    "fields": {
+      "url": "url",
+      "name": "name",
+      "description": "description"
+    },
+    "check": "https://t.hsya.top/",
+    "path": "/post/",
+    "receipt": "提交成功",
+    "verification": "从首页投稿链接打开飞书公开表单。核对精选资源条目的实际链接。",
+    "days": 2,
+    "reviewed": "2026-12-18",
+    "fee": "reviewed",
+    "consent": "check"
+  },
+  {
+    "id": "xiaoluo",
+    "name": "小罗导航",
+    "mode": "form",
+    "submit": "https://www.xiaoluozy.com/",
+    "requires": [
+      "zh",
+      "tool"
+    ],
+    "fields": {
+      "name": "title",
+      "category": "sortid",
+      "url": "site_url",
+      "description": "site_desc"
+    },
+    "check": "https://www.xiaoluozy.com/?view=billboard",
+    "receipt": "进入审核队列|提交成功|等待审核",
+    "verification": "只用网站收录弹窗。核对公开榜单，跳过友链表单。",
+    "days": 5,
+    "reviewed": "2026-12-18",
+    "fee": "reviewed",
+    "consent": "check"
+  },
+  {
+    "id": "webglance",
+    "name": "Web Glance",
+    "mode": "agent",
+    "submit": "https://webglance.com/submit.php",
+    "requires": [
+      "en"
+    ],
+    "fields": {
+      "category": "category",
+      "url": "url",
+      "name": "name",
+      "description": "description"
+    },
+    "check": "https://webglance.com/",
+    "receipt": "link submitted and awaiting approval",
+    "verification": "Select a matching category then Regular free. Leave newsletter off. Verify the category link.",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "fee": "reviewed",
+    "consent": "check"
+  },
+  {
+    "id": "goldseat",
+    "name": "Goldseat",
+    "mode": "agent",
+    "submit": "https://www.goldseat.lol/",
+    "requires": [
+      "tool"
+    ],
+    "fields": {
+      "url": "url",
+      "category": "category",
+      "name": "name",
+      "description": "description"
+    },
+    "check": "https://www.goldseat.lol/",
+    "path": "/p/",
+    "receipt": "Free listing confirmed",
+    "verification": "Choose Free. Check the public product page and URL. Skip boosts and checkout.",
+    "days": 1,
+    "reviewed": "2026-12-18",
+    "fee": "reviewed",
+    "consent": "check"
+  },
+  {
+    "id": "ogimage",
+    "name": "OGimage.gallery",
+    "mode": "form",
+    "submit": "https://www.ogimage.gallery/submit",
+    "requires": [
+      "og"
+    ],
+    "fields": {
+      "url": "URL"
+    },
+    "check": "https://www.ogimage.gallery/",
+    "path": "/(sites?|images?|gallery)/",
+    "receipt": "submission received|thank you for (?:your submission|submitting)|thanks for submitting",
+    "verification": "Require a working OG preview. Do not provide social handles.",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "fee": "reviewed",
+    "consent": "check"
+  },
+  {
+    "id": "navbar",
+    "name": "Navbar Gallery",
+    "mode": "form",
+    "submit": "https://www.navbar.gallery/submit",
+    "requires": [
+      "navigation"
+    ],
+    "fields": {
+      "url": "url"
+    },
+    "check": "https://www.navbar.gallery/",
+    "path": "/(navbar|site)/",
+    "receipt": "(?:has been |is )?queued for review|navbar (?:submitted|received)|added to the queue",
+    "verification": "Use editor classification. Leave newsletter off. Check the published navbar.",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "fee": "reviewed",
+    "consent": "check"
+  },
+  {
+    "id": "footer",
+    "name": "Footer",
+    "mode": "agent",
+    "submit": "https://www.footer.design/submit",
+    "requires": [
+      "footer"
+    ],
+    "fields": {
+      "url": "url",
+      "name": "name"
+    },
+    "check": "https://www.footer.design/browse",
+    "path": "/(footer|sites?)/",
+    "receipt": "Thanks for submitting",
+    "verification": "Only when truthful organization attribution is accepted. Leave designer fields blank. Check the public gallery.",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "fee": "reviewed",
+    "consent": "check"
+  },
+  {
+    "id": "loadmore",
+    "name": "Loadmore",
+    "mode": "agent",
+    "submit": "https://loadmo.re/submit-a-website",
+    "requires": [
+      "mobile"
+    ],
+    "fields": {
+      "url": "url",
+      "description": "description"
+    },
+    "check": "https://loadmo.re/",
+    "receipt": "Thank you for your submission",
+    "verification": "Mobile design archive. Verify actual mobile design before recommending. Do not join newsletter.",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "fee": "reviewed",
+    "consent": "check"
+  },
+  {
+    "id": "hover",
+    "name": "HOVERSTAT.ES",
+    "mode": "agent",
+    "submit": "https://www.hoverstat.es/submit/",
+    "requires": [
+      "design"
+    ],
+    "fields": {
+      "url": "url",
+      "description": "description"
+    },
+    "check": "https://www.hoverstat.es/archive/",
+    "receipt": "Submission successful",
+    "verification": "Creative web design only. No invented credits. Check the archive and website link.",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "fee": "reviewed",
+    "consent": "check"
+  },
+  {
+    "id": "linkwith",
+    "name": "LinkWith",
+    "mode": "form",
+    "submit": "https://linkwith.us/submit-website",
+    "requires": [
+      "en"
+    ],
+    "fields": {
+      "name": "title",
+      "url": "url",
+      "category": "category_id",
+      "description": "description"
+    },
+    "check": "https://linkwith.us/directory",
+    "receipt": "submitted for review|submission received|review (?:it|your website|your site) within|thank you for submitting",
+    "verification": "Match the right category. One site per domain. Enter a factual 40–600 character description. Check the directory and final link.",
+    "days": 3,
+    "reviewed": "2026-12-18",
+    "path": "/(website|site|directory)/",
+    "fee": "reviewed",
+    "consent": "check"
+  },
+  {
+    "id": "seventhfeed",
+    "name": "Seventh Feed",
+    "mode": "api",
+    "submit": "https://seventhfeed.com/api/v1/submissions",
+    "requires": [
+      "marketing"
+    ],
+    "fields": {
+      "url": "url"
+    },
+    "check": "https://seventhfeed.com/api/v1/tools/{host}",
+    "receipt": "202 queued",
+    "verification": "Only marketing, SEO, writing and social analytics tools. A 200 for an already queued tool is not a new submission. Check the domain and URL in the public tool record.",
+    "days": 1,
+    "reviewed": "2026-12-18",
+    "fee": "reviewed",
+    "consent": "check"
+  },
+  {
+    "id": "addpage",
+    "name": "Add-Page",
+    "mode": "agent",
+    "submit": "https://www.add-page.com/siteadd/add_0_0.php",
+    "requires": [
+      "en"
+    ],
+    "fields": {
+      "url": "url",
+      "name": "name",
+      "description": "description",
+      "category": "category"
+    },
+    "check": "https://www.add-page.com/",
+    "receipt": "Website added",
+    "verification": "Original English content only. Exclude link collections. Check the prefixed scheme, details and one subcategory, then verify the public detail page and destination.",
+    "days": 1,
+    "reviewed": "2026-12-18",
+    "path": "/details/page_",
+    "fee": "reviewed",
+    "consent": "check"
+  },
+  {
+    "id": "informationcrawler",
+    "name": "Information Crawler",
+    "mode": "agent",
+    "submit": "https://www.informationcrawler.com/submit.php",
+    "requires": [
+      "en"
+    ],
+    "fields": {
+      "name": "TITLE",
+      "url": "URL",
+      "category": "CATEGORY_ID",
+      "description": "DESCRIPTION"
+    },
+    "check": "https://www.informationcrawler.com/",
+    "receipt": "Link submitted and awaiting approval",
+    "verification": "Use Regular Listing – Free. Confirm the owner email field is absent in this tier. No paid extras. Check the public category and URL.",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "fee": "reviewed",
+    "consent": "check"
+  },
+  {
+    "id": "freetools",
+    "name": "The Free Tools Directory",
+    "mode": "form",
+    "submit": "https://thefreetoolsdirectory.com/submit",
+    "requires": [
+      "free-tool",
+      "en"
+    ],
+    "fields": {
+      "name": "input[type=text]",
+      "url": "input[type=url]",
+      "description": "textarea"
+    },
+    "check": "https://thefreetoolsdirectory.com/",
+    "receipt": "submission received|thanks for submitting",
+    "verification": "Only genuinely free tools. Leave category and notification email blank. Check the directory card and target link.",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "path": "/tool[s]?/",
+    "fee": "reviewed",
+    "consent": "display",
+    "terms": "https://thefreetoolsdirectory.com/terms"
+  },
+  {
+    "id": "oddsites",
+    "name": "Odd Sites",
+    "mode": "form",
+    "submit": "https://www.odd-sites.com/submit",
+    "requires": [
+      "en",
+      "unusual"
+    ],
+    "fields": {
+      "url": "url",
+      "pitch": "pitch"
+    },
+    "check": "https://www.odd-sites.com/",
+    "receipt": "in the queue|thanks for (?:the )?submission",
+    "verification": "Only novel interactive or internet culture projects. Leave email, credit and ownership claim empty. Check the public entry.",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "path": "/(site|sites)/",
+    "fee": "reviewed",
+    "consent": "check"
+  },
+  {
+    "id": "dirweb",
+    "name": "D-I-R Web Directory",
+    "mode": "agent",
+    "submit": "https://d-i-r.com/submit.php",
+    "requires": [
+      "general"
+    ],
+    "fields": {
+      "url": "url",
+      "name": "name",
+      "category": "category",
+      "description": "description"
+    },
+    "check": "https://d-i-r.com/",
+    "receipt": "New confirmation from D-I-R Web Directory that this specific suggestion was received, queued or published.",
+    "verification": "Choose Regular Review. Check the live submission rules before agreeing. Leave both owner fields blank. Confirm a link in the selected category.",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "fee": "stated",
+    "consent": "check"
+  },
+  {
+    "id": "lfll",
+    "name": "来福利啦",
+    "mode": "agent",
+    "submit": "https://www.lfll.cn/apply.html",
+    "requires": [
+      "zh"
+    ],
+    "fields": {
+      "url": "url",
+      "category": "category"
+    },
+    "check": "https://www.lfll.cn/",
+    "receipt": "New confirmation from 来福利啦 that this specific suggestion was received, queued or published.",
+    "verification": "仅主域名、www、bbs 免费。页面抓取站名、关键词和简介。查分类、最新收录及驳回记录。跳过友链加速。",
+    "days": 2,
+    "reviewed": "2026-12-18",
+    "fee": "stated",
+    "consent": "check"
+  },
+  {
+    "id": "duososo",
+    "name": "多搜搜 AI 导航",
+    "mode": "agent",
+    "submit": "https://ai.duososo.com/submit/",
+    "requires": [
+      "ai"
+    ],
+    "fields": {
+      "name": "name",
+      "url": "url",
+      "description": "description",
+      "category": "category"
+    },
+    "check": "https://ai.duososo.com/",
+    "receipt": "New confirmation from 多搜搜 AI 导航 that this specific suggestion was received, queued or published.",
+    "verification": "只推荐真实可用的 AI 工具。邮箱留空，按分类核对独立介绍页与原站链接。",
+    "days": 5,
+    "reviewed": "2026-12-18",
+    "fee": "stated",
+    "consent": "check"
+  },
+  {
+    "id": "nosignuptools",
+    "name": "NoSignupTools",
+    "mode": "agent",
+    "submit": "https://nosignuptools.com/submit",
+    "requires": [
+      "no-login"
+    ],
+    "fields": {
+      "name": "name",
+      "url": "url",
+      "category": "category",
+      "description": "description",
+      "icon": "icon"
+    },
+    "check": "https://nosignuptools.com/",
+    "receipt": "New confirmation from NoSignupTools that this specific suggestion was received, queued or published.",
+    "verification": "Free tools usable without personal information. Use a permitted, square site icon under 1 MB if needed. Leave submitter fields blank. Verify the public tool card. The free submission notice appears beside Submit Your Tool on the homepage. Respect the prohibition on automated scraping and bulk downloads.",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "fee": "stated",
+    "consent": "check",
+    "terms": "https://nosignuptools.com/terms"
+  },
+  {
+    "id": "iascreator",
+    "name": "IAS Creator",
+    "mode": "agent",
+    "submit": "https://iascreator.iasdigitalsolutions.site/submit",
+    "requires": [
+      "creator"
+    ],
+    "fields": {
+      "url": "url",
+      "name": "name",
+      "category": "category",
+      "description": "description",
+      "pricing": "pricing"
+    },
+    "check": "https://iascreator.iasdigitalsolutions.site/",
+    "receipt": "New confirmation from IAS Creator that this specific suggestion was received, queued or published.",
+    "verification": "For creator tools with clear pricing. Skip referrals and contact fields. Confirm a public tool record linking to the official site.",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "fee": "stated",
+    "consent": "check",
+    "terms": "https://iascreator.iasdigitalsolutions.site/terms"
+  },
+  {
+    "id": "tradesgauge",
+    "name": "TradesGauge",
+    "mode": "agent",
+    "submit": "https://tradesgauge.com/submit",
+    "requires": [
+      "trades"
+    ],
+    "fields": {
+      "name": "name",
+      "url": "url",
+      "category": "category",
+      "trades": "trades"
+    },
+    "check": "https://tradesgauge.com/",
+    "receipt": "New confirmation from TradesGauge that this specific suggestion was received, queued or published.",
+    "verification": "Trade contractors and field service software only. Select verified trades and function. Confirm the trade category and destination.",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "fee": "stated",
+    "consent": "check",
+    "terms": "https://tradesgauge.com/terms"
+  },
+  {
+    "id": "almanack7",
+    "name": "Almanack7",
+    "mode": "agent",
+    "submit": "https://xuqiyun.top/add.php",
+    "requires": [
+      "general"
+    ],
+    "fields": {
+      "url": "url",
+      "category": "category"
+    },
+    "check": "https://xuqiyun.top/",
+    "receipt": "New confirmation from Almanack7 that this specific suggestion was received, queued or published.",
+    "verification": "Choose an existing section. Title and description may be fetched by the directory. Do not supply an email. Check the section or published listing. Ignore the separate multi-directory offer. Skip if a related index already carries the site.",
+    "days": 3,
+    "reviewed": "2026-12-18",
+    "fee": "stated",
+    "consent": "check"
+  },
+  {
+    "id": "qwenainav",
+    "name": "AI Nav",
+    "mode": "agent",
+    "submit": "https://qwenai.site/en/submit",
+    "requires": [
+      "ai"
+    ],
+    "fields": {
+      "name": "name",
+      "url": "url",
+      "description": "description"
+    },
+    "check": "https://qwenai.site/",
+    "receipt": "New confirmation from AI Nav that this specific suggestion was received, queued or published.",
+    "verification": "Confirm a real free tier. Leave optional email blank and skip badge offers. Verify the reviewed AI tool page.",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "fee": "stated",
+    "consent": "check"
+  },
+  {
+    "id": "airaphub",
+    "name": "AIRapHub",
+    "mode": "agent",
+    "submit": "https://airaphub.com/submit",
+    "requires": [
+      "music-ai"
+    ],
+    "fields": {
+      "name": "name",
+      "url": "url",
+      "description": "description",
+      "category": "category",
+      "pricing": "pricing",
+      "cover": "cover"
+    },
+    "check": "https://airaphub.com/",
+    "receipt": "New confirmation from AIRapHub that this specific suggestion was received, queued or published.",
+    "verification": "AI music, lyrics, voice or rap tools only. Use an authorized cover PNG, JPEG or WebP up to 2 MB. Check the published tool page. No demo or email needed. Check minimum 600 × 315, maximum 4096 on either side.",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "fee": "stated",
+    "consent": "check",
+    "terms": "https://airaphub.com/terms-of-service"
+  },
+  {
+    "id": "herotale",
+    "name": "AI 工具导航 · Hero Tale",
+    "mode": "agent",
+    "submit": "https://www.hero-tale.com/ai/submit.html",
+    "requires": [
+      "ai"
+    ],
+    "fields": {
+      "name": "name",
+      "url": "url",
+      "category": "category",
+      "description": "description"
+    },
+    "check": "https://www.hero-tale.com/",
+    "receipt": "New confirmation from AI 工具导航 · Hero Tale that this specific suggestion was received, queued or published.",
+    "verification": "仅推荐 AI 工具。昵称留空，按分类查公开工具详情及官网链接。",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "fee": "stated",
+    "consent": "check"
+  },
+  {
+    "id": "navxd",
+    "name": "NavXD",
+    "mode": "agent",
+    "submit": "https://navxd.com/submit-tool?mode=tool",
+    "requires": [
+      "ai"
+    ],
+    "fields": {
+      "name": "name",
+      "url": "url",
+      "tagline": "tagline",
+      "category": "category",
+      "pricing": "pricing"
+    },
+    "check": "https://navxd.com/",
+    "receipt": "New confirmation from NavXD that this specific suggestion was received, queued or published.",
+    "verification": "需真实 AI 应用，付费产品须有免费试用。只用免费审核。优先公开 Logo 地址，留空通知邮箱。核对工具页与官网。",
+    "days": 5,
+    "reviewed": "2026-12-18",
+    "fee": "stated",
+    "consent": "check"
+  },
+  {
+    "id": "agentskillsdir",
+    "name": "AgentSkillsDir",
+    "mode": "agent",
+    "submit": "https://agentskillsdir.com/submit",
+    "requires": [
+      "agent-resource"
+    ],
+    "fields": {
+      "url": "url"
+    },
+    "check": "https://agentskillsdir.com/",
+    "receipt": "New confirmation from AgentSkillsDir that this specific suggestion was received, queued or published.",
+    "verification": "Use the public project URL only for an actual agent, plugin, skill or MCP server. A public registry project page must link to the resource.",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "fee": "stated",
+    "consent": "check",
+    "terms": "https://agentskillsdir.com/terms"
+  },
+  {
+    "id": "appsgit",
+    "name": "AppsGit",
+    "mode": "agent",
+    "submit": "https://www.appsgit.com/submit",
+    "requires": [
+      "selfhosted-oss"
+    ],
+    "fields": {
+      "repository": "repository"
+    },
+    "check": "https://www.appsgit.com/",
+    "receipt": "New confirmation from AppsGit that this specific suggestion was received, queued or published.",
+    "verification": "Only self-hosted open-source software. Derive the official GitHub repository from the homepage. Never infer ownership. Verify that the public app page links back to the submitted site.",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "fee": "stated",
+    "consent": "check",
+    "terms": "https://appsgit.com/terms"
+  },
+  {
+    "id": "saasisdead",
+    "name": "SaaS is dead",
+    "mode": "agent",
+    "submit": "https://saasisdead.si/submit",
+    "requires": [
+      "owned-software"
+    ],
+    "fields": {
+      "name": "name",
+      "url": "url",
+      "description": "description"
+    },
+    "check": "https://saasisdead.si/",
+    "receipt": "New confirmation from SaaS is dead that this specific suggestion was received, queued or published.",
+    "verification": "Only software users can own or self-host. Check the current listing criteria. Verify inclusion in the products catalog.",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "fee": "stated",
+    "consent": "check"
+  },
+  {
+    "id": "indiemaker",
+    "name": "AI 独立制造所",
+    "mode": "agent",
+    "submit": "https://indiemaker.cn/submit.html",
+    "requires": [
+      "tool"
+    ],
+    "fields": {
+      "name": "name",
+      "url": "url",
+      "description": "description",
+      "creator": "creator",
+      "category": "category"
+    },
+    "check": "https://indiemaker.cn/",
+    "receipt": "New confirmation from AI 独立制造所 that this specific suggestion was received, queued or published.",
+    "verification": "开发者或团队名称须来自公开资料。只选符合的分类，邮箱留空。提交编号用于复查，公开产品页才计入收录。",
+    "days": 3,
+    "reviewed": "2026-12-18",
+    "fee": "stated",
+    "consent": "check"
+  },
+  {
+    "id": "chaaam",
+    "name": "CHAAAM",
+    "mode": "agent",
+    "submit": "https://chaaam.com/submit/",
+    "requires": [
+      "ai"
+    ],
+    "fields": {
+      "name": "name",
+      "url": "url",
+      "description": "description"
+    },
+    "check": "https://chaaam.com/",
+    "receipt": "New confirmation from CHAAAM that this specific suggestion was received, queued or published.",
+    "verification": "Use the listing request. Confirm authorization to share the facts. Provide 25–1,000 accurate characters, no contact. Verify the reviewed AI discovery entry.",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "fee": "stated",
+    "consent": "check"
+  },
+  {
+    "id": "aitoolsfreetoday",
+    "name": "AI Tools Free Today",
+    "mode": "agent",
+    "submit": "https://aitoolsfree.today/submit",
+    "requires": [
+      "ai"
+    ],
+    "fields": {
+      "name": "name",
+      "url": "url",
+      "category": "category",
+      "description": "description",
+      "productDescription": "productDescription",
+      "screenshot": "screenshot"
+    },
+    "check": "https://aitoolsfree.today/",
+    "receipt": "New confirmation from AI Tools Free Today that this specific suggestion was received, queued or published.",
+    "verification": "Use the free listing with a 10–180 character summary and 30–3,000 character description. An authorized public product interface screenshot is required, PNG, JPEG or WebP up to 5 MB. Check the public product page and destination.",
+    "days": 1,
+    "reviewed": "2026-12-18",
+    "fee": "stated",
+    "consent": "check"
+  },
+  {
+    "id": "wabaogou",
+    "name": "挖宝狗",
+    "mode": "agent",
+    "submit": "https://wabaogou.com/static/wbg-submit/",
+    "requires": [
+      "zh"
+    ],
+    "fields": {
+      "name": "name",
+      "domain": "domain",
+      "category": "category",
+      "description": "description"
+    },
+    "check": "https://wabaogou.com/",
+    "receipt": "New confirmation from 挖宝狗 that this specific suggestion was received, queued or published.",
+    "verification": "仅选免费提交，遵守收录规则。填写裸域名，留空联系方式与可选图片。提交凭证只代表送审，另查分类与详情链接。",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "fee": "stated",
+    "consent": "check"
+  },
+  {
+    "id": "bigredblockparty",
+    "name": "Big Red Block Party",
+    "mode": "agent",
+    "submit": "https://bigredblockparty.com/submit/",
+    "requires": [
+      "nebraska-sports"
+    ],
+    "fields": {
+      "name": "name",
+      "metro": "metro",
+      "url": "url"
+    },
+    "check": "https://bigredblockparty.com/",
+    "receipt": "New confirmation from Big Red Block Party that this specific suggestion was received, queued or published.",
+    "verification": "Only venues that publicly show Nebraska games. Use the public venue page as proof of sport and metro area. Do not claim a role. Verify the bar listing links to the site.",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "fee": "stated",
+    "consent": "check"
+  },
+  {
+    "id": "recopilotai",
+    "name": "RecoPilotAI",
+    "mode": "agent",
+    "submit": "https://recopilotai.com/suggest-a-tool/",
+    "requires": [
+      "ai"
+    ],
+    "fields": {
+      "name": "name",
+      "url": "url",
+      "description": "description"
+    },
+    "check": "https://recopilotai.com/",
+    "receipt": "New confirmation from RecoPilotAI that this specific suggestion was received, queued or published.",
+    "verification": "Suggest a working AI product and explain its use. Consent only to storing the suggestion. Skip optional email and the separate newsletter. Check the reviewed tool profile.",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "fee": "stated",
+    "consent": "display",
+    "terms": "https://recopilotai.com/suggest-a-tool/"
+  },
+  {
+    "id": "canmyagentuse",
+    "name": "Can My Agent Use",
+    "mode": "agent",
+    "submit": "https://canmyagentuse.com/submit-app",
+    "requires": [
+      "tool"
+    ],
+    "fields": {
+      "name": "name",
+      "url": "url",
+      "description": "description",
+      "docs": "docs"
+    },
+    "check": "https://canmyagentuse.com/",
+    "receipt": "New confirmation from Can My Agent Use that this specific suggestion was received, queued or published.",
+    "verification": "Submit a real app with an evidenced task and public documentation URL. Omit contact and email consent. A review ticket is private. Verify the public app evaluation.",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "fee": "stated",
+    "consent": "check"
+  },
+  {
+    "id": "promptvault",
+    "name": "PromptVault",
+    "mode": "agent",
+    "submit": "https://promptvault-c25.pages.dev/submit",
+    "requires": [
+      "ai"
+    ],
+    "fields": {
+      "url": "url"
+    },
+    "check": "https://promptvault-c25.pages.dev/",
+    "receipt": "New confirmation from PromptVault that this specific suggestion was received, queued or published.",
+    "verification": "Use only the free review queue and leave optional email blank. Check the published tool card and original site. Keep private references out of reports.",
+    "days": 2,
+    "reviewed": "2026-12-18",
+    "fee": "stated",
+    "consent": "check"
+  },
+  {
+    "id": "mcpall",
+    "name": "MCPALL",
+    "mode": "agent",
+    "submit": "https://mcpall.com/submit",
+    "requires": [
+      "mcp"
+    ],
+    "fields": {
+      "name": "name",
+      "repository": "repository",
+      "description": "description"
+    },
+    "check": "https://mcpall.com/",
+    "receipt": "New confirmation from MCPALL that this specific suggestion was received, queued or published.",
+    "verification": "Community listing only. Use a verified public source repository plus a 40–500 character summary and the official website. Leave email blank. Check the permanent server profile.",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "fee": "stated",
+    "consent": "check",
+    "terms": "https://mcpall.com/terms-of-service"
+  },
+  {
+    "id": "mcpvault",
+    "name": "MCPVault",
+    "mode": "agent",
+    "submit": "https://mcpvault.io/submit",
+    "requires": [
+      "mcp"
+    ],
+    "fields": {
+      "repository": "repository"
+    },
+    "check": "https://mcpvault.io/",
+    "receipt": "New confirmation from MCPVault that this specific suggestion was received, queued or published.",
+    "verification": "Check automatic indexing before suggesting the official GitHub repository. Skip claiming the record. Confirm the public server page and original website.",
+    "days": 1,
+    "reviewed": "2026-12-18",
+    "fee": "stated",
+    "consent": "check",
+    "terms": "https://mcpvault.io/terms"
+  },
+  {
+    "id": "mcptc",
+    "name": "mcp.tc",
+    "mode": "agent",
+    "submit": "https://mcp.tc/submit",
+    "requires": [
+      "mcp"
+    ],
+    "fields": {
+      "repository": "repository"
+    },
+    "check": "https://mcp.tc/",
+    "receipt": "New confirmation from mcp.tc that this specific suggestion was received, queued or published.",
+    "verification": "Use a linked public GitHub repository only for servers explicitly published for discovery. The service inspects server metadata. Never provide keys, a private endpoint or personal data. Verify the public server entry.",
+    "days": 1,
+    "reviewed": "2026-12-18",
+    "fee": "stated",
+    "consent": "check",
+    "terms": "https://mcp.tc/terms"
+  },
+  {
+    "id": "dledir",
+    "name": "Dledir",
+    "mode": "agent",
+    "submit": "https://dledir.com/submit",
+    "requires": [
+      "daily-game"
+    ],
+    "fields": {
+      "url": "url",
+      "name": "name",
+      "category": "category",
+      "description": "description"
+    },
+    "check": "https://dledir.com/",
+    "receipt": "New confirmation from Dledir that this specific suggestion was received, queued or published.",
+    "verification": "Suggest a game using Standard Free only. Require a synchronized free daily game playable without an account. Skip badge and sponsorship. Confirm the playable destination on the public game page.",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "fee": "stated",
+    "consent": "check",
+    "terms": "https://dledir.com/terms"
+  },
+  {
+    "id": "rpgful",
+    "name": "RPGful",
+    "mode": "agent",
+    "submit": "https://rpgful.com/submit",
+    "requires": [
+      "rpg"
+    ],
+    "fields": {
+      "name": "name",
+      "description": "description",
+      "genre": "genre",
+      "creator": "creator",
+      "platforms": "platforms",
+      "url": "url"
+    },
+    "check": "https://rpgful.com/",
+    "receipt": "New confirmation from RPGful that this specific suggestion was received, queued or published.",
+    "verification": "Submit only an authorized RPG with an evidenced studio and play or store link. Use 20–300 characters. Skip optional files, private links and contact. Stop on a human check. Verify the live index card and destination.",
+    "days": 5,
+    "reviewed": "2026-12-18",
+    "fee": "stated",
+    "consent": "display",
+    "terms": "https://rpgful.com/terms"
+  },
+  {
+    "id": "gratistack",
+    "name": "Gratistack",
+    "mode": "agent",
+    "submit": "https://gratistack.com/submit",
+    "requires": [
+      "free-tool"
+    ],
+    "fields": {
+      "name": "name",
+      "url": "url"
+    },
+    "check": "https://gratistack.com/",
+    "receipt": "New confirmation from Gratistack that this specific suggestion was received, queued or published.",
+    "verification": "Only a genuine free alternative to paid software. Choose the free editor queue, skip notifications and optional upgrades. Verify the public catalog page and original site.",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "fee": "stated",
+    "consent": "check",
+    "terms": "https://gratistack.com/terms"
+  },
+  {
+    "id": "agentskillshub",
+    "name": "AgentSkillsHub",
+    "mode": "agent",
+    "submit": "https://agentskillshub.top/submit/",
+    "requires": [
+      "agent-resource"
+    ],
+    "fields": {
+      "repository": "repository"
+    },
+    "check": "https://agentskillshub.top/",
+    "receipt": "New confirmation from AgentSkillsHub that this specific suggestion was received, queued or published.",
+    "verification": "Only use the standard free skill or MCP review. Require an official public repository, README, license and either active commits or ten stars. Skip creator verification, paid fast-track and contact forms. Check the indexed result and origin.",
+    "days": 7,
+    "reviewed": "2026-12-18",
+    "fee": "stated",
+    "consent": "check"
+  }
+]
