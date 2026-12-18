@@ -1,11 +1,16 @@
-# SEO Directory Submit
+# [SEO Directory Submit](https://github.com/xwzhong/seo-directory-submit)
 
-[![目录数量](https://img.shields.io/badge/directories-61-087F71)](skills/seo-directory-submit/references/directories.md)
-[![版本](https://img.shields.io/badge/v1.0.0-preview-4C6380)](CHANGELOG.md)
-[![测试](https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg)](https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml)
-[![许可证](https://img.shields.io/badge/license-MIT-475569)](LICENSE)
+<p align="center">
+  <a href="README.md">🇺🇸&nbsp;English</a> | <strong>🇨🇳&nbsp;简体中文</strong> | <a href="docs/i18n/README.zh-Hant.md">🇭🇰&nbsp;繁體中文</a> | <a href="docs/i18n/README.ja.md">🇯🇵&nbsp;日本語</a> | <a href="docs/i18n/README.es.md">🇪🇸&nbsp;Español</a> | <a href="docs/i18n/README.de.md">🇩🇪&nbsp;Deutsch</a><br>
+  <a href="docs/i18n/README.fr.md">🇫🇷&nbsp;Français</a> | <a href="docs/i18n/README.pt.md">🇧🇷&nbsp;Português</a> | <a href="docs/i18n/README.ru.md">🇷🇺&nbsp;Русский</a> | <a href="docs/i18n/README.it.md">🇮🇹&nbsp;Italiano</a> | <a href="docs/i18n/README.nl.md">🇳🇱&nbsp;Nederlands</a> | <a href="docs/i18n/README.pl.md">🇵🇱&nbsp;Polski</a>
+</p>
 
-[English](README.md) · **简体中文** · [查看导航站清单](skills/seo-directory-submit/references/directories.md) · [使用指南](docs/guide.zh-CN.md)
+<p align="center">
+  <a href="skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-61-087F71" alt="目录数量"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/v1.0.0-preview-4C6380" alt="版本"></a>
+  <a href="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml"><img src="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg" alt="测试"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="许可证"></a>
+</p>
 
 **只给一个域名，自动投稿到免费导航站，拿到可核对的收录链接。**
 

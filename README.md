@@ -1,11 +1,16 @@
-# SEO Directory Submit
+# [SEO Directory Submit](https://github.com/xwzhong/seo-directory-submit)
 
-[![Directories](https://img.shields.io/badge/directories-61-087F71)](skills/seo-directory-submit/references/directories.md)
-[![Version](https://img.shields.io/badge/v1.0.0-preview-4C6380)](CHANGELOG.md)
-[![Tests](https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg)](https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/license-MIT-475569)](LICENSE)
+<p align="center">
+  <strong>🇺🇸&nbsp;English</strong> | <a href="README.zh-CN.md">🇨🇳&nbsp;简体中文</a> | <a href="docs/i18n/README.zh-Hant.md">🇭🇰&nbsp;繁體中文</a> | <a href="docs/i18n/README.ja.md">🇯🇵&nbsp;日本語</a> | <a href="docs/i18n/README.es.md">🇪🇸&nbsp;Español</a> | <a href="docs/i18n/README.de.md">🇩🇪&nbsp;Deutsch</a><br>
+  <a href="docs/i18n/README.fr.md">🇫🇷&nbsp;Français</a> | <a href="docs/i18n/README.pt.md">🇧🇷&nbsp;Português</a> | <a href="docs/i18n/README.ru.md">🇷🇺&nbsp;Русский</a> | <a href="docs/i18n/README.it.md">🇮🇹&nbsp;Italiano</a> | <a href="docs/i18n/README.nl.md">🇳🇱&nbsp;Nederlands</a> | <a href="docs/i18n/README.pl.md">🇵🇱&nbsp;Polski</a>
+</p>
 
-**English** · [简体中文](README.zh-CN.md) · [Browse directories](skills/seo-directory-submit/references/directories.md) · [User guide](docs/guide.md)
+<p align="center">
+  <a href="skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-61-087F71" alt="Directories"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/v1.0.0-preview-4C6380" alt="Version"></a>
+  <a href="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml"><img src="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg" alt="Tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="License"></a>
+</p>
 
 **Submit your site to free directories with one prompt. See which listings go live.**
 
