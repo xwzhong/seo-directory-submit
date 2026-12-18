@@ -1,0 +1,137 @@
+# SEO Directory Submit user guide
+
+[Back to the README](../README.md) · **English** · [简体中文](guide.zh-CN.md)
+
+[Installation](#installation) · [Agent support](#agent-support) · [Directory selection](#directory-selection) · [Tracking](#tracking) · [Daily checks](#daily-checks) · [CLI](#cli) · [FAQ](#faq)
+
+## Installation
+
+Use Node.js 22.20 or later, npm, and an agent with shell access. The first network operation installs pinned dependencies under `~/.seo-directory-submit/` using `npm ci --ignore-scripts`. The skill uses an existing Chrome, Edge, or compatible Chromium for Playwright forms. It does not download a browser.
+
+Choose **one** installation method. Reload your agent after installation.
+
+### Skills CLI
+
+Install globally and select your agents in the [Skills CLI](https://github.com/vercel-labs/skills).
+
+```sh
+npx skills add xwzhong/seo-directory-submit -g
+```
+
+To target just one client, use the corresponding command.
+
+| Client | Global install |
+|---|---|
+| Codex | `npx skills add xwzhong/seo-directory-submit -g -a codex` |
+| Claude Code | `npx skills add xwzhong/seo-directory-submit -g -a claude-code` |
+| Cursor | `npx skills add xwzhong/seo-directory-submit -g -a cursor` |
+
+For a local checkout, run `npx skills add . -g` in the repository root.
+
+### WorkBuddy
+
+1. From a checkout of this repository, run `python scripts/package.py` with Python 3.10 or later.
+2. Find `dist/seo-directory-submit-v1.0.0.zip` and its `.sha256` file. Check the digest before importing. The skill ZIP has `SKILL.md` at its root. GitHub’s repository ZIP contains the full project and needs the build step.
+3. In WorkBuddy, open **技能 → 添加技能 → 上传技能** and select the skill ZIP. See [WorkBuddy’s upload guide](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market).
+
+### Manual copy
+
+Copy the entire [skill folder](../skills/seo-directory-submit) to the location your client reads, such as `~/.agents/skills/seo-directory-submit/` or `~/.claude/skills/seo-directory-submit/`. Keep the scripts, references, and dependency lockfile together.
+
+## Agent support
+
+The skill follows the [Agent Skills specification](https://agentskills.io/specification). Use the [Skills CLI directory](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) for supported agent names and installation paths.
+
+| Status | Clients |
+|---|---|
+| First clients targeted for validation | Codex, Claude Code, Cursor, WorkBuddy |
+| Other compatibility targets | GitHub Copilot, Gemini CLI, OpenCode, Windsurf, Cline, Antigravity, Kiro CLI |
+| Additional targets | CodeBuddy, Qwen Code, Kimi Code CLI, Qoder, Trae, OpenClaw, Roo Code, Amp, Goose |
+
+End-to-end client validation is pending. A client that discovers the skill still needs permission to run Node.js, use HTTPS, save local history, and operate a browser for applicable routes. Scheduled verification also requires access to the local scheduler.
+
+For a first look, ask “Preview which free directories match example.com without submitting.” Replace the example with your site. A preview checks the homepage and local rules. Final eligibility depends on the live form and terms.
+
+## Directory selection
+
+The [catalog](../skills/seo-directory-submit/references/directories.md) records **32 previously reviewed free routes** and **29 more with a provider-stated free option**. Some providers offer paid upgrades. The agent uses only the free path.
+
+1. The skill checks the public HTTPS homepage, redirects, canonical URL and indexing directives. It extracts the name, description, language and relevant site features.
+2. It matches the site to directory requirements. For example, a free tool can qualify for PromoteIndex. MCPVault looks for a public MCP server repository linked by the site.
+3. It checks local attempts and public evidence before sending. If the agent needs to operate the form itself, it also confirms eligibility, pricing and permissions in the browser.
+4. The skill records the attempt in SQLite before submission. A conflicting record blocks another attempt. It saves the receipt and checks separately for a public entry.
+
+| Route | Directories | What runs |
+|---|---:|---|
+| Official API | 3 | Node.js sends the provider’s required public fields. |
+| Playwright | 18 | An isolated browser session handles supported forms. |
+| Agent browser | 40 | The agent checks and completes eligible forms with its browser tools. The CLI marks these forms for the agent to handle. |
+
+### Content and permissions
+
+Use a site you’re authorized to promote. Ordinary consent to display, format or edit an authorized listing is allowed. A platform may separately restrict automation. For example, [TuringLinks](https://turinglinks.com/terms) bars automated bulk submissions. Skip any route whose rules cannot be met.
+
+Optional contact and artwork fields stay blank. Required images must come from a verified, authorized public source and meet the provider’s limits. A public URL alone does not establish reuse rights. The agent skips private screenshots, unverifiable claims, extra marketing rights and transfers of ownership. Where CC0 applies, the material must already carry that dedication.
+
+## Tracking
+
+The private ledger is `~/.seo-directory-submit/submissions.sqlite`. Each full hostname and directory ID has one current record plus event history. Subdomains have separate histories. The local `status` command covers the entire catalog. A run with `--only` reports only that selection.
+
+| Measure | What counts |
+|---|---|
+| Submitted | The provider gave a positive receipt. Some entries may still await a decision. |
+| Not submitted | No confirmed submission. This includes skips, pre-existing listings without a receipt, and uncertain deliveries. |
+| Listed | A public entry or published directory API record matches the site. A private draft, HTTP 200, or receipt alone is insufficient. |
+| Pending | A confirmed submission still lacks a public listing or final decision. |
+| Uncertain | Delivery could not be confirmed. The attempt is held for verification. |
+
+**Submitted + not submitted = directories selected.** Listings overlap those groups. The report separates pre-existing listings, listings observed after acceptance, and entries whose origin is unclear. Check the latest verification result if a previously confirmed link becomes unavailable.
+
+CSV exports stay in the same private folder. Before changing devices, retain your records and review earlier submissions. A directory’s public search may be incomplete. The skill stores provider management keys through Windows DPAPI, macOS Keychain, or Linux Secret Service. If secure storage fails, it discards the key and reports a warning. See [Security](../SECURITY.md).
+
+## Daily checks
+
+Ask “Enable daily listing checks for example.com.” Verification runs at **10 AM local time** for due pending and uncertain attempts only. It never initiates a new submission.
+
+| Windows | macOS | Linux |
+|---|---|---|
+| Task Scheduler | LaunchAgent | User systemd timer |
+
+Ask to show, pause, resume, or remove the schedule for a domain. Use `enable` to resume or update a moved installation. Remove schedules before uninstalling the skill.
+
+## CLI
+
+Run these commands from the [installed skill directory](../skills/seo-directory-submit). Replace `example.com` with your own domain.
+
+**Read and export** · `list`, `status`, and `export` work locally. `dry-run` fetches the homepage. `verify` contacts directories.
+
+```sh
+node scripts/cli.mjs list
+node scripts/cli.mjs dry-run example.com
+node scripts/cli.mjs status example.com
+node scripts/cli.mjs verify example.com
+node scripts/cli.mjs export example.com
+```
+
+**Submit** · This command can publish information. Use `--only` to select IDs from the catalog. Omit that flag to consider the full catalog. The same flag works for previews and verification.
+
+```sh
+node scripts/cli.mjs submit example.com --only techtools,sharely
+```
+
+**Schedule** · Choose one action.
+
+| Action | Command |
+|---|---|
+| Enable or resume | `node scripts/cli.mjs schedule example.com enable` |
+| Inspect | `node scripts/cli.mjs schedule example.com status` |
+| Pause | `node scripts/cli.mjs schedule example.com pause` |
+| Remove | `node scripts/cli.mjs schedule example.com remove` |
+
+## FAQ
+
+**Why did the preview show more matches than the final report?** The live form may have changed. A fee, sign-in, mandatory email, backlink, CAPTCHA, or missing browser capability can block a route. Check the per-directory reason.
+
+**What happens if the agent stops mid-submission?** The reservation survives a restart. Ask the agent to verify the site, then continue. The skill avoids resending confirmed or uncertain attempts.
+
+**Can I use this for a list of domains?** Work with one authorized website at a time. Choose relevant directories and respect their terms. Publication does not guarantee indexing or search ranking.

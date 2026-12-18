@@ -1,154 +1,90 @@
 # SEO Directory Submit
 
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/v1.0.0-unreleased-lightgrey)](CHANGELOG.md)
+[![Directories](https://img.shields.io/badge/directories-61-087F71)](skills/seo-directory-submit/references/directories.md)
+[![Version](https://img.shields.io/badge/v1.0.0-preview-4C6380)](CHANGELOG.md)
 [![Tests](https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg)](https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-MIT-475569)](LICENSE)
 
-[English](README.md) · [简体中文](README.zh-CN.md)
+**English** · [简体中文](README.zh-CN.md) · [Browse directories](skills/seo-directory-submit/references/directories.md) · [User guide](docs/guide.md)
 
-Submit one website to relevant free directories using its domain. The skill reads public site metadata, finds matching directories in a maintained catalog, checks for duplicates and tracks each submission and listing locally.
+**Submit your site to free directories with one prompt. See which listings go live.**
 
-**Development preview.** The catalog includes 61 directories with evidence of a free submission option. Client installation and live acceptance testing are still pending.
+Give Codex, Claude Code, or Cursor your domain. Your agent checks for matches across [61 directories](skills/seo-directory-submit/references/directories.md), fills out forms from your public homepage, and returns links you can verify.
+
+No directory accounts, email, or API keys required. Pick up where you left off without keeping a spreadsheet.
 
 ## Quick start
 
-With the skill installed, ask your agent to submit a public website you are authorized to promote. Replace the example with your domain.
-
-```text
-Submit example.com to free website directories.
-```
-
-The domain is the only input. You do not need to provide an email address, phone number, account, description, category, API key or image. The agent skips directories when required information cannot be obtained safely. To see matches before sending anything, ask for a preview.
-
-## Installation
-
-Use Node.js 22.20+ with npm and a client that can run commands and access the network. The first network operation installs pinned runtime dependencies in your home directory using `npm ci --ignore-scripts`. Form automation uses an installed Chrome, Edge or compatible Chromium. No browser is downloaded.
-
-### Skills CLI
-
-Install globally with [Vercel Skills CLI](https://github.com/vercel-labs/skills).
+Install with the [Skills CLI](https://github.com/vercel-labs/skills) using Node.js 22.20+ and npm.
 
 ```sh
 npx skills add xwzhong/seo-directory-submit -g
 ```
 
-Or choose one agent.
+In your agent, replace `example.com` with a domain you’re authorized to promote.
 
-```sh
-npx skills add xwzhong/seo-directory-submit -g -a codex
-npx skills add xwzhong/seo-directory-submit -g -a claude-code
-npx skills add xwzhong/seo-directory-submit -g -a cursor
+```text
+Submit example.com to free website directories.
 ```
 
-For a local checkout, run `npx skills add . -g` in the repository root. For manual installation copy the entire [skill folder](skills/seo-directory-submit) to a supported location such as `~/.agents/skills/seo-directory-submit/` or `~/.claude/skills/seo-directory-submit/`. Reload the agent.
+**Prefer to look first?** Ask “Which directories fit example.com? Preview only.” The agent reads your homepage without submitting anything.
 
-### WorkBuddy
+[Codex, Claude Code & Cursor](docs/guide.md#installation) · [WorkBuddy ZIP](docs/guide.md#workbuddy) · [Other agents](docs/guide.md#agent-support)
 
-Build from source with `python scripts/package.py` or use the ZIP and matching SHA-256 file from the release when published. Check the digest, then [upload the skill](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) using `dist/seo-directory-submit-v1.0.0.zip`. The archive contains `SKILL.md` at its root. Manual installation uses the complete folder in the client's skills directory.
+> **Preview status** · Client installation and live submission testing are pending. Your agent needs shell and network access. Web forms also need browser access.
 
-## Supported agents
+## What you get back
 
-The skill follows the [Agent Skills specification](https://agentskills.io/specification). Check the [current CLI agent list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) for identifiers and paths.
+**Sample report** · `example.com` · 8 selected directories · Illustrative data
 
-| Status | Clients |
-|---|---|
-| Tested end to end | Pending |
-| Priority targets | Codex, Claude Code, Cursor, WorkBuddy |
-| Other compatibility targets | GitHub Copilot, Gemini CLI, OpenCode, Windsurf, Cline, Antigravity, Kiro CLI |
-| Additional targets | CodeBuddy, Qwen Code, Kimi Code CLI, Qoder, Trae, OpenClaw, Roo Code, Amp, Goose |
-
-Recognizing a skill only establishes discovery. API access requires the runtime and outbound HTTPS. Web forms also need a browser. Some routes depend on the agent's browser tools. Sandboxes, permissions and scheduler access vary.
-
-## Usage examples
-
-| Goal | Ask the agent |
-|---|---|
-| Preview matches | Preview free directories for example.com without submitting. |
-| Local progress | Show submission progress for example.com. |
-| Check public listings | Which directories list example.com now? |
-| Continue | Submit example.com to remaining eligible directories. |
-| Limit scope | Only submit example.com to TechTools Launchpad. |
-| Export | Export the directory records for example.com as CSV. |
-| Schedule | Enable daily listing checks for example.com. |
-| Stop | Stop daily listing checks for example.com. |
-
-From the installed skill folder, these are the equivalent building blocks. Only `submit` below sends submissions. A preview reads the homepage. Verification contacts directory services.
-
-```sh
-node scripts/cli.mjs list
-node scripts/cli.mjs dry-run example.com
-node scripts/cli.mjs submit example.com --only techtools,sharely
-node scripts/cli.mjs verify example.com
-node scripts/cli.mjs status example.com
-node scripts/cli.mjs export example.com
-```
-
-## How it works
-
-1. Normalize one full hostname, follow permitted HTTPS redirects and inspect the canonical URL, indexing directives and page metadata.
-2. Match the site's language, subject and features to the catalog. Skip self-submission and mismatches.
-3. Check the local ledger and public directory. Reserve the attempt in SQLite before a write.
-4. In catalog order, use a documented API or an isolated browser. The agent can complete eligible client-browser forms when tools are available.
-5. Save the receipt separately from published evidence. Close temporary browser sessions and report totals, links and reasons for skips.
-
-## Supported directories
-
-The [directory catalog](skills/seo-directory-submit/references/directories.md) covers **61 directories**. Each entry describes its scope, required fields, duplicate checks, receipt signals, public listing evidence and recheck interval.
-
-| Route | Entries | Examples |
+| Result | Count | What happened |
 |---|---:|---|
-| API | 3 | TechTools Launchpad, PromoteIndex, Seventh Feed |
-| Playwright form | 18 | Sharely, LinkWith, The Free Tools Directory |
-| Client browser | 40 | RecoPilotAI, MCPVault, Gratistack |
+| Submitted | **5** | 2 listings went live and 3 are under review. |
+| Not submitted | **3** | 1 was already listed, 1 required a login, and 1 timed out before delivery could be confirmed. |
+| Verified listings | **3** | 2 published after submission plus 1 pre-existing listing. |
 
-For **32 directories**, previous reviews identified a free submission path. **29 more** explicitly advertise a free option. The agent checks the live requirements before submitting. Some directories accept only specific languages or types of website. The catalog size does not predict how many will accept a particular site.
+Open the public links in your report to check the listings yourself. A receipt confirms submission. Only a public entry counts as listed. If delivery is uncertain, the agent saves the attempt and won’t send it again automatically.
 
-### Content permissions
+## What to ask next
 
-When you ask to submit a site you are authorized to promote, the agent may agree to ordinary display and editing for the listing, as in [The Free Tools Directory](https://thefreetoolsdirectory.com/terms). It skips unrelated marketing, rights transfers, unverifiable personal statements and any route requiring new platform authorization.
+| When you want to… | Ask your agent |
+|---|---|
+| Start small | “Only submit example.com to TechTools Launchpad.” |
+| Resume after a break | “Continue submitting example.com to the remaining eligible directories.” |
+| Read saved progress | “Show the submission report for example.com.” |
+| Check for new listings | “Which directories list example.com now? Show me the links.” |
+| Follow up automatically | “Check pending listings for example.com every day.” |
+| Stop daily checks | “Pause daily checks for example.com.” |
+| Share the results | “Export the directory report for example.com as CSV.” |
 
-A directory may require artwork. The agent can use a verified, authorized public icon, cover or screenshot if the browser supports it. It skips the route if rights, provenance or privacy are unclear. Optional contact and artwork fields stay empty. Source repositories, documentation and feeds must be linked publicly by the site.
+Daily checks are opt-in. At **10 AM local time**, they revisit pending or uncertain entries that are due for review. They never resubmit. [Scheduling and CLI commands](docs/guide.md#daily-checks)
 
-The CLI alone leaves client-browser routes for the agent. The agent verifies the free path, eligibility, permissions and duplicates before a single reservation. Actual availability depends on the domain, current terms, site changes and browser permissions. [TuringLinks](https://turinglinks.com/terms) prohibits automated bulk submissions. Only a single relevant URL is in scope.
+## Where can my site be listed?
 
-## Submission tracking
+The agent matches by language, topic, and features. Follow a directory name to see its submission and verification rules.
 
-SQLite history lives in `~/.seo-directory-submit/submissions.sqlite`. Each full hostname and directory ID has one current record and an event history. CSV exports go to the same private folder. A scoped run reports the selected directories. `status` shows the whole catalog.
+| Your site | Examples the agent can consider |
+|---|---|
+| Free web tool | [PromoteIndex](skills/seo-directory-submit/references/directories.md#promoteindex), [The Free Tools Directory](skills/seo-directory-submit/references/directories.md#the-free-tools-directory), [Gratistack](skills/seo-directory-submit/references/directories.md#gratistack) |
+| AI product | [CHAAAM](skills/seo-directory-submit/references/directories.md#chaaam), [RecoPilotAI](skills/seo-directory-submit/references/directories.md#recopilotai), [AI Tools Free Today](skills/seo-directory-submit/references/directories.md#ai-tools-free-today) |
+| Public MCP server | [MCPALL](skills/seo-directory-submit/references/directories.md#mcpall), [MCPVault](skills/seo-directory-submit/references/directories.md#mcpvault), [mcp.tc](skills/seo-directory-submit/references/directories.md#mcptc) |
+| Chinese-language site | [中文导航](skills/seo-directory-submit/references/directories.md#中文导航), [35 导航](skills/seo-directory-submit/references/directories.md#35-导航), [星云导航](skills/seo-directory-submit/references/directories.md#星云导航) |
+| Web design showcase | [Navbar Gallery](skills/seo-directory-submit/references/directories.md#navbar-gallery), [Footer](skills/seo-directory-submit/references/directories.md#footer), [HOVERSTAT.ES](skills/seo-directory-submit/references/directories.md#hoverstates) |
 
-- **Submitted** requires a positive receipt. **Unsubmitted** includes existing listings without a receipt, skips, refusals and uncertain deliveries. Together they equal the total.
-- **Listed** counts previously verified public entries. The report separates pre-existing entries, listings seen after acceptance and those without a clear attribution. Check the last result for stale evidence.
-- **Pending** means accepted without a confirmed listing or a final rejection. Uncertain deliveries are held for verification. Continuing a run never resends a recorded acceptance or uncertain attempt.
+[Explore all 61 directories](skills/seo-directory-submit/references/directories.md) · [How eligibility works](docs/guide.md#directory-selection)
 
-An HTTP 200, an editorial queue, a private preview or a draft alone cannot establish publication.
+The catalog includes **3 APIs**, **18 Playwright forms**, and **40 forms handled by the agent’s browser**. Availability depends on your site, current directory rules, and your agent’s tools.
 
-## Scheduled verification
+## Privacy and limits
 
-Off by default. At 10:00 local time Windows Task Scheduler, a macOS LaunchAgent or a Linux user systemd timer checks only due, unresolved attempts. No automatic resubmission occurs. The operating system must allow scheduling for the user. Run `enable` to resume or update a moved installation. Remove schedules before uninstalling.
-
-```sh
-node scripts/cli.mjs schedule example.com enable
-node scripts/cli.mjs schedule example.com status
-node scripts/cli.mjs schedule example.com pause
-node scripts/cli.mjs schedule example.com remove
-```
-
-## Privacy and security
-
-Directory lookups may disclose the domain. Each submission goes directly from your computer to the selected directory. No centralized submission history is sent. Public metadata may be published by the directory.
-
-Keys returned by providers use Windows DPAPI, macOS Keychain or Linux Secret Service via `secret-tool`. If storage fails, the key is discarded and the report warns you. Treat exports as private. See [Security](SECURITY.md).
-
-## Limitations and FAQ
-
-**Why was a directory skipped?** A website may be irrelevant, a form may have changed, or a provider may require login, human verification, a backlink or payment. The skill does not bypass restrictions. Review the recorded reason.
-
-**Can the skill find all previous submissions?** Public lookups can be incomplete. Keep the local ledger and check earlier project records before submitting from another device. Skip cases with uncertain delivery.
-
-**Will rankings improve?** Directory publication, search indexing and search ranking are separate outcomes. No placement count or ranking change is guaranteed. Submit only relevant websites and follow [Google's spam policies](https://developers.google.com/search/docs/essentials/spam-policies).
+- **Free submissions only.** The agent skips directories that require payment, registration, contact details, a backlink, or human verification. It uses only material you have permission to share.
+- **History stays local.** Receipts and listing evidence live in `~/.seo-directory-submit/`. Directory lookups may disclose your domain. Each submission goes directly to the selected directory.
+- **Resume on the same machine.** The agent checks saved attempts and public entries to avoid duplicates. Keep your history when switching devices. [How tracking works](docs/guide.md#tracking)
+- **Directory listings, search indexing, and rankings are separate outcomes.** No placement or ranking is guaranteed. Follow [Google’s spam policies](https://developers.google.com/search/docs/essentials/spam-policies).
 
 ## Contributing
 
-See [Contributing](CONTRIBUTING.md) for catalog rules, offline fixtures and packaging. Read the [changelog](CHANGELOG.md) for release status.
+[Suggest a free directory](https://github.com/xwzhong/seo-directory-submit/issues/new?template=directory.md) · [Report a broken submission](https://github.com/xwzhong/seo-directory-submit/issues/new?template=bug.md) · [Contributor guide](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 ## License
 
