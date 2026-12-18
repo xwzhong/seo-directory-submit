@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="../../skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-61-087F71" alt="Katalogi"></a>
+  <a href="../../skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-62-087F71" alt="Katalogi"></a>
   <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/v1.0.0-preview-4C6380" alt="Wersja"></a>
   <a href="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml"><img src="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg" alt="Testy"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="Licencja"></a>
@@ -14,7 +14,7 @@
 
 **Jednym poleceniem zgłoś stronę do bezpłatnych katalogów i sprawdź, które wpisy zostały opublikowane.**
 
-Podaj domenę w Codex, Claude Code lub Cursor. Agent wybierze odpowiednie pozycje spośród [61 katalogów](../../skills/seo-directory-submit/references/directories.md), wypełni formularze na podstawie publicznej strony głównej i zwróci linki do opublikowanych wpisów.
+Podaj domenę w Codex, Claude Code lub Cursor. Agent wybierze odpowiednie pozycje spośród [62 katalogów](../../skills/seo-directory-submit/references/directories.md), wypełni formularze na podstawie publicznej strony głównej i zwróci linki do opublikowanych wpisów.
 
 Nie potrzebujesz kont w katalogach, adresu e-mail ani kluczy API. Możesz wznowić pracę bez prowadzenia własnego arkusza.
 
@@ -76,9 +76,9 @@ Agent uwzględnia język, temat i funkcje strony. Kliknij nazwę katalogu, aby p
 | Strona w języku chińskim | [中文导航](../../skills/seo-directory-submit/references/directories.md#中文导航), [35 导航](../../skills/seo-directory-submit/references/directories.md#35-导航), [星云导航](../../skills/seo-directory-submit/references/directories.md#星云导航) |
 | Projekty stron | [Navbar Gallery](../../skills/seo-directory-submit/references/directories.md#navbar-gallery), [Footer](../../skills/seo-directory-submit/references/directories.md#footer), [HOVERSTAT.ES](../../skills/seo-directory-submit/references/directories.md#hoverstates) |
 
-[Zobacz wszystkie 61 katalogów](../../skills/seo-directory-submit/references/directories.md) · [Kryteria wyboru (po angielsku)](../../docs/guide.md#directory-selection)
+[Zobacz wszystkie 62 katalogów](../../skills/seo-directory-submit/references/directories.md) · [Kryteria wyboru (po angielsku)](../../docs/guide.md#directory-selection)
 
-Na liście są **3 interfejsy API**, **18 formularzy obsługiwanych przez Playwright** oraz **40 formularzy obsługiwanych przez przeglądarkę agenta**. Dostępność zależy od strony, bieżących zasad i narzędzi agenta.
+Na liście są **4 interfejsy API**, **18 formularzy obsługiwanych przez Playwright** oraz **40 formularzy obsługiwanych przez przeglądarkę agenta**. Dostępność zależy od strony, bieżących zasad i narzędzi agenta.
 
 ## Prywatność i ograniczenia
 

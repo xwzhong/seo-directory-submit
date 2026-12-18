@@ -22,10 +22,10 @@ const publicUrl='https://techtools.cz/launchpad-api/tools/42'
 const opts=db=>({host,dirs:[first],db,action:'submit',getProfile:async()=>site,
   lookup:async()=>({result:'not_seen'}),api:async()=>accepted,forms:{close(){}}})
 
-test('catalog contains 61 distinct free routes with public evidence rules',()=>{
-  assert.equal(catalog.length,61)
-  assert.equal(new Set(catalog.map(d=>new URL(d.submit).hostname)).size,61)
-  assert.deepEqual(['api','form','agent'].map(mode=>catalog.filter(d=>d.mode===mode).length),[3,18,40])
+test('catalog contains 62 distinct free routes with public evidence rules',()=>{
+  assert.equal(catalog.length,62)
+  assert.equal(new Set(catalog.map(d=>new URL(d.submit).hostname)).size,62)
+  assert.deepEqual(['api','form','agent'].map(mode=>catalog.filter(d=>d.mode===mode).length),[4,18,40])
   assert.equal(new Set(catalog.map(x=>x.id)).size,catalog.length)
   for(const d of catalog){
     assert.match(d.id,/^[a-z0-9-]+$/)
@@ -267,4 +267,68 @@ test('display and editorial licenses differ from platform and marketing permissi
   assert.equal(consentGate('A perpetual, irrevocable license'),'additional_consent_or_data')
   assert.equal(consentGate('许可用于营销用途'),'additional_consent_or_data')
   assert.equal(consentGate('Do not use automated submissions without permission'),'terms_restrict')
+})
+
+const sot=by('sitesontop')
+const page='https://sitesontop.com/en/sites/example.org/'
+const publicRecord={domain:host,status:'listed',url:page}
+const detail=html('<h1>Example</h1><a data-out="example.org" href="https://example.org/">Visit</a>',page)
+const reply=(data,status=200,extra={})=>({...json(data,status),headers:{'content-type':'application/json',...extra}})
+const missing=reply({error:'not_found',next:'submit'},404)
+test('Sites on Top: precise public proof and fail-closed lookups',async()=>{
+  assert.equal(catalog[0],sot)
+  assert.deepEqual(payload(sot,site),{domain:host})
+  const check=(response,proof=html('inactive',page))=>verify(sot,site,{},async url=>url===page?proof:response)
+  assert.equal((await check(missing)).result,'not_seen')
+  assert.equal((await check({...html('Not Found'),status:404})).result,'api_unavailable')
+  assert.equal((await check(reply({error:'disabled'},404))).result,'disabled')
+  assert.equal((await check(reply({error:'processing'},409))).result,'processing')
+  assert.equal((await check(reply(publicRecord),detail)).url,page)
+  assert.equal((await check({...html('Not Found'),status:404},detail)).url,page)
+  for(const invalid of [html('example.org',page),html('<a href="https://example.org/">Visit</a>',page),
+    {...detail,url:page+'preview/'},html('Private preview'+detail.text,page)]) {
+    assert.equal((await check(reply(publicRecord),invalid)).url,undefined)
+  }
+})
+test('Sites on Top: receipts, rate limits, moderation and ambiguous delivery',async()=>{
+  const post=r=>send(sot,site,payload(sot,site),async()=>r)
+  for(const [status,data,state] of [
+    [201,{...publicRecord,created:true},'submitted'], [200,{...publicRecord,created:false},'uncertain'],
+    [201,{...publicRecord,created:false},'uncertain'], [201,{...publicRecord,created:true,domain:'other.org'},'uncertain'],
+    [201,{...publicRecord,created:true,url:page+'?key=bad'},'uncertain'],
+    [200,{ok:true},'uncertain'],[202,{status:'pending'},'uncertain'],
+    [400,{error:'invalid_domain'},'rejected'],[403,{error:'unavailable'},'rejected'],
+    [404,{error:'disabled'},'skipped'],[409,{error:'processing'},'uncertain'],
+    [422,{error:'unreachable',reason:'invalid_html'},'rejected'],
+    [429,{error:'rate_limited'},'limited'],[503,{error:'classification_unavailable'},'uncertain'],
+    [500,{},'uncertain']]) assert.equal((await post(reply(data,status))).state,state)
+  assert.equal((await post(reply({error:'rate_limited'},429,{'retry-after':'80'}))).wait,80)
+  assert.equal((await post(html('success'))).state,'uncertain')
+  assert.equal((await post(reply({error:'unavailable'},403))).reason,'site_unavailable')
+  assert.equal((await post(reply({error:'non_browser_api'},403))).reason,'unsupported_origin')
+})
+test('Sites on Top: API only, no profile needed, no duplicate after timeout or concurrent insert',async()=>{
+  for(const status of [200,201,504,404,503]){
+    const db=new Ledger(':memory:')
+    let writes=0, known=false
+    const args={host,dirs:[sot],db,action:'submit',getProfile:()=>assert.fail('unnecessary fetch'),
+      lookup:(d,p,row)=>verify(d,p,row,async url=>url===page && known?detail:known?reply(publicRecord):
+        status===404?{...html('missing'),status:404}:missing),
+      api:async(d,p,b)=>send(d,p,b,async()=>{
+        writes++
+        if(status===504)throw Error('timeout')
+        if(status===503)return reply({error:'classification_unavailable'},503,{'retry-after':'75'})
+        known=true
+        return reply({...publicRecord,created:status===201},status)
+      })}
+    const report=await run(args)
+    assert.equal(report.acceptedThisRun,status===201?1:0)
+    assert.equal(report.preexisting,status===200?1:0)
+    assert.equal(report.listed,status<300?1:0)
+    assert.equal(report.uncertain,status>=500?1:0)
+    if(status===503)assert.ok(Date.parse(report.rows[0].due)-Date.now()<77000)
+    await run(args)
+    assert.equal(writes,status===404?0:1)
+    db.close()
+  }
 })

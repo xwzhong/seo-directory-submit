@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="../../skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-61-087F71" alt="Directory"></a>
+  <a href="../../skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-62-087F71" alt="Directory"></a>
   <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/v1.0.0-preview-4C6380" alt="Versione"></a>
   <a href="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml"><img src="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg" alt="Test"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="Licenza"></a>
@@ -14,7 +14,7 @@
 
 **Proponi il tuo sito alle directory gratuite con una sola richiesta e verifica dove viene pubblicato.**
 
-Indica il tuo dominio a Codex, Claude Code o Cursor. L’agente sceglie le opzioni più adatte tra [61 directory](../../skills/seo-directory-submit/references/directories.md), compila i moduli usando le informazioni della pagina iniziale pubblica e ti restituisce i link da verificare.
+Indica il tuo dominio a Codex, Claude Code o Cursor. L’agente sceglie le opzioni più adatte tra [62 directory](../../skills/seo-directory-submit/references/directories.md), compila i moduli usando le informazioni della pagina iniziale pubblica e ti restituisce i link da verificare.
 
 Non servono account sulle directory, indirizzi e-mail o chiavi API. Puoi riprendere il lavoro senza tenere un foglio di calcolo.
 
@@ -76,9 +76,9 @@ L’agente considera lingua, argomento e funzionalità. Seleziona il nome di una
 | Sito in cinese | [中文导航](../../skills/seo-directory-submit/references/directories.md#中文导航), [35 导航](../../skills/seo-directory-submit/references/directories.md#35-导航), [星云导航](../../skills/seo-directory-submit/references/directories.md#星云导航) |
 | Progetto di web design | [Navbar Gallery](../../skills/seo-directory-submit/references/directories.md#navbar-gallery), [Footer](../../skills/seo-directory-submit/references/directories.md#footer), [HOVERSTAT.ES](../../skills/seo-directory-submit/references/directories.md#hoverstates) |
 
-[Esplora le 61 directory](../../skills/seo-directory-submit/references/directories.md) · [Criteri di selezione (in inglese)](../../docs/guide.md#directory-selection)
+[Esplora le 62 directory](../../skills/seo-directory-submit/references/directories.md) · [Criteri di selezione (in inglese)](../../docs/guide.md#directory-selection)
 
-Il catalogo comprende **3 API**, **18 moduli gestiti con Playwright** e **40 moduli gestiti dal browser dell’agente**. Le opzioni dipendono dal sito, dalle regole vigenti e dagli strumenti disponibili.
+Il catalogo comprende **4 API**, **18 moduli gestiti con Playwright** e **40 moduli gestiti dal browser dell’agente**. Le opzioni dipendono dal sito, dalle regole vigenti e dagli strumenti disponibili.
 
 ## Privacy e limiti
 

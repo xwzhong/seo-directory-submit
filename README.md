@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-61-087F71" alt="Directories"></a>
+  <a href="skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-62-087F71" alt="Directories"></a>
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/v1.0.0-preview-4C6380" alt="Version"></a>
   <a href="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml"><img src="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg" alt="Tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="License"></a>
@@ -14,7 +14,7 @@
 
 **Submit your site to free directories with one prompt. See which listings go live.**
 
-Give Codex, Claude Code, or Cursor your domain. Your agent checks for matches across [61 directories](skills/seo-directory-submit/references/directories.md), fills out forms from your public homepage, and returns links you can verify.
+Give Codex, Claude Code, or Cursor your domain. Your agent checks for matches across [62 directories](skills/seo-directory-submit/references/directories.md), fills out forms from your public homepage, and returns links you can verify.
 
 No directory accounts, email, or API keys required. Pick up where you left off without keeping a spreadsheet.
 
@@ -76,9 +76,9 @@ The agent matches by language, topic, and features. Follow a directory name to s
 | Chinese-language site | [中文导航](skills/seo-directory-submit/references/directories.md#中文导航), [35 导航](skills/seo-directory-submit/references/directories.md#35-导航), [星云导航](skills/seo-directory-submit/references/directories.md#星云导航) |
 | Web design showcase | [Navbar Gallery](skills/seo-directory-submit/references/directories.md#navbar-gallery), [Footer](skills/seo-directory-submit/references/directories.md#footer), [HOVERSTAT.ES](skills/seo-directory-submit/references/directories.md#hoverstates) |
 
-[Explore all 61 directories](skills/seo-directory-submit/references/directories.md) · [How eligibility works](docs/guide.md#directory-selection)
+[Explore all 62 directories](skills/seo-directory-submit/references/directories.md) · [How eligibility works](docs/guide.md#directory-selection)
 
-The catalog includes **3 APIs**, **18 Playwright forms**, and **40 forms handled by the agent’s browser**. Availability depends on your site, current directory rules, and your agent’s tools.
+The catalog includes **4 APIs**, **18 Playwright forms**, and **40 forms handled by the agent’s browser**. Availability depends on your site, current directory rules, and your agent’s tools.
 
 ## Privacy and limits
 

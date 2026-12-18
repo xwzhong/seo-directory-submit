@@ -73,6 +73,12 @@ Use a site you’re authorized to promote. Ordinary consent to display, format o
 
 Optional contact and artwork fields stay blank. Required images must come from a verified, authorized public source and meet the provider’s limits. A public URL alone does not establish reuse rights. The agent skips private screenshots, unverifiable claims, extra marketing rights and transfers of ownership. Where CC0 applies, the material must already carry that dedication.
 
+### Sites on Top
+
+This route sends only a domain. When selected alone, the provider checks the public homepage directly. The skill first checks `GET /api/v1/sites/{domain}`. Only a JSON `404 not_found` with `next=submit` permits a new `POST /api/v1/submissions`. An HTML error or disabled API never authorizes a submission.
+
+A `201` with `created=true` is a new receipt. A `200` with `created=false` means the entry already exists. Both require independent proof on the exact public detail page. A `403` can follow a negative public lookup because hidden records remain protected. Respect refusals and rate limits. After a timeout or incomplete review, check status without resending. Never switch to the website form.
+
 ## Tracking
 
 The private ledger is `~/.seo-directory-submit/submissions.sqlite`. Each full hostname and directory ID has one current record plus event history. Subdomains have separate histories. The local `status` command covers the entire catalog. A run with `--only` reports only that selection.
@@ -116,6 +122,7 @@ node scripts/cli.mjs export example.com
 **Submit** · This command can publish information. Use `--only` to select IDs from the catalog. Omit that flag to consider the full catalog. The same flag works for previews and verification.
 
 ```sh
+node scripts/cli.mjs submit example.com --only sitesontop
 node scripts/cli.mjs submit example.com --only techtools,sharely
 ```
 

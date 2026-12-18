@@ -1,5 +1,25 @@
 [
   {
+    "id": "sitesontop",
+    "name": "Sites on Top",
+    "mode": "api",
+    "submit": "https://sitesontop.com/api/v1/submissions",
+    "requires": [
+      "general"
+    ],
+    "fields": {
+      "domain": "domain"
+    },
+    "check": "https://sitesontop.com/api/v1/sites/{host}",
+    "receipt": "201 with created=true, listed, exact domain and public URL. 200 means existing.",
+    "verification": "Check the exact English detail page and its direct outbound link. Project supporter, first in the catalog. Only an explicit JSON not_found permits submission. Respect Retry-After.",
+    "days": 1,
+    "reviewed": "2026-12-19",
+    "fee": "stated",
+    "consent": "check",
+    "terms": "https://sitesontop.com/en/rules/"
+  },
+  {
     "id": "turinglinks",
     "name": "TuringLinks",
     "mode": "form",

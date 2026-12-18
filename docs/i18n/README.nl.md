@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="../../skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-61-087F71" alt="Webgidsen"></a>
+  <a href="../../skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-62-087F71" alt="Webgidsen"></a>
   <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/v1.0.0-preview-4C6380" alt="Versie"></a>
   <a href="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml"><img src="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg" alt="Tests"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="Licentie"></a>
@@ -14,7 +14,7 @@
 
 **Meld je site met één opdracht aan bij gratis webgidsen en bekijk welke vermeldingen online staan.**
 
-Geef Codex, Claude Code of Cursor je domeinnaam. De agent kiest geschikte webgidsen uit [61 opties](../../skills/seo-directory-submit/references/directories.md), vult formulieren in met informatie van je openbare homepage en geeft je links om de vermeldingen te controleren.
+Geef Codex, Claude Code of Cursor je domeinnaam. De agent kiest geschikte webgidsen uit [62 opties](../../skills/seo-directory-submit/references/directories.md), vult formulieren in met informatie van je openbare homepage en geeft je links om de vermeldingen te controleren.
 
 Je hebt geen accounts bij webgidsen, e-mailadres of API-sleutels nodig. Je kunt later verdergaan zonder zelf een spreadsheet bij te houden.
 
@@ -76,9 +76,9 @@ De agent selecteert op taal, onderwerp en functies. Klik op de naam van een webg
 | Chineestalige website | [中文导航](../../skills/seo-directory-submit/references/directories.md#中文导航), [35 导航](../../skills/seo-directory-submit/references/directories.md#35-导航), [星云导航](../../skills/seo-directory-submit/references/directories.md#星云导航) |
 | Webdesign | [Navbar Gallery](../../skills/seo-directory-submit/references/directories.md#navbar-gallery), [Footer](../../skills/seo-directory-submit/references/directories.md#footer), [HOVERSTAT.ES](../../skills/seo-directory-submit/references/directories.md#hoverstates) |
 
-[Bekijk alle 61 webgidsen](../../skills/seo-directory-submit/references/directories.md) · [Selectiecriteria (Engels)](../../docs/guide.md#directory-selection)
+[Bekijk alle 62 webgidsen](../../skills/seo-directory-submit/references/directories.md) · [Selectiecriteria (Engels)](../../docs/guide.md#directory-selection)
 
-De catalogus bevat **3 API’s**, **18 formulieren voor Playwright** en **40 formulieren voor de browser van de agent**. De mogelijkheden hangen af van je website, de actuele regels en de hulpmiddelen van je agent.
+De catalogus bevat **4 API’s**, **18 formulieren voor Playwright** en **40 formulieren voor de browser van de agent**. De mogelijkheden hangen af van je website, de actuele regels en de hulpmiddelen van je agent.
 
 ## Privacy en beperkingen
 

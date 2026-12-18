@@ -7,6 +7,7 @@ export function eligible(d,p) {
   if(d.mode==='paused')return 'paused'
   if(authorizedHost(new URL(d.submit).hostname,p.host))return 'self_submission'
   if(!d.requires.every(feature=>p.features.includes(feature)))return 'not_a_fit'
+  if(d.id==='sitesontop')return ''
   if(!p.name || (d.fields.description && !p.description))return 'insufficient_metadata'
   for(const field of ['feed','repository','docs','skillURL']){
     if(d.fields[field] && !p.references?.[field])return 'insufficient_metadata'
@@ -20,7 +21,11 @@ export async function run({host,dirs,db,action,now=new Date(),getProfile=profile
   const write=['submit','begin-form'].includes(action)
   if(action==='begin-form' && (dirs.length!==1 || dirs[0].mode==='api'))throw Error('Select one web directory')
   if(action==='begin-form' && !checked)throw Error('Check free access, terms, rights and duplicates first')
-  const site=write || action==='dry-run'?await getProfile(host):null
+  // This route accepts a domain only and validates the homepage independently.
+  const onlyDomain=dirs.length===1 && dirs[0].id==='sitesontop'
+  const site=write || action==='dry-run'
+    ? (onlyDomain?{host,url:'https://'+host+'/',features:['general']}:await getProfile(host))
+    : null
   const outcomes=[]
   let acceptedThisRun=0
   try {
@@ -67,7 +72,7 @@ export async function run({host,dirs,db,action,now=new Date(),getProfile=profile
         }
         const saved=db.finish(host,d,result)
         if(saved?.state==='submitted')acceptedThisRun++
-        if(saved && ['submitted','uncertain'].includes(saved.state) && saved.reason!=='rate_limited'){
+        if(saved && ['submitted','uncertain'].includes(saved.state) && saved.reason!=='rate_limited' && !result.wait){
           db.checked(host,d,await lookup(d,p,saved))
         }
       } catch {

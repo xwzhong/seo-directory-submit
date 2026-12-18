@@ -65,7 +65,7 @@ export class Ledger {
     return this.update(host,d.id,r=>{
       const at=now.toISOString()
       if(url) return {listing:url,checked:at,firstSeen:r.firstSeen||at,due:'',lastCheck:'public',
-        ...(['new','skipped','limited'].includes(r.state)?{state:'existing',reason:'already_listed'}:{})}
+        ...(['new','skipped','limited'].includes(r.state) || r.reason==='existing_receipt'?{state:'existing',reason:'already_listed'}:{})}
       if(result==='declined' && !r.listing && pending(r)) return {checked:at,lastCheck:result,due:'',decision:'declined'}
       return {checked:at,lastCheck:result,
         due:pending(r)?new Date(+now+(wait || d.days*86400)*1000).toISOString():r.due}

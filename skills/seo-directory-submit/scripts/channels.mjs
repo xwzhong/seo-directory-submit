@@ -50,8 +50,68 @@ function within(d,raw) {
   return u.href
 }
 
+
+const sotURL=p=>'https://sitesontop.com/en/sites/'+p.host+'/'
+const responseJSON=r=>/^application\/json(?:\s*;|$)/i.test(r.headers?.['content-type']||'')?json(r):null
+const listed=(data,p)=>data?.status==='listed' && data.domain===p.host && data.url===sotURL(p)
+
+async function checkSitesOnTop(d,p,get,proof) {
+  const url=sotURL(p)
+  if(proof && proof!==url)return unknown
+  let fallback={result:'api_unavailable'}
+  if(!proof) {
+    const r=await get(checkURL(d,p),{redirects:0})
+    const data=responseJSON(r)
+    if(r.status===429)return busy(r)
+    if(r.status===409 && data?.error==='processing')return {result:'processing',wait:delay(r)}
+    if(r.status===503)return {result:'unavailable',wait:delay(r)}
+    if(r.status===404 && data?.error==='not_found' && data.next==='submit')return absent
+    if(r.status===404 && data?.error==='disabled')fallback={result:'disabled'}
+    else if(r.status===200 && listed(data,p))fallback={result:'unverified_listing'}
+    else if(r.status!==404)return unknown
+  }
+  // A public detail may outlive the API. It can prove presence, never absence.
+  const r=await get(url,{redirects:0})
+  if(r.status===429)return busy(r)
+  if(r.status!==200 || r.url!==url || !/^text\/html\b/i.test(r.headers?.['content-type']||''))return fallback
+  const nodes=documentOf(r.text)
+  const text=nodes.find(n=>n.tag==='body')?.text || ''
+  if(/pending approval|awaiting (?:approval|moderation)|private preview|仅供预览|等待审核/i.test(text))return fallback
+  const outbound=nodes.some(n=>n.tag==='a' && n.a['data-out']===p.host &&
+    ['https://'+p.host+'/','http://'+p.host+'/'].includes(n.a.href))
+  return outbound && nodes.some(n=>n.tag==='h1' && n.text)?{url}:fallback
+}
+
+async function submitSitesOnTop(d,p,post) {
+  const unknown={state:'uncertain',reason:'no_receipt'}
+  let r
+  try {r=await post(d.submit,{body:{domain:p.host},timeout:95000,redirects:0})}
+  catch {return {...unknown,reason:'delivery_unknown'}}
+  const data=responseJSON(r)
+  if(!data)return unknown
+  if(r.status===201 && listed(data,p) && data.created===true)return {state:'submitted',reason:'accepted'}
+  if(r.status===200 && listed(data,p) && data.created===false)return {...unknown,reason:'existing_receipt'}
+  if(r.status===404 && data.error==='disabled')return {state:'skipped',reason:'api_disabled'}
+  if(r.status===429 && data.error==='rate_limited')return {state:'limited',reason:'rate_limited',wait:delay(r)}
+  if(r.status===409 && data.error==='processing')return {...unknown,reason:'processing',wait:delay(r)}
+  if(r.status===503){
+    const reason=['classification_unavailable','source_unavailable','incomplete'].includes(data.error)?data.error:'unavailable'
+    return {...unknown,reason,wait:delay(r)}
+  }
+  if(r.status===422 && data.error==='unreachable'){
+    const reason=['invalid_html','invalid_host','timeout','too_large','not_found','fetch_failed'].includes(data.reason)?data.reason:'unreachable'
+    return {state:'rejected',reason:'homepage_'+reason}
+  }
+  if(r.status===403 && data.error==='non_browser_api')return {state:'rejected',reason:'unsupported_origin'}
+  if(r.status===403 && data.error==='unavailable')return {state:'rejected',reason:'site_unavailable'}
+  if([400,403,405,415].includes(r.status) && typeof data.error==='string')
+    return {state:'rejected',reason:'refused_'+r.status}
+  return unknown
+}
+
 export async function verify(d,p,row={},get=http,proof='') {
   try {
+    if(d.id==='sitesontop')return await checkSitesOnTop(d,p,get,proof)
     if(proof) {
       const r=await get(within(d,proof))
       return publicPage(r,p)?{url:within(d,r.url)}:absent
@@ -131,6 +191,7 @@ export async function verify(d,p,row={},get=http,proof='') {
 }
 
 export function payload(d,p) {
+  if(d.id==='sitesontop')return {domain:p.host}
   if(d.id==='seventhfeed')return {url:p.url}
   if(d.id==='techtools')return {url:p.url,name:p.name,submitted_by:'SEO Directory Submit'}
   if(d.id==='promoteindex') {
@@ -142,6 +203,7 @@ export function payload(d,p) {
 }
 
 export async function send(d,p,body,post=http,save=saveKey) {
+  if(d.id==='sitesontop')return submitSitesOnTop(d,p,post)
   const r=await post(d.submit,{body,timeout:20000,redirects:0,
     headers:d.id==='promoteindex'?agentHeaders:{}})
   const data=json(r)

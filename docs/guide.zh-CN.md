@@ -73,6 +73,12 @@ npx skills add xwzhong/seo-directory-submit -g
 
 选填联系方式和图片留空。必须提供图片时，只使用来源明确、有权使用且符合格式和大小限制的公开素材。图片可以公开访问，并不代表可以转载。涉及私人截图、无法核实的声明、额外营销授权或版权转让时跳过。要求 CC0 的渠道只使用已有相应授权的资料。
 
+### Sites on Top
+
+只指定这个目录时，Skill 仅发送域名，由目录直接读取公开首页。先请求 `GET /api/v1/sites/{domain}`。只有 JSON `404 not_found` 且 `next=submit` 才允许新投稿。HTML 错误页或接口关闭时不会发送 `POST /api/v1/submissions`。
+
+`201` 且 `created=true` 表示新增受理，`200` 且 `created=false` 表示已有记录。两者都要独立核验公开详情页和外链。公开查询会隐藏非公开记录，所以查无公开条目后仍可能收到 `403` 拒绝。遵守拒绝和限流结果，超时或审核未完成时只复查，不自动重投，也不切换到网页表单。
+
 ## 进度与收录
 
 本地数据库位于 `~/.seo-directory-submit/submissions.sqlite`。完整域名与目录 ID 共同确定一条当前记录，并保留历史事件。子域名分别记录。`status` 显示整份清单的进度，使用 `--only` 时只汇报所选目录的结果。
@@ -116,6 +122,7 @@ node scripts/cli.mjs export example.com
 **投稿** · 以下命令可能公开网站信息。使用 `--only` 限定清单中的目录 ID，省略该参数时会考虑整个清单。预览和复查也支持这一参数。
 
 ```sh
+node scripts/cli.mjs submit example.com --only sitesontop
 node scripts/cli.mjs submit example.com --only techtools,sharely
 ```
 

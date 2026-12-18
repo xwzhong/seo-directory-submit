@@ -22,67 +22,68 @@ Client-browser rules describe fields and expected evidence. Confirm the exact cu
 
 | # | Directory | ID | Route | Fee | Consent | Scope | Site data | Days | Reviewed |
 |---:|---|---|---|---|---|---|---|---:|---|
-| 1 | [TuringLinks](https://turinglinks.com/submit) | `turinglinks` | Playwright | reviewed | [check](https://turinglinks.com/terms) | general | url | 1 | 2026-12-18 |
-| 2 | [Sharely](https://sharely.awpge.com/submit) | `sharely` | Playwright | reviewed | check | general | url, name, description, category | 1 | 2026-12-18 |
-| 3 | [Vellum](https://safelinku.top/add.php) | `vellum` | Playwright | reviewed | check | general | url, category | 1 | 2026-12-18 |
-| 4 | [RealRank](https://www.realrank.lol/submit) | `realrank` | Playwright | reviewed | check | general | url, name, tagline, description, category | 1 | 2026-12-18 |
-| 5 | [TechTools Launchpad](https://techtools.cz/launchpad-api/tools) | `techtools` | API | reviewed | check | tool | name, url | 1 | 2026-12-18 |
-| 6 | [PromoteIndex](https://promoteindex.com/api/v1/projects) | `promoteindex` | API | reviewed | check | free-tool | name, url, tagline, category | 7 | 2026-12-18 |
-| 7 | [中文导航](https://www.zwdh.com/submit) | `zwdh` | Playwright | reviewed | check | zh | url, name, description | 3 | 2026-12-18 |
-| 8 | [YS 导航](https://ysxx.win/#site-submission) | `ys` | Client browser | reviewed | check | zh | url, name, category, description | 7 | 2026-12-18 |
-| 9 | [35 导航](https://3553.me/submit/) | `dh35` | Playwright | reviewed | check | zh | url, name, description, category | 3 | 2026-12-18 |
-| 10 | [星云导航](https://dh.xysqcn.com/apply) | `nebula` | Playwright | reviewed | check | zh | url, name, category, description | 3 | 2026-12-18 |
-| 11 | [WebList](https://www.appli.st/) | `weblist` | Client browser | reviewed | cc0 | tool, independent | url, name, description, category, lang | 1 | 2026-12-18 |
-| 12 | [IndexAll](https://indexall.io/submit/) | `indexall` | Playwright | reviewed | check | tool | name, url, category | 7 | 2026-12-18 |
-| 13 | [Website Launches](https://websitelaunches.com/submit-site.php) | `launches` | Playwright | reviewed | check | launch | host | 3 | 2026-12-18 |
-| 14 | [Pithmark](https://pithmark.com/submit) | `pithmark` | Playwright | reviewed | check | tool, icon | name, url, category, description | 7 | 2026-12-18 |
-| 15 | [Free Instead](https://freeinstead.app/submit/) | `freeinstead` | Playwright | reviewed | check | free-tool | url | 14 | 2026-12-18 |
-| 16 | [FreeNoSignup](https://freenosignup.com/submit/) | `freenosignup` | Client browser | reviewed | check | no-login | name, url, category, description | 7 | 2026-12-18 |
-| 17 | [NavSphere](https://nav.newkit.site/submit) | `navsphere` | Playwright | reviewed | check | zh, tool | url, name, description, category | 7 | 2026-12-18 |
-| 18 | [TeaTimes](https://t.hsya.top/) | `teatimes` | Client browser | reviewed | check | zh, free-tool | url, name, description | 2 | 2026-12-18 |
-| 19 | [小罗导航](https://www.xiaoluozy.com/) | `xiaoluo` | Playwright | reviewed | check | zh, tool | name, category, url, description | 5 | 2026-12-18 |
-| 20 | [Web Glance](https://webglance.com/submit.php) | `webglance` | Client browser | reviewed | check | en | category, url, name, description | 7 | 2026-12-18 |
-| 21 | [Goldseat](https://www.goldseat.lol/) | `goldseat` | Client browser | reviewed | check | tool | url, category, name, description | 1 | 2026-12-18 |
-| 22 | [OGimage.gallery](https://www.ogimage.gallery/submit) | `ogimage` | Playwright | reviewed | check | og | url | 7 | 2026-12-18 |
-| 23 | [Navbar Gallery](https://www.navbar.gallery/submit) | `navbar` | Playwright | reviewed | check | navigation | url | 7 | 2026-12-18 |
-| 24 | [Footer](https://www.footer.design/submit) | `footer` | Client browser | reviewed | check | footer | url, name | 7 | 2026-12-18 |
-| 25 | [Loadmore](https://loadmo.re/submit-a-website) | `loadmore` | Client browser | reviewed | check | mobile | url, description | 7 | 2026-12-18 |
-| 26 | [HOVERSTAT.ES](https://www.hoverstat.es/submit/) | `hover` | Client browser | reviewed | check | design | url, description | 7 | 2026-12-18 |
-| 27 | [LinkWith](https://linkwith.us/submit-website) | `linkwith` | Playwright | reviewed | check | en | name, url, category, description | 3 | 2026-12-18 |
-| 28 | [Seventh Feed](https://seventhfeed.com/api/v1/submissions) | `seventhfeed` | API | reviewed | check | marketing | url | 1 | 2026-12-18 |
-| 29 | [Add-Page](https://www.add-page.com/siteadd/add_0_0.php) | `addpage` | Client browser | reviewed | check | en | url, name, description, category | 1 | 2026-12-18 |
-| 30 | [Information Crawler](https://www.informationcrawler.com/submit.php) | `informationcrawler` | Client browser | reviewed | check | en | name, url, category, description | 7 | 2026-12-18 |
-| 31 | [The Free Tools Directory](https://thefreetoolsdirectory.com/submit) | `freetools` | Playwright | reviewed | [display](https://thefreetoolsdirectory.com/terms) | free-tool, en | name, url, description | 7 | 2026-12-18 |
-| 32 | [Odd Sites](https://www.odd-sites.com/submit) | `oddsites` | Playwright | reviewed | check | en, unusual | url, pitch | 7 | 2026-12-18 |
-| 33 | [D-I-R Web Directory](https://d-i-r.com/submit.php) | `dirweb` | Client browser | stated | check | general | url, name, category, description | 7 | 2026-12-18 |
-| 34 | [来福利啦](https://www.lfll.cn/apply.html) | `lfll` | Client browser | stated | check | zh | url, category | 2 | 2026-12-18 |
-| 35 | [多搜搜 AI 导航](https://ai.duososo.com/submit/) | `duososo` | Client browser | stated | check | ai | name, url, description, category | 5 | 2026-12-18 |
-| 36 | [NoSignupTools](https://nosignuptools.com/submit) | `nosignuptools` | Client browser | stated | [check](https://nosignuptools.com/terms) | no-login | name, url, category, description, icon | 7 | 2026-12-18 |
-| 37 | [IAS Creator](https://iascreator.iasdigitalsolutions.site/submit) | `iascreator` | Client browser | stated | [check](https://iascreator.iasdigitalsolutions.site/terms) | creator | url, name, category, description, pricing | 7 | 2026-12-18 |
-| 38 | [TradesGauge](https://tradesgauge.com/submit) | `tradesgauge` | Client browser | stated | [check](https://tradesgauge.com/terms) | trades | name, url, category, trades | 7 | 2026-12-18 |
-| 39 | [Almanack7](https://xuqiyun.top/add.php) | `almanack7` | Client browser | stated | check | general | url, category | 3 | 2026-12-18 |
-| 40 | [AI Nav](https://qwenai.site/en/submit) | `qwenainav` | Client browser | stated | check | ai | name, url, description | 7 | 2026-12-18 |
-| 41 | [AIRapHub](https://airaphub.com/submit) | `airaphub` | Client browser | stated | [check](https://airaphub.com/terms-of-service) | music-ai | name, url, description, category, pricing, cover | 7 | 2026-12-18 |
-| 42 | [AI 工具导航 · Hero Tale](https://www.hero-tale.com/ai/submit.html) | `herotale` | Client browser | stated | check | ai | name, url, category, description | 7 | 2026-12-18 |
-| 43 | [NavXD](https://navxd.com/submit-tool?mode=tool) | `navxd` | Client browser | stated | check | ai | name, url, tagline, category, pricing | 5 | 2026-12-18 |
-| 44 | [AgentSkillsDir](https://agentskillsdir.com/submit) | `agentskillsdir` | Client browser | stated | [check](https://agentskillsdir.com/terms) | agent-resource | url | 7 | 2026-12-18 |
-| 45 | [AppsGit](https://www.appsgit.com/submit) | `appsgit` | Client browser | stated | [check](https://appsgit.com/terms) | selfhosted-oss | repository | 7 | 2026-12-18 |
-| 46 | [SaaS is dead](https://saasisdead.si/submit) | `saasisdead` | Client browser | stated | check | owned-software | name, url, description | 7 | 2026-12-18 |
-| 47 | [AI 独立制造所](https://indiemaker.cn/submit.html) | `indiemaker` | Client browser | stated | check | tool | name, url, description, creator, category | 3 | 2026-12-18 |
-| 48 | [CHAAAM](https://chaaam.com/submit/) | `chaaam` | Client browser | stated | check | ai | name, url, description | 7 | 2026-12-18 |
-| 49 | [AI Tools Free Today](https://aitoolsfree.today/submit) | `aitoolsfreetoday` | Client browser | stated | check | ai | name, url, category, description, productDescription, screenshot | 1 | 2026-12-18 |
-| 50 | [挖宝狗](https://wabaogou.com/static/wbg-submit/) | `wabaogou` | Client browser | stated | check | zh | name, domain, category, description | 7 | 2026-12-18 |
-| 51 | [Big Red Block Party](https://bigredblockparty.com/submit/) | `bigredblockparty` | Client browser | stated | check | nebraska-sports | name, metro, url | 7 | 2026-12-18 |
-| 52 | [RecoPilotAI](https://recopilotai.com/suggest-a-tool/) | `recopilotai` | Client browser | stated | [display](https://recopilotai.com/suggest-a-tool/) | ai | name, url, description | 7 | 2026-12-18 |
-| 53 | [Can My Agent Use](https://canmyagentuse.com/submit-app) | `canmyagentuse` | Client browser | stated | check | tool | name, url, description, docs | 7 | 2026-12-18 |
-| 54 | [PromptVault](https://promptvault-c25.pages.dev/submit) | `promptvault` | Client browser | stated | check | ai | url | 2 | 2026-12-18 |
-| 55 | [MCPALL](https://mcpall.com/submit) | `mcpall` | Client browser | stated | [check](https://mcpall.com/terms-of-service) | mcp | name, repository, description | 7 | 2026-12-18 |
-| 56 | [MCPVault](https://mcpvault.io/submit) | `mcpvault` | Client browser | stated | [check](https://mcpvault.io/terms) | mcp | repository | 1 | 2026-12-18 |
-| 57 | [mcp.tc](https://mcp.tc/submit) | `mcptc` | Client browser | stated | [check](https://mcp.tc/terms) | mcp | repository | 1 | 2026-12-18 |
-| 58 | [Dledir](https://dledir.com/submit) | `dledir` | Client browser | stated | [check](https://dledir.com/terms) | daily-game | url, name, category, description | 7 | 2026-12-18 |
-| 59 | [RPGful](https://rpgful.com/submit) | `rpgful` | Client browser | stated | [display](https://rpgful.com/terms) | rpg | name, description, genre, creator, platforms, url | 5 | 2026-12-18 |
-| 60 | [Gratistack](https://gratistack.com/submit) | `gratistack` | Client browser | stated | [check](https://gratistack.com/terms) | free-tool | name, url | 7 | 2026-12-18 |
-| 61 | [AgentSkillsHub](https://agentskillshub.top/submit/) | `agentskillshub` | Client browser | stated | check | agent-resource | repository | 7 | 2026-12-18 |
+| 1 | [Sites on Top](https://sitesontop.com/api/v1/submissions) | `sitesontop` | API | stated | [check](https://sitesontop.com/en/rules/) | general | domain | 1 | 2026-12-19 |
+| 2 | [TuringLinks](https://turinglinks.com/submit) | `turinglinks` | Playwright | reviewed | [check](https://turinglinks.com/terms) | general | url | 1 | 2026-12-18 |
+| 3 | [Sharely](https://sharely.awpge.com/submit) | `sharely` | Playwright | reviewed | check | general | url, name, description, category | 1 | 2026-12-18 |
+| 4 | [Vellum](https://safelinku.top/add.php) | `vellum` | Playwright | reviewed | check | general | url, category | 1 | 2026-12-18 |
+| 5 | [RealRank](https://www.realrank.lol/submit) | `realrank` | Playwright | reviewed | check | general | url, name, tagline, description, category | 1 | 2026-12-18 |
+| 6 | [TechTools Launchpad](https://techtools.cz/launchpad-api/tools) | `techtools` | API | reviewed | check | tool | name, url | 1 | 2026-12-18 |
+| 7 | [PromoteIndex](https://promoteindex.com/api/v1/projects) | `promoteindex` | API | reviewed | check | free-tool | name, url, tagline, category | 7 | 2026-12-18 |
+| 8 | [中文导航](https://www.zwdh.com/submit) | `zwdh` | Playwright | reviewed | check | zh | url, name, description | 3 | 2026-12-18 |
+| 9 | [YS 导航](https://ysxx.win/#site-submission) | `ys` | Client browser | reviewed | check | zh | url, name, category, description | 7 | 2026-12-18 |
+| 10 | [35 导航](https://3553.me/submit/) | `dh35` | Playwright | reviewed | check | zh | url, name, description, category | 3 | 2026-12-18 |
+| 11 | [星云导航](https://dh.xysqcn.com/apply) | `nebula` | Playwright | reviewed | check | zh | url, name, category, description | 3 | 2026-12-18 |
+| 12 | [WebList](https://www.appli.st/) | `weblist` | Client browser | reviewed | cc0 | tool, independent | url, name, description, category, lang | 1 | 2026-12-18 |
+| 13 | [IndexAll](https://indexall.io/submit/) | `indexall` | Playwright | reviewed | check | tool | name, url, category | 7 | 2026-12-18 |
+| 14 | [Website Launches](https://websitelaunches.com/submit-site.php) | `launches` | Playwright | reviewed | check | launch | host | 3 | 2026-12-18 |
+| 15 | [Pithmark](https://pithmark.com/submit) | `pithmark` | Playwright | reviewed | check | tool, icon | name, url, category, description | 7 | 2026-12-18 |
+| 16 | [Free Instead](https://freeinstead.app/submit/) | `freeinstead` | Playwright | reviewed | check | free-tool | url | 14 | 2026-12-18 |
+| 17 | [FreeNoSignup](https://freenosignup.com/submit/) | `freenosignup` | Client browser | reviewed | check | no-login | name, url, category, description | 7 | 2026-12-18 |
+| 18 | [NavSphere](https://nav.newkit.site/submit) | `navsphere` | Playwright | reviewed | check | zh, tool | url, name, description, category | 7 | 2026-12-18 |
+| 19 | [TeaTimes](https://t.hsya.top/) | `teatimes` | Client browser | reviewed | check | zh, free-tool | url, name, description | 2 | 2026-12-18 |
+| 20 | [小罗导航](https://www.xiaoluozy.com/) | `xiaoluo` | Playwright | reviewed | check | zh, tool | name, category, url, description | 5 | 2026-12-18 |
+| 21 | [Web Glance](https://webglance.com/submit.php) | `webglance` | Client browser | reviewed | check | en | category, url, name, description | 7 | 2026-12-18 |
+| 22 | [Goldseat](https://www.goldseat.lol/) | `goldseat` | Client browser | reviewed | check | tool | url, category, name, description | 1 | 2026-12-18 |
+| 23 | [OGimage.gallery](https://www.ogimage.gallery/submit) | `ogimage` | Playwright | reviewed | check | og | url | 7 | 2026-12-18 |
+| 24 | [Navbar Gallery](https://www.navbar.gallery/submit) | `navbar` | Playwright | reviewed | check | navigation | url | 7 | 2026-12-18 |
+| 25 | [Footer](https://www.footer.design/submit) | `footer` | Client browser | reviewed | check | footer | url, name | 7 | 2026-12-18 |
+| 26 | [Loadmore](https://loadmo.re/submit-a-website) | `loadmore` | Client browser | reviewed | check | mobile | url, description | 7 | 2026-12-18 |
+| 27 | [HOVERSTAT.ES](https://www.hoverstat.es/submit/) | `hover` | Client browser | reviewed | check | design | url, description | 7 | 2026-12-18 |
+| 28 | [LinkWith](https://linkwith.us/submit-website) | `linkwith` | Playwright | reviewed | check | en | name, url, category, description | 3 | 2026-12-18 |
+| 29 | [Seventh Feed](https://seventhfeed.com/api/v1/submissions) | `seventhfeed` | API | reviewed | check | marketing | url | 1 | 2026-12-18 |
+| 30 | [Add-Page](https://www.add-page.com/siteadd/add_0_0.php) | `addpage` | Client browser | reviewed | check | en | url, name, description, category | 1 | 2026-12-18 |
+| 31 | [Information Crawler](https://www.informationcrawler.com/submit.php) | `informationcrawler` | Client browser | reviewed | check | en | name, url, category, description | 7 | 2026-12-18 |
+| 32 | [The Free Tools Directory](https://thefreetoolsdirectory.com/submit) | `freetools` | Playwright | reviewed | [display](https://thefreetoolsdirectory.com/terms) | free-tool, en | name, url, description | 7 | 2026-12-18 |
+| 33 | [Odd Sites](https://www.odd-sites.com/submit) | `oddsites` | Playwright | reviewed | check | en, unusual | url, pitch | 7 | 2026-12-18 |
+| 34 | [D-I-R Web Directory](https://d-i-r.com/submit.php) | `dirweb` | Client browser | stated | check | general | url, name, category, description | 7 | 2026-12-18 |
+| 35 | [来福利啦](https://www.lfll.cn/apply.html) | `lfll` | Client browser | stated | check | zh | url, category | 2 | 2026-12-18 |
+| 36 | [多搜搜 AI 导航](https://ai.duososo.com/submit/) | `duososo` | Client browser | stated | check | ai | name, url, description, category | 5 | 2026-12-18 |
+| 37 | [NoSignupTools](https://nosignuptools.com/submit) | `nosignuptools` | Client browser | stated | [check](https://nosignuptools.com/terms) | no-login | name, url, category, description, icon | 7 | 2026-12-18 |
+| 38 | [IAS Creator](https://iascreator.iasdigitalsolutions.site/submit) | `iascreator` | Client browser | stated | [check](https://iascreator.iasdigitalsolutions.site/terms) | creator | url, name, category, description, pricing | 7 | 2026-12-18 |
+| 39 | [TradesGauge](https://tradesgauge.com/submit) | `tradesgauge` | Client browser | stated | [check](https://tradesgauge.com/terms) | trades | name, url, category, trades | 7 | 2026-12-18 |
+| 40 | [Almanack7](https://xuqiyun.top/add.php) | `almanack7` | Client browser | stated | check | general | url, category | 3 | 2026-12-18 |
+| 41 | [AI Nav](https://qwenai.site/en/submit) | `qwenainav` | Client browser | stated | check | ai | name, url, description | 7 | 2026-12-18 |
+| 42 | [AIRapHub](https://airaphub.com/submit) | `airaphub` | Client browser | stated | [check](https://airaphub.com/terms-of-service) | music-ai | name, url, description, category, pricing, cover | 7 | 2026-12-18 |
+| 43 | [AI 工具导航 · Hero Tale](https://www.hero-tale.com/ai/submit.html) | `herotale` | Client browser | stated | check | ai | name, url, category, description | 7 | 2026-12-18 |
+| 44 | [NavXD](https://navxd.com/submit-tool?mode=tool) | `navxd` | Client browser | stated | check | ai | name, url, tagline, category, pricing | 5 | 2026-12-18 |
+| 45 | [AgentSkillsDir](https://agentskillsdir.com/submit) | `agentskillsdir` | Client browser | stated | [check](https://agentskillsdir.com/terms) | agent-resource | url | 7 | 2026-12-18 |
+| 46 | [AppsGit](https://www.appsgit.com/submit) | `appsgit` | Client browser | stated | [check](https://appsgit.com/terms) | selfhosted-oss | repository | 7 | 2026-12-18 |
+| 47 | [SaaS is dead](https://saasisdead.si/submit) | `saasisdead` | Client browser | stated | check | owned-software | name, url, description | 7 | 2026-12-18 |
+| 48 | [AI 独立制造所](https://indiemaker.cn/submit.html) | `indiemaker` | Client browser | stated | check | tool | name, url, description, creator, category | 3 | 2026-12-18 |
+| 49 | [CHAAAM](https://chaaam.com/submit/) | `chaaam` | Client browser | stated | check | ai | name, url, description | 7 | 2026-12-18 |
+| 50 | [AI Tools Free Today](https://aitoolsfree.today/submit) | `aitoolsfreetoday` | Client browser | stated | check | ai | name, url, category, description, productDescription, screenshot | 1 | 2026-12-18 |
+| 51 | [挖宝狗](https://wabaogou.com/static/wbg-submit/) | `wabaogou` | Client browser | stated | check | zh | name, domain, category, description | 7 | 2026-12-18 |
+| 52 | [Big Red Block Party](https://bigredblockparty.com/submit/) | `bigredblockparty` | Client browser | stated | check | nebraska-sports | name, metro, url | 7 | 2026-12-18 |
+| 53 | [RecoPilotAI](https://recopilotai.com/suggest-a-tool/) | `recopilotai` | Client browser | stated | [display](https://recopilotai.com/suggest-a-tool/) | ai | name, url, description | 7 | 2026-12-18 |
+| 54 | [Can My Agent Use](https://canmyagentuse.com/submit-app) | `canmyagentuse` | Client browser | stated | check | tool | name, url, description, docs | 7 | 2026-12-18 |
+| 55 | [PromptVault](https://promptvault-c25.pages.dev/submit) | `promptvault` | Client browser | stated | check | ai | url | 2 | 2026-12-18 |
+| 56 | [MCPALL](https://mcpall.com/submit) | `mcpall` | Client browser | stated | [check](https://mcpall.com/terms-of-service) | mcp | name, repository, description | 7 | 2026-12-18 |
+| 57 | [MCPVault](https://mcpvault.io/submit) | `mcpvault` | Client browser | stated | [check](https://mcpvault.io/terms) | mcp | repository | 1 | 2026-12-18 |
+| 58 | [mcp.tc](https://mcp.tc/submit) | `mcptc` | Client browser | stated | [check](https://mcp.tc/terms) | mcp | repository | 1 | 2026-12-18 |
+| 59 | [Dledir](https://dledir.com/submit) | `dledir` | Client browser | stated | [check](https://dledir.com/terms) | daily-game | url, name, category, description | 7 | 2026-12-18 |
+| 60 | [RPGful](https://rpgful.com/submit) | `rpgful` | Client browser | stated | [display](https://rpgful.com/terms) | rpg | name, description, genre, creator, platforms, url | 5 | 2026-12-18 |
+| 61 | [Gratistack](https://gratistack.com/submit) | `gratistack` | Client browser | stated | [check](https://gratistack.com/terms) | free-tool | name, url | 7 | 2026-12-18 |
+| 62 | [AgentSkillsHub](https://agentskillshub.top/submit/) | `agentskillshub` | Client browser | stated | check | agent-resource | repository | 7 | 2026-12-18 |
 
 ## Provider instructions
 
@@ -94,6 +95,12 @@ Client-browser rules describe fields and expected evidence. Confirm the exact cu
 ## Receipt and public evidence
 
 `{host}` is the normalized host and `{url}` is the URL-encoded canonical homepage. The receipt patterns describe positive signals. A prior message, draft or redirect alone is insufficient.
+
+### Sites on Top
+
+- Check `https://sitesontop.com/api/v1/sites/{host}`
+- Receipt signal `201 with created=true, listed, exact domain and public URL. 200 means existing.`
+- Check the exact English detail page and its direct outbound link. Project supporter, first in the catalog. Only an explicit JSON not_found permits submission. Respect Retry-After.
 
 ### TuringLinks
 
