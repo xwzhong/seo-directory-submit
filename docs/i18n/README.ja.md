@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="../../skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-62-087F71" alt="ディレクトリ"></a>
-  <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.1-4C6380" alt="バージョン"></a>
+  <a href="https://github.com/xwzhong/seo-directory-submit/releases/tag/v1.0.2"><img src="https://img.shields.io/badge/version-1.0.2-4C6380" alt="バージョン"></a>
   <a href="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml"><img src="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg" alt="テスト"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="ライセンス"></a>
 </p>
@@ -78,7 +78,7 @@ example.com を無料のウェブディレクトリに登録申請して。
 
 [全 62 件を見る](../../skills/seo-directory-submit/references/directories.md) · [選定基準（英語）](../../docs/guide.md#directory-selection)
 
-内訳は **API が 4 件**、**Playwright で操作するフォームが 18 件**、**エージェントのブラウザで操作するフォームが 40 件**です。利用できる範囲はサイトの内容、最新の規約、エージェントの機能によって変わります。
+内訳は **API が 4 件**、**Playwright で操作するフォームが 17 件**、**エージェントのブラウザで操作するフォームが 41 件**です。利用できる範囲はサイトの内容、最新の規約、エージェントの機能によって変わります。
 
 ## プライバシーと制限
 

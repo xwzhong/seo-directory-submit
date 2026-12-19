@@ -32,7 +32,7 @@ def render():
         "",
         "Generated from [directories.json](directories.json).",
         "Read the current rules at the linked submission pages before using a route. The review date records a rules review. It does not certify a live end-to-end test.",
-        "All tags in the scope column must match. The days column controls the next local check. Editorial review times vary.",
+        "All comma-separated requirements must match. Within a requirement, “or” marks alternatives. The days column controls the next local check. Editorial review times vary.",
         "",
         "Use the local full-host ledger before a public lookup. A category or latest-links page covers only a subset of the directory. Check for previous receipts and visible duplicates on the form too. Stop on uncertainty.",
         "Only an independent public entry linking to the intended site or a matching published directory API record counts as a listing.",

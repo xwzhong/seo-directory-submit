@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="../../skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-62-087F71" alt="Katalogi"></a>
-  <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.1-4C6380" alt="Wersja"></a>
+  <a href="https://github.com/xwzhong/seo-directory-submit/releases/tag/v1.0.2"><img src="https://img.shields.io/badge/version-1.0.2-4C6380" alt="Wersja"></a>
   <a href="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml"><img src="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg" alt="Testy"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="Licencja"></a>
 </p>
@@ -78,7 +78,7 @@ Agent uwzględnia język, temat i funkcje strony. Kliknij nazwę katalogu, aby p
 
 [Zobacz wszystkie 62 katalogów](../../skills/seo-directory-submit/references/directories.md) · [Kryteria wyboru (po angielsku)](../../docs/guide.md#directory-selection)
 
-Na liście są **4 interfejsy API**, **18 formularzy obsługiwanych przez Playwright** oraz **40 formularzy obsługiwanych przez przeglądarkę agenta**. Dostępność zależy od strony, bieżących zasad i narzędzi agenta.
+Na liście są **4 interfejsy API**, **17 formularzy obsługiwanych przez Playwright** oraz **41 formularzy obsługiwanych przez przeglądarkę agenta**. Dostępność zależy od strony, bieżących zasad i narzędzi agenta.
 
 ## Prywatność i ograniczenia
 

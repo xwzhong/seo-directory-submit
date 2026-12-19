@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="../../skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-62-087F71" alt="目錄數量"></a>
-  <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.1-4C6380" alt="版本"></a>
+  <a href="https://github.com/xwzhong/seo-directory-submit/releases/tag/v1.0.2"><img src="https://img.shields.io/badge/version-1.0.2-4C6380" alt="版本"></a>
   <a href="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml"><img src="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg" alt="測試"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="授權條款"></a>
 </p>
@@ -78,7 +78,7 @@ npx skills add xwzhong/seo-directory-submit -g
 
 [查看全部 62 個目錄](../../skills/seo-directory-submit/references/directories.md) · [篩選準則（簡體中文）](../../docs/guide.zh-CN.md#如何筛选导航站)
 
-清單涵蓋 **4 個 API**、**18 份 Playwright 表單**和 **40 份由助理透過瀏覽器處理的表單**。實際可用的目錄取決於你的網站、平台現行規則和用戶端功能。
+清單涵蓋 **4 個 API**、**17 份 Playwright 表單**和 **41 份由助理透過瀏覽器處理的表單**。實際可用的目錄取決於你的網站、平台現行規則和用戶端功能。
 
 ## 私隱與限制
 

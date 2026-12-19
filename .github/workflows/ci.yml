@@ -24,4 +24,8 @@ jobs:
           python-version: '3.13'
       - run: npm ci --prefix skills/seo-directory-submit --ignore-scripts --no-audit --no-fund
       - run: node --test tests/skill.test.mjs
+      - name: Verify Windows scheduler lifecycle
+        if: runner.os == 'Windows' && matrix.node == '24' && github.event_name == 'push'
+        shell: pwsh
+        run: ./tests/windows-schedule.ps1
       - run: python scripts/package.py

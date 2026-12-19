@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="../../skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-62-087F71" alt="Annuaires"></a>
-  <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.1-4C6380" alt="Version"></a>
+  <a href="https://github.com/xwzhong/seo-directory-submit/releases/tag/v1.0.2"><img src="https://img.shields.io/badge/version-1.0.2-4C6380" alt="Version"></a>
   <a href="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml"><img src="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg" alt="Tests"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="Licence"></a>
 </p>
@@ -78,7 +78,7 @@ L’agent tient compte de la langue, du thème et des fonctionnalités. Cliquez 
 
 [Voir les 62 annuaires](../../skills/seo-directory-submit/references/directories.md) · [Critères de sélection (en anglais)](../../docs/guide.md#directory-selection)
 
-Le catalogue comprend **4 API**, **18 formulaires traités avec Playwright** et **40 formulaires gérés dans le navigateur de l’agent**. Les possibilités dépendent de votre site, des règles en vigueur et des outils disponibles.
+Le catalogue comprend **4 API**, **17 formulaires traités avec Playwright** et **41 formulaires gérés dans le navigateur de l’agent**. Les possibilités dépendent de votre site, des règles en vigueur et des outils disponibles.
 
 ## Confidentialité et limites
 

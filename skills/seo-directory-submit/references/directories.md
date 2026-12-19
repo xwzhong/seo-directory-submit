@@ -2,7 +2,7 @@
 
 Generated from [directories.json](directories.json).
 Read the current rules at the linked submission pages before using a route. The review date records a rules review. It does not certify a live end-to-end test.
-All tags in the scope column must match. The days column controls the next local check. Editorial review times vary.
+All comma-separated requirements must match. Within a requirement, “or” marks alternatives. The days column controls the next local check. Editorial review times vary.
 
 Use the local full-host ledger before a public lookup. A category or latest-links page covers only a subset of the directory. Check for previous receipts and visible duplicates on the form too. Stop on uncertainty.
 Only an independent public entry linking to the intended site or a matching published directory API record counts as a listing.
@@ -24,10 +24,10 @@ Client-browser rules describe fields and expected evidence. Confirm the exact cu
 |---:|---|---|---|---|---|---|---|---:|---|
 | 1 | [Sites on Top](https://sitesontop.com/api/v1/submissions) | `sitesontop` | API | stated | [check](https://sitesontop.com/en/rules/) | general | domain | 1 | 2026-12-19 |
 | 2 | [TuringLinks](https://turinglinks.com/submit) | `turinglinks` | Playwright | reviewed | [check](https://turinglinks.com/terms) | general | url | 1 | 2026-12-18 |
-| 3 | [Sharely](https://sharely.awpge.com/submit) | `sharely` | Playwright | reviewed | check | general | url, name, description, category | 1 | 2026-12-18 |
+| 3 | [Sharely](https://sharely.awpge.com/submit) | `sharely` | Client browser | reviewed | [check](https://sharely.awpge.com/terms) | general | url, name, description, category | 1 | 2026-12-19 |
 | 4 | [Vellum](https://safelinku.top/add.php) | `vellum` | Playwright | reviewed | check | general | url, category | 1 | 2026-12-18 |
 | 5 | [RealRank](https://www.realrank.lol/submit) | `realrank` | Playwright | reviewed | check | general | url, name, tagline, description, category | 1 | 2026-12-18 |
-| 6 | [TechTools Launchpad](https://techtools.cz/launchpad-api/tools) | `techtools` | API | reviewed | check | tool | name, url | 1 | 2026-12-18 |
+| 6 | [TechTools Launchpad](https://techtools.cz/launchpad-api/tools) | `techtools` | API | reviewed | check | tool or messaging-app | name, url | 1 | 2026-12-19 |
 | 7 | [PromoteIndex](https://promoteindex.com/api/v1/projects) | `promoteindex` | API | reviewed | check | free-tool | name, url, tagline, category | 7 | 2026-12-18 |
 | 8 | [中文导航](https://www.zwdh.com/submit) | `zwdh` | Playwright | reviewed | check | zh | url, name, description | 3 | 2026-12-18 |
 | 9 | [YS 导航](https://ysxx.win/#site-submission) | `ys` | Client browser | reviewed | check | zh | url, name, category, description | 7 | 2026-12-18 |
@@ -111,8 +111,8 @@ Client-browser rules describe fields and expected evidence. Confirm the exact cu
 ### Sharely
 
 - Check `https://sharely.awpge.com/explore?q={host}`
-- Receipt signal `your link will appear shortly|your submission has been sent|submitted successfully`
-- Only a stable public showcase link counts. Ignore pending cards.
+- Receipt signal `A provider-confirmed review receipt or a new public listing`
+- Check Explore for the exact host. Expand Edit details to review the title, description and category. A generic sent message or an opaque response from the external form leaves delivery uncertain. Only a stable public showcase with a direct link counts.
 
 ### Vellum
 

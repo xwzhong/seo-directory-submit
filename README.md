@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-62-087F71" alt="Directories"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.1-4C6380" alt="Version"></a>
+  <a href="https://github.com/xwzhong/seo-directory-submit/releases/tag/v1.0.2"><img src="https://img.shields.io/badge/version-1.0.2-4C6380" alt="Version"></a>
   <a href="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml"><img src="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg" alt="Tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="License"></a>
 </p>
@@ -78,7 +78,7 @@ The agent matches by language, topic, and features. Follow a directory name to s
 
 [Explore all 62 directories](skills/seo-directory-submit/references/directories.md) · [How eligibility works](docs/guide.md#directory-selection)
 
-The catalog includes **4 APIs**, **18 Playwright forms**, and **40 forms handled by the agent’s browser**. Availability depends on your site, current directory rules, and your agent’s tools.
+The catalog includes **4 APIs**, **17 Playwright forms**, and **41 forms handled by the agent’s browser**. Availability depends on your site, current directory rules, and your agent’s tools.
 
 ## Privacy and limits
 

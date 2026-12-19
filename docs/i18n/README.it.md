@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="../../skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-62-087F71" alt="Directory"></a>
-  <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.1-4C6380" alt="Versione"></a>
+  <a href="https://github.com/xwzhong/seo-directory-submit/releases/tag/v1.0.2"><img src="https://img.shields.io/badge/version-1.0.2-4C6380" alt="Versione"></a>
   <a href="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml"><img src="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg" alt="Test"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="Licenza"></a>
 </p>
@@ -78,7 +78,7 @@ L’agente considera lingua, argomento e funzionalità. Seleziona il nome di una
 
 [Esplora le 62 directory](../../skills/seo-directory-submit/references/directories.md) · [Criteri di selezione (in inglese)](../../docs/guide.md#directory-selection)
 
-Il catalogo comprende **4 API**, **18 moduli gestiti con Playwright** e **40 moduli gestiti dal browser dell’agente**. Le opzioni dipendono dal sito, dalle regole vigenti e dagli strumenti disponibili.
+Il catalogo comprende **4 API**, **17 moduli gestiti con Playwright** e **41 moduli gestiti dal browser dell’agente**. Le opzioni dipendono dal sito, dalle regole vigenti e dagli strumenti disponibili.
 
 ## Privacy e limiti
 

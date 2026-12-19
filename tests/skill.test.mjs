@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, rmSync, readFileSync, readdirSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { catalog } from '../skills/seo-directory-submit/scripts/runtime.mjs'
@@ -25,7 +25,7 @@ const opts=db=>({host,dirs:[first],db,action:'submit',getProfile:async()=>site,
 test('catalog contains 62 distinct free routes with public evidence rules',()=>{
   assert.equal(catalog.length,62)
   assert.equal(new Set(catalog.map(d=>new URL(d.submit).hostname)).size,62)
-  assert.deepEqual(['api','form','agent'].map(mode=>catalog.filter(d=>d.mode===mode).length),[4,18,40])
+  assert.deepEqual(['api','form','agent'].map(mode=>catalog.filter(d=>d.mode===mode).length),[4,17,41])
   assert.equal(new Set(catalog.map(x=>x.id)).size,catalog.length)
   for(const d of catalog){
     assert.match(d.id,/^[a-z0-9-]+$/)
@@ -38,6 +38,36 @@ test('catalog contains 62 distinct free routes with public evidence rules',()=>{
   }
   assert.doesNotMatch(by('turinglinks').check,/\?q=/)
 })
+test('all README editions and both guides match the shipped catalog and version',()=>{
+  const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8')
+  const version=JSON.parse(read('skills/seo-directory-submit/package.json')).version
+  const counts=['api','form','agent'].map(mode=>catalog.filter(d=>d.mode===mode).length)
+  const files=['README.md','README.zh-CN.md',...readdirSync(new URL('../docs/i18n/',import.meta.url))
+    .filter(name=>/^README\..*\.md$/.test(name)).map(name=>'docs/i18n/'+name)]
+  assert.equal(files.length,12)
+  for(const file of files){
+    const text=read(file)
+    assert.ok(text.includes('badge/version-'+version+'-'),file)
+    const line=text.split('\n').find(l=>l.includes('Playwright') && l.includes('**'))
+    assert.deepEqual(line?.match(/\d+/g)?.map(Number),counts,file)
+  }
+  for(const file of ['docs/guide.md','docs/guide.zh-CN.md']){
+    const text=read(file)
+    assert.ok(text.includes('seo-directory-submit-v'+version+'.zip'),file)
+    assert.deepEqual([...text.matchAll(/^\| [^|]+\| (\d+) \|/gm)].map(m=>Number(m[1])),counts,file)
+  }
+})
+
+test('Sharely requires a browser review before any attempt',async()=>{
+  const db=new Ledger(':memory:')
+  const d=by('sharely')
+  assert.equal(d.mode,'agent')
+  await run({...opts(db),dirs:[d],lookup:()=>assert.fail('premature lookup')})
+  assert.equal(db.get(host,d.id).reason,'client_browser')
+  await assert.rejects(run({...opts(db),dirs:[d],action:'begin-form'}),/Check free access/)
+  db.close()
+})
+
 test('host validation, public addresses and IDNA',()=>{
   assert.equal(domain('Tools.Example.ORG.'),'tools.example.org')
   assert.equal(domain('例子.中国'),'xn--fsqu00a.xn--fiqs8s')
@@ -62,6 +92,20 @@ test('eligibility prevents self-submission and vertical mismatches',()=>{
   assert.equal(eligible(first,{...site,host:'techtools.cz'}),'self_submission')
   assert.equal(eligible(by('ogimage'),site),'not_a_fit')
   assert.equal(eligible(by('techtools'),site),'')
+})
+test('Launchpad accepts two-way messaging apps without widening tool-only routes',async()=>{
+  const app=async text=>profile(host,async()=>html('<title>Ink</title><meta name="description" content="'+text+'">'))
+  const messages=await app('Exchange private letters with a new friend. Reply to notes in your inbox.')
+  const notes=await app('Read anonymous messages, send a note and reply privately.')
+  for(const p of [messages,notes]){
+    assert.equal(eligible(first,p),'')
+    assert.equal(eligible(by('indexall'),p),'not_a_fit')
+    assert.equal(eligible(by('promoteindex'),p),'not_a_fit')
+  }
+  for(const text of ['Read the latest notes from our editorial team.', 'Our blog explains how to exchange private letters and reply to messages.', 'Read anonymous notes from history.']){
+    assert.equal(eligible(first,await app(text)),'not_a_fit')
+  }
+  assert.equal(eligible({...first,requires:['tool or messaging-app','zh']},notes),'not_a_fit')
 })
 test('a crash after reservation survives restart and a second writer',()=>{
   const temp=mkdtempSync(join(tmpdir(),'sds-test-'))

@@ -6,7 +6,7 @@ import { Forms } from './forms.mjs'
 export function eligible(d,p) {
   if(d.mode==='paused')return 'paused'
   if(authorizedHost(new URL(d.submit).hostname,p.host))return 'self_submission'
-  if(!d.requires.every(feature=>p.features.includes(feature)))return 'not_a_fit'
+  if(!d.requires.every(rule=>rule.split(' or ').some(tag=>p.features.includes(tag))))return 'not_a_fit'
   if(d.id==='sitesontop')return ''
   if(!p.name || (d.fields.description && !p.description))return 'insufficient_metadata'
   for(const field of ['feed','repository','docs','skillURL']){

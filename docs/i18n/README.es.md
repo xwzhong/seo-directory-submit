@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="../../skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-62-087F71" alt="Directorios"></a>
-  <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.1-4C6380" alt="Versión"></a>
+  <a href="https://github.com/xwzhong/seo-directory-submit/releases/tag/v1.0.2"><img src="https://img.shields.io/badge/version-1.0.2-4C6380" alt="Versión"></a>
   <a href="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml"><img src="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg" alt="Pruebas"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="Licencia"></a>
 </p>
@@ -78,7 +78,7 @@ El agente compara idioma, temática y funciones. Pulsa el nombre del directorio 
 
 [Ver los 62 directorios](../../skills/seo-directory-submit/references/directories.md) · [Criterios de selección (en inglés)](../../docs/guide.md#directory-selection)
 
-El catálogo incluye **4 API**, **18 formularios con Playwright** y **40 formularios gestionados desde el navegador del agente**. Las opciones dependen de tu sitio, las normas vigentes y las herramientas disponibles.
+El catálogo incluye **4 API**, **17 formularios con Playwright** y **41 formularios gestionados desde el navegador del agente**. Las opciones dependen de tu sitio, las normas vigentes y las herramientas disponibles.
 
 ## Privacidad y límites
 

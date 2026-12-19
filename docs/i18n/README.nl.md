@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="../../skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-62-087F71" alt="Webgidsen"></a>
-  <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.1-4C6380" alt="Versie"></a>
+  <a href="https://github.com/xwzhong/seo-directory-submit/releases/tag/v1.0.2"><img src="https://img.shields.io/badge/version-1.0.2-4C6380" alt="Versie"></a>
   <a href="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml"><img src="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg" alt="Tests"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="Licentie"></a>
 </p>
@@ -78,7 +78,7 @@ De agent selecteert op taal, onderwerp en functies. Klik op de naam van een webg
 
 [Bekijk alle 62 webgidsen](../../skills/seo-directory-submit/references/directories.md) · [Selectiecriteria (Engels)](../../docs/guide.md#directory-selection)
 
-De catalogus bevat **4 API’s**, **18 formulieren voor Playwright** en **40 formulieren voor de browser van de agent**. De mogelijkheden hangen af van je website, de actuele regels en de hulpmiddelen van je agent.
+De catalogus bevat **4 API’s**, **17 formulieren voor Playwright** en **41 formulieren voor de browser van de agent**. De mogelijkheden hangen af van je website, de actuele regels en de hulpmiddelen van je agent.
 
 ## Privacy en beperkingen
 

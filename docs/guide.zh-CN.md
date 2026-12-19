@@ -30,8 +30,8 @@ npx skills add xwzhong/seo-directory-submit -g
 
 ### WorkBuddy
 
-1. 在仓库根目录使用 Python 3.10 或更高版本运行 `python scripts/package.py`。
-2. 在 `dist/` 目录中找到 `seo-directory-submit-v1.0.1.zip` 和对应的 `.sha256` 校验文件。导入前核对摘要，并确认压缩包根目录有 `SKILL.md`。从 GitHub 下载的整个仓库 ZIP 需要先解压，再运行上一步的打包命令。
+1. 下载正式版的[技能 ZIP](https://github.com/xwzhong/seo-directory-submit/releases/download/v1.0.2/seo-directory-submit-v1.0.2.zip) 和 [SHA-256 校验文件](https://github.com/xwzhong/seo-directory-submit/releases/download/v1.0.2/seo-directory-submit-v1.0.2.zip.sha256)。
+2. 导入前核对摘要，确认压缩包根目录有 `SKILL.md`。也可以在仓库根目录使用 Python 3.10 或更高版本运行 `python scripts/package.py`，使用 `dist/` 下生成的技能包。
 3. 在 WorkBuddy 中进入 **技能 → 添加技能 → 上传技能**，选择生成的技能包。详见 [WorkBuddy 官方上传说明](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)。
 
 ### 手动复制
@@ -42,13 +42,16 @@ npx skills add xwzhong/seo-directory-submit -g
 
 本项目遵循 [Agent Skills 开放标准](https://agentskills.io/specification)。客户端标识和安装路径见 [Skills CLI 兼容清单](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)。
 
-| 状态 | 客户端 |
+| 客户端 | v1.0.2 验证范围 |
 |---|---|
-| 首批验收目标 | Codex、Claude Code、Cursor、WorkBuddy |
+| Codex | 已在 Windows 验证 Skills CLI 安装和客户端识别。 |
+| Cursor | 已验证 Skills CLI 安装，尚未验证编辑器内执行。 |
+| Claude Code | 已检查 Skills CLI 安装，尚未验证登录后的执行。 |
+| WorkBuddy | 已检查 ZIP 内容和命令行启动，尚未验证客户端导入与执行。 |
 | 其他兼容目标 | GitHub Copilot、Gemini CLI、OpenCode、Windsurf、Cline、Antigravity、Kiro CLI |
 | 更多兼容目标 | CodeBuddy、Qwen Code、Kimi Code CLI、Qoder、Trae、OpenClaw、Roo Code、Amp、Goose |
 
-各客户端的端到端验收仍待完成。客户端识别技能后，还需允许运行 Node.js、访问 HTTPS、保存本地记录。部分渠道要求浏览器操作权限，开启定时复查还需要本机调度权限。
+本次实投 Sites on Top 获得了新增回执，并独立核实了公开详情页。实投未覆盖全部 62 家目录。客户端识别技能后，还需允许运行 Node.js、访问 HTTPS、保存本地记录。部分渠道要求浏览器操作权限，开启定时复查还需要本机调度权限。如果 Windows 账户无法创建计划任务，可以手动执行只读复查。
 
 初次使用可以说“预览 example.com 适合哪些免费导航站，不投稿”。把示例域名换成你的网站。预览会根据首页和本地规则筛选，能否提交还取决于实际表单和现行条款。
 
@@ -63,9 +66,9 @@ npx skills add xwzhong/seo-directory-submit -g
 
 | 渠道 | 数量 | 如何执行 |
 |---|---:|---|
-| 官方 API | 3 | Node.js 向对应平台发送必要的公开信息。 |
-| Playwright 表单 | 18 | 使用独立的临时浏览器会话填写适配的表单。 |
-| 客户端浏览器 | 40 | 由智能体通过浏览器工具核对并提交。单独运行命令行时，这些渠道会标为等待客户端处理。 |
+| 官方 API | 4 | Node.js 向对应平台发送必要的公开信息。 |
+| Playwright 表单 | 17 | 使用独立的临时浏览器会话填写适配的表单。 |
+| 客户端浏览器 | 41 | 由智能体通过浏览器工具核对并提交。单独运行命令行时，这些渠道会标为等待客户端处理。 |
 
 ### 投稿授权与素材
 
@@ -123,7 +126,7 @@ node scripts/cli.mjs export example.com
 
 ```sh
 node scripts/cli.mjs submit example.com --only sitesontop
-node scripts/cli.mjs submit example.com --only techtools,sharely
+node scripts/cli.mjs submit example.com --only sitesontop,vellum
 ```
 
 **管理定时任务** · 按需选择一项。

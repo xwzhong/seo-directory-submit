@@ -30,8 +30,8 @@ For a local checkout, run `npx skills add . -g` in the repository root.
 
 ### WorkBuddy
 
-1. From a checkout of this repository, run `python scripts/package.py` with Python 3.10 or later.
-2. Find `dist/seo-directory-submit-v1.0.1.zip` and its `.sha256` file. Check the digest before importing. The skill ZIP has `SKILL.md` at its root. GitHub’s repository ZIP contains the full project and needs the build step.
+1. Download [the skill ZIP](https://github.com/xwzhong/seo-directory-submit/releases/download/v1.0.2/seo-directory-submit-v1.0.2.zip) and its [SHA-256 checksum](https://github.com/xwzhong/seo-directory-submit/releases/download/v1.0.2/seo-directory-submit-v1.0.2.zip.sha256) from the release.
+2. Compare the digest and check that the ZIP contains `SKILL.md` at its root. To build the skill package from source instead, run `python scripts/package.py` with Python 3.10+ in the repository root and use the ZIP in `dist/`.
 3. In WorkBuddy, open **技能 → 添加技能 → 上传技能** and select the skill ZIP. See [WorkBuddy’s upload guide](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market).
 
 ### Manual copy
@@ -42,13 +42,16 @@ Copy the entire [skill folder](../skills/seo-directory-submit) to the location y
 
 The skill follows the [Agent Skills specification](https://agentskills.io/specification). Use the [Skills CLI directory](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) for supported agent names and installation paths.
 
-| Status | Clients |
+| Client | Verification in v1.0.2 |
 |---|---|
-| First clients targeted for validation | Codex, Claude Code, Cursor, WorkBuddy |
+| Codex | Skills CLI installation and native skill discovery verified on Windows. |
+| Cursor | Skills CLI installation verified. In-editor execution is unverified. |
+| Claude Code | Skills CLI installation checked. Signed-in execution is unverified. |
+| WorkBuddy | ZIP contents and CLI startup checked. In-app import and execution are unverified. |
 | Other compatibility targets | GitHub Copilot, Gemini CLI, OpenCode, Windsurf, Cline, Antigravity, Kiro CLI |
 | Additional targets | CodeBuddy, Qwen Code, Kimi Code CLI, Qoder, Trae, OpenClaw, Roo Code, Amp, Goose |
 
-End-to-end client validation is pending. A client that discovers the skill still needs permission to run Node.js, use HTTPS, save local history, and operate a browser for applicable routes. Scheduled verification also requires access to the local scheduler.
+A live Sites on Top submission returned a new receipt and a matching public listing. This check does not cover all 62 directories. A client that discovers the skill still needs permission to run Node.js, use HTTPS, save local history, and operate a browser for applicable routes. Scheduled verification also requires access to the local scheduler. If your Windows account cannot register a task, run the read-only verification command manually.
 
 For a first look, ask “Preview which free directories match example.com without submitting.” Replace the example with your site. A preview checks the homepage and local rules. Final eligibility depends on the live form and terms.
 
@@ -63,9 +66,9 @@ The [catalog](../skills/seo-directory-submit/references/directories.md) records 
 
 | Route | Directories | What runs |
 |---|---:|---|
-| Official API | 3 | Node.js sends the provider’s required public fields. |
-| Playwright | 18 | An isolated browser session handles supported forms. |
-| Agent browser | 40 | The agent checks and completes eligible forms with its browser tools. The CLI marks these forms for the agent to handle. |
+| Official API | 4 | Node.js sends the provider’s required public fields. |
+| Playwright | 17 | An isolated browser session handles supported forms. |
+| Agent browser | 41 | The agent checks and completes eligible forms with its browser tools. The CLI marks these forms for the agent to handle. |
 
 ### Content and permissions
 
@@ -123,7 +126,7 @@ node scripts/cli.mjs export example.com
 
 ```sh
 node scripts/cli.mjs submit example.com --only sitesontop
-node scripts/cli.mjs submit example.com --only techtools,sharely
+node scripts/cli.mjs submit example.com --only sitesontop,vellum
 ```
 
 **Schedule** · Choose one action.

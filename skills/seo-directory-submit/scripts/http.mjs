@@ -195,6 +195,12 @@ export async function profile(host, get=http) {
   for(const [tag,rule] of Object.entries(scopes))if(rule.test(signal))features.push(tag)
   if(/self.host|自托管/i.test(signal) && /open.source|开源/i.test(signal))features.push('selfhosted-oss')
   if(references.feed && /\b(?:sports?|basketball|soccer|baseball|football|cricket|rugby|hockey|tennis)\b|体育|足球|篮球/i.test(signal))features.push('sports-blog')
+  // Require both a messaging action and a reply feature in first-party metadata.
+  // A blog post, footer link or user comment alone should never qualify a site.
+  if(category==='general' && !/\b(?:how to|tutorial|guide|article|review)\b/i.test(text) &&
+    /\b(?:exchange|send|read|receive|share|write) (?:[a-z]+ ){0,3}(?:notes?|letters?|messages?)\b/i.test(description) &&
+    /\b(?:reply|respond) (?:privately|to (?:a |your |the )?(?:notes?|letters?|messages?))\b/i.test(description))
+    features.push('messaging-app')
   if(tool) features.push('tool')
   if(/\b(marketing automation|marketing tools?|social (?:analytics|scheduling)|ad creative|seo tools?|writing assistant|trend monitoring)\b|营销工具|社交分析|营销自动化|写作助手/i.test(text))
     features.push('marketing')

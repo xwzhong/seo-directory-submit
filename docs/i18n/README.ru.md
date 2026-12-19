@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="../../skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-62-087F71" alt="Каталоги"></a>
-  <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.1-4C6380" alt="Версия"></a>
+  <a href="https://github.com/xwzhong/seo-directory-submit/releases/tag/v1.0.2"><img src="https://img.shields.io/badge/version-1.0.2-4C6380" alt="Версия"></a>
   <a href="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml"><img src="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg" alt="Тесты"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="Лицензия"></a>
 </p>
@@ -78,7 +78,7 @@ npx skills add xwzhong/seo-directory-submit -g
 
 [Все 62 каталог](../../skills/seo-directory-submit/references/directories.md) · [Критерии отбора (на английском)](../../docs/guide.md#directory-selection)
 
-В списке **4 API**, **18 форм для Playwright** и **40 форм для браузера агента**. Доступность зависит от сайта, действующих правил каталогов и инструментов агента.
+В списке **4 API**, **17 форм для Playwright** и **41 форма для браузера агента**. Доступность зависит от сайта, действующих правил каталогов и инструментов агента.
 
 ## Конфиденциальность и ограничения
 

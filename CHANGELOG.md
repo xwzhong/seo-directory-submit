@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.2 (2026-12-19)
+
+- Updated both guides to count all four official API routes in the 62-directory catalog.
+- Recognize two-way messaging apps on TechTools Launchpad when the homepage clearly describes messaging and replies. Tool-only routes keep their existing eligibility checks.
+- Moved Sharely to the agent browser because its external form can show a success message without confirming delivery. The catalog now has 4 API routes, 17 Playwright forms and 41 agent-browser routes.
+- Added a Windows scheduler check on disposable CI runners with an empty ledger.
+- Added regression tests for matching, unrelated content and independent language requirements.
+
 ## 1.0.1 (2026-12-19)
 
 - Centered the project title in all 12 README editions and made each version badge match the package version.
@@ -15,5 +23,3 @@
 - Separated positive receipts, ambiguous attempts and public listing evidence.
 - Added local SQLite history, CSV export and opt-in daily verification.
 - Prepared a WorkBuddy ZIP builder, offline fixtures and CI configuration.
-
-Live acceptance, supported-client testing and public release remain pending.

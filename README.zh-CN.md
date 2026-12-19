@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-62-087F71" alt="目录数量"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.1-4C6380" alt="版本"></a>
+  <a href="https://github.com/xwzhong/seo-directory-submit/releases/tag/v1.0.2"><img src="https://img.shields.io/badge/version-1.0.2-4C6380" alt="版本"></a>
   <a href="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml"><img src="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg" alt="测试"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="许可证"></a>
 </p>
@@ -78,7 +78,7 @@ npx skills add xwzhong/seo-directory-submit -g
 
 [查看全部 62 家导航站](skills/seo-directory-submit/references/directories.md) · [了解筛选规则](docs/guide.zh-CN.md#如何筛选导航站)
 
-清单中有 **4 家提供 API**，**18 家支持 Playwright 填表**，**40 家由智能体调用浏览器处理**。实际可投数量取决于网站类型、各站当前规则和客户端能力。
+清单中有 **4 家提供 API**，**17 家支持 Playwright 填表**，**41 家由智能体调用浏览器处理**。实际可投数量取决于网站类型、各站当前规则和客户端能力。
 
 ## 隐私与限制
 

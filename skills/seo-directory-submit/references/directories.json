@@ -43,7 +43,7 @@
   {
     "id": "sharely",
     "name": "Sharely",
-    "mode": "form",
+    "mode": "agent",
     "submit": "https://sharely.awpge.com/submit",
     "requires": [
       "general"
@@ -56,12 +56,13 @@
     },
     "check": "https://sharely.awpge.com/explore?q={host}",
     "path": "/link\\?id=",
-    "receipt": "your link will appear shortly|your submission has been sent|submitted successfully",
-    "verification": "Only a stable public showcase link counts. Ignore pending cards.",
+    "receipt": "A provider-confirmed review receipt or a new public listing",
+    "verification": "Check Explore for the exact host. Expand Edit details to review the title, description and category. A generic sent message or an opaque response from the external form leaves delivery uncertain. Only a stable public showcase with a direct link counts.",
     "days": 1,
-    "reviewed": "2026-12-18",
+    "reviewed": "2026-12-19",
     "fee": "reviewed",
-    "consent": "check"
+    "consent": "check",
+    "terms": "https://sharely.awpge.com/terms"
   },
   {
     "id": "vellum",
@@ -112,7 +113,7 @@
     "mode": "api",
     "submit": "https://techtools.cz/launchpad-api/tools",
     "requires": [
-      "tool"
+      "tool or messaging-app"
     ],
     "fields": {
       "name": "name",
@@ -122,7 +123,7 @@
     "receipt": "201 with success and listing ID",
     "verification": "GET /launchpad-api/tools/{id} must expose the submitted URL.",
     "days": 1,
-    "reviewed": "2026-12-18",
+    "reviewed": "2026-12-19",
     "fee": "reviewed",
     "consent": "check"
   },
