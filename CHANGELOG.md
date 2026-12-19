@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.3 (2026-12-19)
+
+- Corrected the free submission counts in the English and Simplified Chinese guides. The catalog includes 32 previously reviewed routes and 30 with a provider-stated free option, for 62 in total.
+- Added a regression check that compares both guides with the catalog. Submission behavior and directory rules are unchanged.
+- Updated the README version badges and distinguished the published WorkBuddy ZIP from a local build.
+
 ## 1.0.2 (2026-12-19)
 
 - Updated both guides to count all four official API routes in the 62-directory catalog.

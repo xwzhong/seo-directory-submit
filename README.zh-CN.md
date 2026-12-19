@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-62-087F71" alt="目录数量"></a>
-  <a href="https://github.com/xwzhong/seo-directory-submit/releases/tag/v1.0.2"><img src="https://img.shields.io/badge/version-1.0.2-4C6380" alt="版本"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.3-4C6380" alt="版本"></a>
   <a href="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml"><img src="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg" alt="测试"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="许可证"></a>
 </p>
