@@ -57,7 +57,7 @@ npx skills add xwzhong/seo-directory-submit -g
 
 ## 如何筛选导航站
 
-[清单](../skills/seo-directory-submit/references/directories.md)中，**32 家**有既往免费投稿路径记录，另有 **29 家**在公开页面明确提供免费选项。部分平台另有付费加速服务，智能体只使用免费渠道。
+[清单](../skills/seo-directory-submit/references/directories.md)中，**32 家**有既往免费投稿路径记录，另有 **30 家**在公开页面明确提供免费选项。部分平台另有付费加速服务，智能体只使用免费渠道。
 
 1. 技能检查公开 HTTPS 首页、跳转、规范网址和索引指令，提取站名、简介、语言与网站功能。
 2. 根据目录要求判断是否匹配。例如免费工具可以考虑 PromoteIndex，投向 MCPVault 则需要官网公开链接的 MCP 服务代码仓库。

@@ -54,6 +54,9 @@ test('all README editions and both guides match the shipped catalog and version'
   for(const file of ['docs/guide.md','docs/guide.zh-CN.md']){
     const text=read(file)
     assert.ok(text.includes('seo-directory-submit-v'+version+'.zip'),file)
+    const evidence=text.split('\n').find(line=>line.includes('references/directories.md)') && line.includes('**'))
+    const fees=['reviewed','stated'].map(fee=>catalog.filter(d=>d.fee===fee).length)
+    assert.deepEqual(evidence?.match(/\d+/g)?.map(Number),fees,file)
     assert.deepEqual([...text.matchAll(/^\| [^|]+\| (\d+) \|/gm)].map(m=>Number(m[1])),counts,file)
   }
 })

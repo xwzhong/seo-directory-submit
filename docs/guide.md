@@ -57,7 +57,7 @@ For a first look, ask “Preview which free directories match example.com withou
 
 ## Directory selection
 
-The [catalog](../skills/seo-directory-submit/references/directories.md) records **32 previously reviewed free routes** and **29 more with a provider-stated free option**. Some providers offer paid upgrades. The agent uses only the free path.
+The [catalog](../skills/seo-directory-submit/references/directories.md) records **32 previously reviewed free routes** and **30 more with a provider-stated free option**. Some providers offer paid upgrades. The agent uses only the free path.
 
 1. The skill checks the public HTTPS homepage, redirects, canonical URL and indexing directives. It extracts the name, description, language and relevant site features.
 2. It matches the site to directory requirements. For example, a free tool can qualify for PromoteIndex. MCPVault looks for a public MCP server repository linked by the site.
