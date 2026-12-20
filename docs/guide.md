@@ -31,7 +31,7 @@ For a local checkout, run `npx skills add . -g` in the repository root.
 ### WorkBuddy
 
 1. Download [the v1.0.2 skill ZIP](https://github.com/xwzhong/seo-directory-submit/releases/download/v1.0.2/seo-directory-submit-v1.0.2.zip) and its [SHA-256 checksum](https://github.com/xwzhong/seo-directory-submit/releases/download/v1.0.2/seo-directory-submit-v1.0.2.zip.sha256) from the release.
-2. Compare the digest and check that the ZIP contains `SKILL.md` at its root. To build v1.0.8 from this checkout, run `python scripts/package.py` with Python 3.10+ in the repository root. The command produces `dist/seo-directory-submit-v1.0.8.zip` and its `.sha256` file.
+2. Compare the digest and check that the ZIP contains `SKILL.md` at its root. To build v1.0.9 from this checkout, run `python scripts/package.py` with Python 3.10+ in the repository root. The command produces `dist/seo-directory-submit-v1.0.9.zip` and its `.sha256` file.
 3. In WorkBuddy, open **技能 → 添加技能 → 上传技能** and select the skill ZIP. See [WorkBuddy’s upload guide](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market).
 
 ### Manual copy
@@ -51,15 +51,19 @@ The skill follows the [Agent Skills specification](https://agentskills.io/specif
 | Other compatibility targets | GitHub Copilot, Gemini CLI, OpenCode, Windsurf, Cline, Antigravity, Kiro CLI |
 | Additional targets | CodeBuddy, Qwen Code, Kimi Code CLI, Qoder, Trae, OpenClaw, Roo Code, Amp, Goose |
 
-Live tests confirmed public listings on Sites on Top, Listicle, Listed Startups, Canopy Launches, Yesaas and NETCITY LINK. Site Stumble, Startup Alternatives, Bazhong, デザインのこと, The Vibing Library and 四好导航 acknowledged submissions for review. These tests cover a subset of the 73 directories. A client that discovers the skill still needs permission to run Node.js, use HTTPS, save local history, and operate a browser for applicable routes. Scheduled verification also requires access to the local scheduler. If your Windows account cannot register a task, run the read-only verification command manually.
+Live tests confirmed public listings on Sites on Top, Listicle, Listed Startups, Canopy Launches, Yesaas, NETCITY LINK and built.indie. Site Stumble, Startup Alternatives, Bazhong, デザインのこと, The Vibing Library, 四好导航 and AI Web Directory acknowledged submissions for review. These tests cover a subset of the 75 directories. A client that discovers the skill still needs permission to run Node.js, use HTTPS, save local history, and operate a browser for applicable routes. Scheduled verification also requires access to the local scheduler. If your Windows account cannot register a task, run the read-only verification command manually.
 
 For a first look, ask “Preview which free directories match example.com without submitting.” Replace the example with your site. A preview checks the homepage and local rules. Final eligibility depends on the live form and terms.
 
 ## Directory selection
 
-The [catalog](../skills/seo-directory-submit/references/directories.md) records **41 previously reviewed free routes** and **32 more with a provider-stated free option**. Some providers offer paid upgrades. The agent uses only the free path.
+The [catalog](../skills/seo-directory-submit/references/directories.md) records **43 previously reviewed free routes** and **32 more with a provider-stated free option**. Some providers offer paid upgrades. The agent uses only the free path.
 
 [Listed Startups](https://listedstartups.com/docs/agents) can publish products immediately. The skill validates the product URL before publication and checks the public record by slug. [Canopy Launches](https://canopystack.dev/launches) keeps the newest 500 entries, asks search engines to skip the directory and marks links nofollow. A confirmed listing can expire.
+
+[built.indie](https://built.indie.pit.world/help) can publish a product immediately. The skill sends just the homepage URL for preview and launch. A listing counts only when public search and the product API agree on a live entry for that homepage. No badge or ownership claim is required.
+
+[AI Web Directory](https://aiwebdir.com/submit) generates a preview. Submit only when the title, description and detected language match the site. For a multilingual site, verify the actual page in that language. A moderation receipt stays pending until the directory sitemap and the main website link on the public detail page confirm the listing.
 
 [四好导航](https://www.4hao.com/submit) accepts a Chinese description of a site available in Chinese. Keep its private lookup credential in OS-protected storage. Check the [public directory map](https://www.4hao.com/sitemap) for a direct homepage link.
 
@@ -76,9 +80,9 @@ The [catalog](../skills/seo-directory-submit/references/directories.md) records 
 
 | Route | Directories | What runs |
 |---|---:|---|
-| Official API | 7 | Node.js sends the provider’s required public fields. |
+| Official API | 8 | Node.js sends the provider’s required public fields. |
 | Playwright | 20 | An isolated browser session handles supported forms. |
-| Agent browser | 46 | The agent checks and completes eligible forms with its browser tools. The CLI marks these forms for the agent to handle. |
+| Agent browser | 47 | The agent checks and completes eligible forms with its browser tools. The CLI marks these forms for the agent to handle. |
 
 ### Content and permissions
 

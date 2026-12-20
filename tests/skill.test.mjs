@@ -22,10 +22,10 @@ const publicUrl='https://techtools.cz/launchpad-api/tools/42'
 const opts=db=>({host,dirs:[first],db,action:'submit',getProfile:async()=>site,
   lookup:async()=>({result:'not_seen'}),api:async()=>accepted,forms:{close(){}}})
 
-test('catalog contains 73 distinct free routes with public evidence rules',()=>{
-  assert.equal(catalog.length,73)
-  assert.equal(new Set(catalog.map(d=>new URL(d.submit).hostname)).size,73)
-  assert.deepEqual(['api','form','agent'].map(mode=>catalog.filter(d=>d.mode===mode).length),[7,20,46])
+test('catalog contains 75 distinct free routes with public evidence rules',()=>{
+  assert.equal(catalog.length,75)
+  assert.equal(new Set(catalog.map(d=>new URL(d.submit).hostname)).size,75)
+  assert.deepEqual(['api','form','agent'].map(mode=>catalog.filter(d=>d.mode===mode).length),[8,20,47])
   assert.equal(new Set(catalog.map(x=>x.id)).size,catalog.length)
   for(const d of catalog){
     assert.match(d.id,/^[a-z0-9-]+$/)
@@ -756,4 +756,98 @@ test('Sihao requires a direct homepage link on its full directory map and a Chin
   assert.equal((await verify(d,site,{},page(other+entry(base+'blog')))).result,'unavailable')
   assert.equal((await verify(d,site,{},page(entry(base)),'https://www.4hao.com/submit')).result,'unavailable')
   assert.deepEqual(await verify(d,site,{},page(other+entry(base))),{url:d.check})
+})
+
+test('AI Web Directory requires the full site map and the canonical primary link',async()=>{
+  const d=by('aiwebdir')
+  const url='https://aiwebdir.com/site/example-org'
+  const map=(link=url)=>({status:200,url:d.check,headers:{'content-type':'application/xml'},
+    text:'<urlset><url><loc>'+link+'</loc></url></urlset>'})
+  const page=(href=base,canonical=url)=>html('<link rel="canonical" href="'+canonical+'"><body>'+
+    '<a href="'+base+'">Similar site</a><a class="btn site-visit-link" href="'+href+'">Visit website</a></body>',url)
+  const read=(a,b)=>async (uri,o)=>{
+    assert.equal(o.redirects,0)
+    assert.ok([d.check,url].includes(uri))
+    return uri===d.check?a:b
+  }
+  assert.deepEqual(await verify(d,site,{},read(map(),page())),{url})
+  const other=map(url+'-other')
+  const missing={status:404,url}
+  assert.equal((await verify(d,site,{},read(other,missing))).result,'not_seen')
+  for(const [a,b] of [[other,page()],[map(),missing],[map(),page('https://example-org.net/')],
+    [map(),page(base+'article')],[map(),page(base,url+'?preview=1')],[map(),{...page(),url:url+'/draft'}],
+    [{...other,text:other.text.slice(0,-6)},missing],[map('https://outside.org/'),missing],
+    [{...other,text:'<urlset></urlset>'},missing]]){
+    assert.equal((await verify(d,site,{},read(a,b))).result,'unavailable')
+  }
+  assert.equal((await verify(d,site,{},read(map(),page()),url+'?key=test')).result,'unavailable')
+  assert.equal((await verify(d,site,{},read(map(),{status:429,headers:{'retry-after':'420'}}))).wait,420)
+})
+
+test('AI Web Directory reserves once and keeps pending moderation separate from coverage',async()=>{
+  const d=by('aiwebdir'),db=new Ledger(':memory:')
+  try{
+    const setup={...opts(db),dirs:[d],action:'begin-form',checked:true}
+    assert.equal((await run(setup)).ready,true)
+    assert.ok(db.finish(host,d,{state:'submitted',reason:'client_accepted'}))
+    assert.equal((await run(setup)).ready,false)
+    const report=db.report(host,[d])
+    assert.equal(report.submitted,1)
+    assert.equal(report.listed,0)
+  }finally{db.close()}
+})
+
+test('built.indie checks a real preview and sends only the homepage once',async()=>{
+  const d=by('builtindie'), page='https://built.indie.pit.world/p/demo'
+  const product={url:base,domain:host,name:'Demo',status:'live',page,slug:'demo'}
+  const reply=(obj,status=200)=>({...json(obj,status),headers:{'content-type':'application/json'}})
+  const submit=async (result,preview=reply(product))=>{
+    const calls=[]
+    const out=await send(d,site,payload(d,site),async(url,o)=>{
+      assert.deepEqual(o.body,{url:base})
+      assert.equal(o.redirects,0)
+      calls.push(url)
+      return calls.length===1?preview:result
+    })
+    assert.equal(calls[0],'https://built.indie.pit.world/api/v1/preview')
+    if(result)assert.deepEqual(calls,[calls[0],d.submit])
+    else assert.equal(calls.length,1)
+    return out
+  }
+  assert.deepEqual(payload(d,site),{url:base})
+  assert.deepEqual(await submit(reply({product,claim_url:'private'},201)),{state:'submitted',reason:'published',ref:'demo'})
+  assert.equal((await submit(reply({existing:true,product}))).reason,'duplicate_signal')
+  assert.equal((await submit(reply({product}))).state,'uncertain')
+  assert.equal((await submit(reply({product:{...product,domain:'other.org'}},201))).state,'uncertain')
+  assert.equal((await submit(reply({product:{...product,status:'draft'}},201))).state,'uncertain')
+  assert.equal((await submit(reply({},401))).state,'rejected')
+  assert.equal((await submit(null,{status:429,headers:{'retry-after':'3600'}})).wait,3600)
+  for(const v of [{...product,url:base+'other'},{...product,category:'adult'},{...product,name:'NSFW'},{}])
+    assert.equal((await submit(null,reply(v))).state,'skipped')
+})
+
+test('built.indie requires a matching public search and live product record',async()=>{
+  const d=by('builtindie'), page='https://built.indie.pit.world/p/demo'
+  const product={url:base,domain:host,status:'live',page,slug:'demo'}
+  const search={query:{q:host},page:1,total:1,products:[product]}
+  const lookup=(s,detail=product,proof='')=>verify(d,site,{},async(url,o)=>{
+    assert.equal(o.redirects,0)
+    if(url!==d.submit+'/demo')assert.equal(url,'https://built.indie.pit.world/api/v1/search?q='+host)
+    return {...json(url===d.submit+'/demo'?detail:s),url,headers:{'content-type':'application/json'}}
+  },proof)
+  assert.deepEqual(await lookup(search),{url:page})
+  assert.equal((await lookup({...search,total:0,products:[]})).result,'not_seen')
+  assert.equal((await lookup({...search,query:{q:'other.org'}})).result,'unavailable')
+  assert.equal((await lookup({...search,total:2})).result,'unavailable')
+  assert.equal((await lookup({...search,products:[{...product,category:'adult'}]})).result,'pending')
+  assert.equal((await lookup(search,product,page+'-other')).result,'unavailable')
+  for(const v of [{...product,url:base+'other'},{...product,status:'draft'},{...product,page:base},{}])
+    assert.equal((await lookup(search,v)).result,'unavailable')
+  const db=new Ledger(':memory:')
+  try{
+    let posts=0
+    const args={...opts(db),dirs:[d],lookup:async()=>lookup(search),api:async()=>{posts++;return accepted}}
+    for(let i=0;i<2;i++)assert.equal((await run(args)).preexisting,1)
+    assert.equal(posts,0)
+  }finally{db.close()}
 })

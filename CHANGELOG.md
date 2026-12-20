@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.9 (2026-12-20)
+
+- Added AI Web Directory and built.indie, bringing the catalog to 75 free routes. Check generated previews against a real language version of the website before submission.
+- Preview the homepage through the built.indie API and verify live products through both public search and the product endpoint.
+- Keep moderation receipts pending until the sitemap and public detail page confirm the destination. Skip ambiguous matches and respect retry limits.
+
 ## 1.0.8 (2026-12-20)
 
 - Added NETCITY LINK, The Vibing Library and 四好导航, bringing the catalog to 73 free routes.

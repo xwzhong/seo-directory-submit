@@ -95,11 +95,13 @@ Client-browser rules describe fields and expected evidence. Confirm the exact cu
 | 71 | [NETCITY LINK](https://link.netcity.co.kr/submit.php) | `netcity` | Playwright | reviewed | check | tool or messaging-app | name, url, description, category, language | 1 | 2026-12-20 |
 | 72 | [The Vibing Library](https://vibing.inc/api/public/library/submit) | `vibing` | API | reviewed | check | design or development or illustrated-writing | name, url, description | 7 | 2026-12-20 |
 | 73 | [四好导航](https://www.4hao.com/submit) | `sihao` | Client browser | reviewed | [display](https://www.4hao.com/terms) | zh or zh-alternate | name, url, description | 7 | 2026-12-20 |
+| 74 | [AI Web Directory](https://aiwebdir.com/submit) | `aiwebdir` | Client browser | reviewed | check | general | host | 1 | 2026-12-20 |
+| 75 | [built.indie](https://built.indie.pit.world/api/v1/products) | `builtindie` | API | reviewed | [check](https://profullstack.com/terms) | tool or messaging-app | url | 1 | 2026-12-20 |
 
 ## Provider instructions
 
 - [TuringLinks terms](https://turinglinks.com/terms) prohibit automated bulk submissions. Only a single relevant URL is in scope. Follow its [crawler rules](https://turinglinks.com/robots.txt).
-- See the public instructions for [TechTools](https://techtools.cz/launchpad-api/docs), [PromoteIndex](https://promoteindex.com/agents), [Seventh Feed](https://seventhfeed.com/submit), [Listicle](https://listicle.fulinlabs.com/skill.md), [Listed Startups](https://listedstartups.com/docs/agents), [Canopy](https://canopystack.dev/docs) and [The Vibing Library](https://vibing.inc/for-agents).
+- See the public instructions for [TechTools](https://techtools.cz/launchpad-api/docs), [PromoteIndex](https://promoteindex.com/agents), [Seventh Feed](https://seventhfeed.com/submit), [Listicle](https://listicle.fulinlabs.com/skill.md), [Listed Startups](https://listedstartups.com/docs/agents), [Canopy](https://canopystack.dev/docs), [The Vibing Library](https://vibing.inc/for-agents) and [built.indie](https://built.indie.pit.world/help).
 - [Add-Page rules](https://www.add-page.com/statute.php) exclude link collections. Leave optional notifications blank on The Free Tools Directory and Odd Sites.
 - Never use a paid tier or provide contact information. Skip forms that acquire a new requirement or forbid the action.
 
@@ -544,3 +546,15 @@ Client-browser rules describe fields and expected evidence. Confirm the exact cu
 - Check `https://www.4hao.com/sitemap`
 - Receipt signal `A fresh successful application with a receipt number and a private lookup credential`
 - Use the public directory map for duplicates and listing checks. Read the terms and privacy policy, leave optional fields blank and consent only to processing this request. Use a truthful Chinese purpose statement of at least ten characters. Keep the receipt and lookup credential in OS-protected storage only. Count a listing only when the full public map directly links to the homepage.
+
+### AI Web Directory
+
+- Check `https://aiwebdir.com/sitemap-sites.xml`
+- Receipt signal `A new Submission received page explicitly confirming submission for moderation`
+- Check the complete sites sitemap and the domain profile first. Enter the domain in the public form, analyze once and review every locked field before submitting for moderation. Confirm the detected language is actually offered by the site. Stop on misleading details or unverifiable claims. Verify the canonical public profile and its Visit website link independently. The preview and moderation page never prove a listing.
+
+### built.indie
+
+- Check `https://built.indie.pit.world/api/v1/search?q={host}`
+- Receipt signal `201 with a new live product for the exact site and a matching public page URL`
+- Use only the free launch API for a working product. Verify the homepage preview first. Exclude adult content, restricted sites and drafts. Compare the public search result and product API record for the domain, homepage, live status and canonical product page. Never claim a site or install a badge.

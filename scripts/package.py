@@ -63,7 +63,7 @@ def render():
         "## Provider instructions",
         "",
         "- [TuringLinks terms](https://turinglinks.com/terms) prohibit automated bulk submissions. Only a single relevant URL is in scope. Follow its [crawler rules](https://turinglinks.com/robots.txt).",
-        "- See the public instructions for [TechTools](https://techtools.cz/launchpad-api/docs), [PromoteIndex](https://promoteindex.com/agents), [Seventh Feed](https://seventhfeed.com/submit), [Listicle](https://listicle.fulinlabs.com/skill.md), [Listed Startups](https://listedstartups.com/docs/agents), [Canopy](https://canopystack.dev/docs) and [The Vibing Library](https://vibing.inc/for-agents).",
+        "- See the public instructions for [TechTools](https://techtools.cz/launchpad-api/docs), [PromoteIndex](https://promoteindex.com/agents), [Seventh Feed](https://seventhfeed.com/submit), [Listicle](https://listicle.fulinlabs.com/skill.md), [Listed Startups](https://listedstartups.com/docs/agents), [Canopy](https://canopystack.dev/docs), [The Vibing Library](https://vibing.inc/for-agents) and [built.indie](https://built.indie.pit.world/help).",
         "- [Add-Page rules](https://www.add-page.com/statute.php) exclude link collections. Leave optional notifications blank on The Free Tools Directory and Odd Sites.",
         "- Never use a paid tier or provide contact information. Skip forms that acquire a new requirement or forbid the action.",
         "",

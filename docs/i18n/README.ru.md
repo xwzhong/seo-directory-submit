@@ -6,15 +6,15 @@
 </p>
 
 <p align="center">
-  <a href="../../skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-73-087F71" alt="Каталоги"></a>
-  <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.8-4C6380" alt="Версия"></a>
+  <a href="../../skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-75-087F71" alt="Каталоги"></a>
+  <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.9-4C6380" alt="Версия"></a>
   <a href="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml"><img src="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg" alt="Тесты"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="Лицензия"></a>
 </p>
 
 **Отправьте сайт в бесплатные каталоги одной командой и узнайте, где он уже опубликован.**
 
-Укажите домен в Codex, Claude Code или Cursor. Агент выберет подходящие варианты из [73 каталогов](../../skills/seo-directory-submit/references/directories.md), заполнит формы по данным с общедоступной главной страницы и вернёт ссылки для проверки.
+Укажите домен в Codex, Claude Code или Cursor. Агент выберет подходящие варианты из [75 каталогов](../../skills/seo-directory-submit/references/directories.md), заполнит формы по данным с общедоступной главной страницы и вернёт ссылки для проверки.
 
 Не нужны аккаунты в каталогах, адрес электронной почты или ключи API. Прогресс сохраняется автоматически, отдельную таблицу вести не придётся.
 
@@ -76,9 +76,9 @@ npx skills add xwzhong/seo-directory-submit -g
 | Сайт на китайском языке | [中文导航](../../skills/seo-directory-submit/references/directories.md#中文导航), [35 导航](../../skills/seo-directory-submit/references/directories.md#35-导航), [星云导航](../../skills/seo-directory-submit/references/directories.md#星云导航) |
 | Примеры веб-дизайна | [Navbar Gallery](../../skills/seo-directory-submit/references/directories.md#navbar-gallery), [Footer](../../skills/seo-directory-submit/references/directories.md#footer), [HOVERSTAT.ES](../../skills/seo-directory-submit/references/directories.md#hoverstates) |
 
-[Все 73 каталога](../../skills/seo-directory-submit/references/directories.md) · [Критерии отбора (на английском)](../../docs/guide.md#directory-selection)
+[Все 75 каталогов](../../skills/seo-directory-submit/references/directories.md) · [Критерии отбора (на английском)](../../docs/guide.md#directory-selection)
 
-В списке **7 API**, **20 форм для Playwright** и **46 форм для браузера агента**. Доступность зависит от сайта, действующих правил каталогов и инструментов агента.
+В списке **8 API**, **20 форм для Playwright** и **47 форм для браузера агента**. Доступность зависит от сайта, действующих правил каталогов и инструментов агента.
 
 ## Конфиденциальность и ограничения
 

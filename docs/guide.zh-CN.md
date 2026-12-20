@@ -31,7 +31,7 @@ npx skills add xwzhong/seo-directory-submit -g
 ### WorkBuddy
 
 1. 下载 [v1.0.2 正式版技能 ZIP](https://github.com/xwzhong/seo-directory-submit/releases/download/v1.0.2/seo-directory-submit-v1.0.2.zip) 和 [SHA-256 校验文件](https://github.com/xwzhong/seo-directory-submit/releases/download/v1.0.2/seo-directory-submit-v1.0.2.zip.sha256)。
-2. 导入前核对摘要，确认压缩包根目录有 `SKILL.md`。如需从当前源码构建 v1.0.8，在仓库根目录使用 Python 3.10 或更高版本运行 `python scripts/package.py`，即可生成 `dist/seo-directory-submit-v1.0.8.zip` 和对应的 `.sha256` 校验文件。
+2. 导入前核对摘要，确认压缩包根目录有 `SKILL.md`。如需从当前源码构建 v1.0.9，在仓库根目录使用 Python 3.10 或更高版本运行 `python scripts/package.py`，即可生成 `dist/seo-directory-submit-v1.0.9.zip` 和对应的 `.sha256` 校验文件。
 3. 在 WorkBuddy 中进入 **技能 → 添加技能 → 上传技能**，选择生成的技能包。详见 [WorkBuddy 官方上传说明](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)。
 
 ### 手动复制
@@ -51,15 +51,19 @@ npx skills add xwzhong/seo-directory-submit -g
 | 其他兼容目标 | GitHub Copilot、Gemini CLI、OpenCode、Windsurf、Cline、Antigravity、Kiro CLI |
 | 更多兼容目标 | CodeBuddy、Qwen Code、Kimi Code CLI、Qoder、Trae、OpenClaw、Roo Code、Amp、Goose |
 
-实投后已核实 Sites on Top、Listicle、Listed Startups、Canopy Launches、Yesaas 和 NETCITY LINK 的公开条目。Site Stumble、Startup Alternatives、巴中信息港、デザインのこと、The Vibing Library 和四好导航均已确认受理，公开收录还需复查。实投未覆盖全部 73 家目录。客户端识别技能后，还需允许运行 Node.js、访问 HTTPS、保存本地记录。部分渠道要求浏览器操作权限，开启定时复查还需要本机调度权限。如果 Windows 账户无法创建计划任务，可以手动执行只读复查。
+实投后已核实 Sites on Top、Listicle、Listed Startups、Canopy Launches、Yesaas、NETCITY LINK 和 built.indie 的公开条目。Site Stumble、Startup Alternatives、巴中信息港、デザインのこと、The Vibing Library、四好导航和 AI Web Directory 均已确认受理，公开收录还需复查。实投未覆盖全部 75 家目录。客户端识别技能后，还需允许运行 Node.js、访问 HTTPS、保存本地记录。部分渠道要求浏览器操作权限，开启定时复查还需要本机调度权限。如果 Windows 账户无法创建计划任务，可以手动执行只读复查。
 
 初次使用可以说“预览 example.com 适合哪些免费导航站，不投稿”。把示例域名换成你的网站。预览会根据首页和本地规则筛选，能否提交还取决于实际表单和现行条款。
 
 ## 如何筛选导航站
 
-[清单](../skills/seo-directory-submit/references/directories.md)中，**41 家**有既往免费投稿路径记录，另有 **32 家**在公开页面明确提供免费选项。部分平台另有付费加速服务，智能体只使用免费渠道。
+[清单](../skills/seo-directory-submit/references/directories.md)中，**43 家**有既往免费投稿路径记录，另有 **32 家**在公开页面明确提供免费选项。部分平台另有付费加速服务，智能体只使用免费渠道。
 
 [Listed Startups](https://listedstartups.com/docs/agents) 可以即时发布产品。技能会在发布前校验产品网址，再通过条目标识核对公开记录。[Canopy Launches](https://canopystack.dev/launches) 只保留最新 500 条记录，要求搜索引擎不索引目录，并为外链添加 nofollow 标记。已确认的条目也可能过期。
+
+[built.indie](https://built.indie.pit.world/help) 可即时公开产品。预览和发布时均只发送首页网址。公开搜索与产品接口均确认条目已上线并指向该首页后，才会计为收录。无需添加徽章或认领所有权。
+
+[AI Web Directory](https://aiwebdir.com/submit) 会自动生成预览。仅在标题、简介和识别语言均与网站相符时提交。多语言网站需核对对应语言的实际页面。收到审核回执后仍记为待审核，直到目录网站地图和公开详情页的主链接共同证实收录。
 
 [四好导航](https://www.4hao.com/submit) 适合提供中文界面的网站。用中文说明用途，将查询凭证保存在操作系统的安全存储中，再通过[网站地图](https://www.4hao.com/sitemap)独立检查是否已公开链接到首页。
 
@@ -76,9 +80,9 @@ npx skills add xwzhong/seo-directory-submit -g
 
 | 渠道 | 数量 | 如何执行 |
 |---|---:|---|
-| 官方 API | 7 | Node.js 向对应平台发送必要的公开信息。 |
+| 官方 API | 8 | Node.js 向对应平台发送必要的公开信息。 |
 | Playwright 表单 | 20 | 使用独立的临时浏览器会话填写适配的表单。 |
-| 客户端浏览器 | 46 | 由智能体通过浏览器工具核对并提交。单独运行命令行时，这些渠道会标为等待客户端处理。 |
+| 客户端浏览器 | 47 | 由智能体通过浏览器工具核对并提交。单独运行命令行时，这些渠道会标为等待客户端处理。 |
 
 ### 投稿授权与素材
 

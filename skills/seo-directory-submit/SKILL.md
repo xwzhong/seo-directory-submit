@@ -59,6 +59,14 @@ Follow the [agent instructions](https://vibing.inc/for-agents). Suggest a distin
 
 Use the [official form](https://www.4hao.com/submit) for useful sites available in Chinese. Review the [terms](https://www.4hao.com/terms) and [privacy policy](https://www.4hao.com/privacy). Search the full public map for the project name and domain. Provide only the site name, homepage and a factual Chinese explanation of at least ten characters. Confirm rights only when authorized, and agree only to processing the application. Require an explicit success state and a new receipt. Protect the receipt and lookup credential with the operating system's secure storage. Never paste them into chat, commands, logs or the ledger. If secure handling is unavailable, skip. Use only the public map for scheduled checks.
 
+### built.indie
+
+Use the [official API](https://built.indie.pit.world/help) only for an authorized, working public product. This free launch can publish immediately. Check for existing listings and skip restricted or adult content. Send only the homepage URL. Never set up an account, claim ownership, add a badge or purchase placement. A public search result and a separate live product record must agree before counting a listing.
+
+### AI Web Directory
+
+Follow the [public submission flow](https://aiwebdir.com/submit). Use the client browser workflow below. After reservation, enter only the domain and choose Analyze with AI once. The preview is locked. Confirm the correct website, title, description, category and tags. Verify the detected language against the live site, including an actual translated page linked from the homepage if necessary. Skip inaccurate previews. If the directory has already received the site, never submit again. Click Submit for moderation once and require a fresh confirmation that the site was received for moderation. Only a public profile with the correct primary link and sitemap entry counts as listed.
+
 ### Permissions and public assets
 
 The single-domain instruction covers publishing the authorized site's factual metadata and granting the directory ordinary, non-exclusive permission to store, display, format, shorten or edit that listing. Read the actual terms first. An agreement checkbox for this limited purpose may be selected when every statement is accurate. Leave unrelated optional boxes empty. Skip if the platform separately prohibits automated submissions, requires prior permission you lack, or requires a personal declaration you cannot substantiate. Never infer a transfer of rights, waiver, CC0 dedication, advertising rights or third-party reuse. Only use an existing CC0 work where the exact permission is evidenced.

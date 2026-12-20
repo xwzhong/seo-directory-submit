@@ -1599,5 +1599,44 @@
     "fee": "reviewed",
     "consent": "display",
     "terms": "https://www.4hao.com/terms"
+  },
+  {
+    "id": "aiwebdir",
+    "name": "AI Web Directory",
+    "mode": "agent",
+    "submit": "https://aiwebdir.com/submit",
+    "requires": [
+      "general"
+    ],
+    "fields": {
+      "host": "domain"
+    },
+    "check": "https://aiwebdir.com/sitemap-sites.xml",
+    "receipt": "A new Submission received page explicitly confirming submission for moderation",
+    "verification": "Check the complete sites sitemap and the domain profile first. Enter the domain in the public form, analyze once and review every locked field before submitting for moderation. Confirm the detected language is actually offered by the site. Stop on misleading details or unverifiable claims. Verify the canonical public profile and its Visit website link independently. The preview and moderation page never prove a listing.",
+    "days": 1,
+    "reviewed": "2026-12-20",
+    "fee": "reviewed",
+    "consent": "check"
+  },
+  {
+    "id": "builtindie",
+    "name": "built.indie",
+    "mode": "api",
+    "submit": "https://built.indie.pit.world/api/v1/products",
+    "requires": [
+      "tool or messaging-app"
+    ],
+    "fields": {
+      "url": "url"
+    },
+    "check": "https://built.indie.pit.world/api/v1/search?q={host}",
+    "receipt": "201 with a new live product for the exact site and a matching public page URL",
+    "verification": "Use only the free launch API for a working product. Verify the homepage preview first. Exclude adult content, restricted sites and drafts. Compare the public search result and product API record for the domain, homepage, live status and canonical product page. Never claim a site or install a badge.",
+    "days": 1,
+    "reviewed": "2026-12-20",
+    "fee": "reviewed",
+    "consent": "check",
+    "terms": "https://profullstack.com/terms"
   }
 ]

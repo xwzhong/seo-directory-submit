@@ -125,6 +125,88 @@ function sameHome(raw,p) {
   } catch { return false }
 }
 
+const builtOrigin='https://built.indie.pit.world'
+function builtHome(item,p) {
+  return typeof item?.domain==='string' && authorizedHost(item.domain,p.host) &&
+    typeof item.url==='string' && sameHome(item.url,p)
+}
+function builtPage(item,p) {
+  if(!builtHome(item,p) || item.status!=='live' || item.category==='adult' || !slug(item.slug))return ''
+  const page=builtOrigin+'/p/'+item.slug
+  return item.page===page?page:''
+}
+
+async function checkBuilt(d,p,get,proof) {
+  const host=p.host.replace(/^www\./,'')
+  const search=checkURL(d,{...p,host})
+  const r=await get(search,{redirects:0})
+  if(r.status===429)return busy(r)
+  const data=responseJSON(r)
+  if(r.status!==200 || r.url!==search || data?.query?.q!==host || data.page!==1 ||
+     !Array.isArray(data.products) || data.total!==data.products.length)return unknown
+  if(!data.total)return proof?unknown:absent
+  const hits=data.products.filter(item=>builtPage(item,p))
+  if(hits.length!==1)return held
+  const item=hits[0],page=builtPage(item,p)
+  if(proof && proof!==page)return unknown
+  const url=d.submit+'/'+item.slug
+  const detail=await get(url,{redirects:0})
+  if(detail.status===429)return busy(detail)
+  if(detail.status!==200 || detail.url!==url || builtPage(responseJSON(detail),p)!==page)return unknown
+  return {url:page}
+}
+
+async function launchBuilt(d,p,post) {
+  const opts={body:{url:p.url},redirects:0,timeout:60000}
+  const failed={state:'skipped',reason:'validation_failed'}
+  let probe
+  try { probe=await post(builtOrigin+'/api/v1/preview',opts) } catch { return failed }
+  const limited=r=>({state:'limited',reason:'rate_limited',wait:delay(r)})
+  if(probe.status===429)return limited(probe)
+  const preview=responseJSON(probe)
+  if(probe.status!==200 || !builtHome(preview,p) || preview.error || preview.adult ||
+     preview.category==='adult' || preview.safe===false || typeof preview.name!=='string' ||
+     !preview.name.trim() || /\b(?:nsfw|porn(?:ography)?|adult (?:content|videos?|entertainment|site))\b|色情|成人视频/i.test(
+       [p.name,p.description,preview.name,preview.tagline,preview.description].join(' ')))return failed
+  const r=await post(d.submit,opts)
+  if(r.status===429)return limited(r)
+  if([400,401,403,415,422].includes(r.status))return {state:'rejected',reason:'refused_'+r.status}
+  const data=responseJSON(r)
+  if(r.status===409 || data?.existing)return {state:'uncertain',reason:'duplicate_signal'}
+  if(r.status===201 && !data?.error && builtPage(data?.product,p))
+    return {state:'submitted',reason:'published',ref:data.product.slug}
+  return {state:'uncertain',reason:'no_receipt'}
+}
+
+async function checkAIWebDir(d,p,get,proof) {
+  const host=p.host.replace(/^www\./,'')
+  const page='https://aiwebdir.com/site/'+host.replaceAll('.','-')
+  const alias=page.replace('/site/','/site/www-')
+  if(proof && proof!==page && proof!==alias)return unknown
+  const map=await get(d.check,{redirects:0,timeout:20000})
+  if(map.status===429)return busy(map)
+  if(map.status!==200 || map.url!==d.check || !/^(application|text)\/xml\b/i.test(map.headers?.['content-type']||'') ||
+     !/<urlset(?:\s|>)/i.test(map.text) || !/<\/urlset>\s*$/i.test(map.text) ||
+     /<!DOCTYPE|<!ENTITY/i.test(map.text))return unknown
+  const urls=[...map.text.matchAll(/<loc>\s*(https:\/\/aiwebdir\.com\/site\/[a-z0-9-]+)\s*<\/loc>/g)].map(m=>m[1])
+  if(!urls.length || urls.length!==(map.text.match(/<url(?:\s|>)/gi)||[]).length ||
+     urls.length!==(map.text.match(/<loc\b/gi)||[]).length)return unknown
+  const hits=urls.filter(u=>u===page || u===alias)
+  if(hits.length>1 || (proof && proof!==hits[0]))return unknown
+  const url=hits[0]||page
+  const r=await get(url,{redirects:0})
+  if(r.status===429)return busy(r)
+  if(r.url!==url)return unknown
+  if(!hits.length)return r.status===404?absent:unknown
+  if(r.status!==200 || !/^text\/html\b/i.test(r.headers?.['content-type']||''))return unknown
+  const nodes=documentOf(r.text)
+  const canonical=nodes.filter(n=>n.tag==='link' && n.a.rel==='canonical')
+  const main=nodes.filter(n=>n.tag==='a' && n.a.class?.split(/\s+/).includes('site-visit-link'))
+  if(canonical.length!==1 || canonical[0].a.href!==url || main.length!==1 ||
+     !sameHome(main[0].a.href,p) || !publicPage(r,p))return unknown
+  return {url}
+}
+
 async function checkSihao(d,p,get,proof) {
   if(proof && proof!==d.check)return unknown
   const r=await get(d.check,{redirects:0})
@@ -396,6 +478,8 @@ export async function verify(d,p,row={},get=http,proof='') {
   try {
     if(d.id==='sitesontop')return await checkSitesOnTop(d,p,get,proof)
     if(d.id==='yesaas')return await checkYesaas(d,p,get,proof)
+    if(d.id==='aiwebdir')return await checkAIWebDir(d,p,get,proof)
+    if(d.id==='builtindie')return await checkBuilt(d,p,get,proof)
     if(d.id==='sihao')return await checkSihao(d,p,get,proof)
     if(d.id==='vibing')return await checkVibing(d,p,get,proof)
     if(d.id==='netcity')return await checkNetcity(d,p,get,proof)
@@ -482,6 +566,7 @@ export async function verify(d,p,row={},get=http,proof='') {
 
 export function payload(d,p) {
   if(d.id==='sitesontop')return {domain:p.host}
+  if(d.id==='builtindie')return {url:p.url}
   if(d.id==='vibing'){
     const body={name:p.name,url:p.url,description:p.description,submittedBy:'agent'}
     if(p.features.includes('illustrated-writing'))body.category='Community Finds'
@@ -519,6 +604,7 @@ export function payload(d,p) {
 
 export async function send(d,p,body,post=http,save=saveKey) {
   if(d.id==='sitesontop')return submitSitesOnTop(d,p,post)
+  if(d.id==='builtindie')return launchBuilt(d,p,post)
   if(d.id==='listedstartups'){
     // Validation does not publish. Do not send on a conflict, redirect or ambiguous probe.
     let probe
