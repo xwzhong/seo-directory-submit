@@ -89,7 +89,8 @@ export function documentOf(html) {
     if (['script','style','noscript','template','svg','iframe'].includes(n.tagName)) return ''
     if (n.nodeName==='#text') return n.value
     const text=(n.childNodes||[]).map(visit).join(' ').replace(/\s+/g,' ').trim().slice(0,8000)
-    if(n.tagName) nodes.push({tag:n.tagName, text, a:Object.fromEntries(n.attrs.map(x=>[x.name,x.value]))})
+    if(n.tagName) nodes.push({tag:n.tagName, text, a:Object.fromEntries(n.attrs.map(x=>[x.name,x.value])),
+      parentClass:n.parentNode?.attrs?.find(attr=>attr.name==='class')?.value})
     return text
   }
   visit(doc)
@@ -206,6 +207,8 @@ export async function profile(host, get=http) {
     /\b(?:exchange|send|read|receive|share|write) (?:[a-z]+ ){0,3}(?:notes?|letters?|messages?)\b/i.test(description) &&
     /\b(?:reply|respond) (?:privately|to (?:a |your |the )?(?:notes?|letters?|messages?))\b/i.test(description))
     features.push('messaging-app')
+  if(features.includes('messaging-app') && tags('picture').length && tags('article').length &&
+     tags('img').some(n=>n.a.src))features.push('illustrated-writing')
   if(tool) features.push('tool')
   if(/\b(marketing automation|marketing tools?|social (?:analytics|scheduling)|ad creative|seo tools?|writing assistant|trend monitoring)\b|营销工具|社交分析|营销自动化|写作助手/i.test(text))
     features.push('marketing')

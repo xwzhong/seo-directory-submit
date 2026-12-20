@@ -92,11 +92,13 @@ Client-browser rules describe fields and expected evidence. Confirm the exact cu
 | 68 | [Listed Startups](https://listedstartups.com/api/listings) | `listedstartups` | API | reviewed | [check](https://listedstartups.com/docs/agents) | tool or messaging-app | url, name, tagline, description, categories, slug | 1 | 2026-12-20 |
 | 69 | [Canopy Launches](https://canopystack.dev/launches) | `canopy` | Playwright | reviewed | [check](https://canopystack.dev/terms) | general | name, url, description, category | 1 | 2026-12-20 |
 | 70 | [Yesaas](https://yesaas.com/submit/) | `yesaas` | Playwright | reviewed | [check](https://yesaas.com/terms/) | general | host, name, description | 1 | 2026-12-20 |
+| 71 | [NETCITY LINK](https://link.netcity.co.kr/submit.php) | `netcity` | Playwright | reviewed | check | tool or messaging-app | name, url, description, category, language | 1 | 2026-12-20 |
+| 72 | [The Vibing Library](https://vibing.inc/api/public/library/submit) | `vibing` | API | reviewed | check | design or development or illustrated-writing | name, url, description | 7 | 2026-12-20 |
 
 ## Provider instructions
 
 - [TuringLinks terms](https://turinglinks.com/terms) prohibit automated bulk submissions. Only a single relevant URL is in scope. Follow its [crawler rules](https://turinglinks.com/robots.txt).
-- See the public instructions for [TechTools](https://techtools.cz/launchpad-api/docs), [PromoteIndex](https://promoteindex.com/agents), [Seventh Feed](https://seventhfeed.com/submit), [Listicle](https://listicle.fulinlabs.com/skill.md), [Listed Startups](https://listedstartups.com/docs/agents) and [Canopy](https://canopystack.dev/docs).
+- See the public instructions for [TechTools](https://techtools.cz/launchpad-api/docs), [PromoteIndex](https://promoteindex.com/agents), [Seventh Feed](https://seventhfeed.com/submit), [Listicle](https://listicle.fulinlabs.com/skill.md), [Listed Startups](https://listedstartups.com/docs/agents), [Canopy](https://canopystack.dev/docs) and [The Vibing Library](https://vibing.inc/for-agents).
 - [Add-Page rules](https://www.add-page.com/statute.php) exclude link collections. Leave optional notifications blank on The Free Tools Directory and Odd Sites.
 - Never use a paid tier or provide contact information. Skip forms that acquire a new requirement or forbid the action.
 
@@ -523,3 +525,15 @@ Client-browser rules describe fields and expected evidence. Confirm the exact cu
 - Check `https://yesaas.com/website/{host}/`
 - Receipt signal `^.+ reviews$`
 - Add one website only. No ratings, reviews, outreach or bulk submissions. Yesaas merges subdomains. Use a two-label domain with optional www and a factual description of at most 300 characters. Require both a missing profile and an empty exact domain search. Confirm a 303 redirect to the profile and verify its canonical URL and primary outbound link independently.
+
+### NETCITY LINK
+
+- Check `https://link.netcity.co.kr/search.php?q={host}`
+- Receipt signal `^등록 완료\s*:\s*\S+\s*/\s*캡처 작업 ID\s*\d+\s*$`
+- For online services only. Select 컴퓨터와 인터넷 then 인터넷 서비스, use the site language and leave country blank. The directory captures a public thumbnail. Require an explicit empty domain search before posting and a fresh registration message with a capture job number for delivery. Confirm the result on its canonical detail page using the main website link, never the search text or capture queue.
+
+### The Vibing Library
+
+- Check `https://vibing.inc/api/public/library/search?q={host}`
+- Receipt signal `201 with pending status, a submission ID and the submitted URL`
+- Suggest a distinctive web tool, creative component or illustrated interactive writing experience. Check the public library for the domain and project name first. A pending suggestion is private. Verify the exact homepage on both the public search result and its gem record before linking the canonical library page.

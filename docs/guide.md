@@ -31,7 +31,7 @@ For a local checkout, run `npx skills add . -g` in the repository root.
 ### WorkBuddy
 
 1. Download [the v1.0.2 skill ZIP](https://github.com/xwzhong/seo-directory-submit/releases/download/v1.0.2/seo-directory-submit-v1.0.2.zip) and its [SHA-256 checksum](https://github.com/xwzhong/seo-directory-submit/releases/download/v1.0.2/seo-directory-submit-v1.0.2.zip.sha256) from the release.
-2. Compare the digest and check that the ZIP contains `SKILL.md` at its root. To build v1.0.7 from this checkout, run `python scripts/package.py` with Python 3.10+ in the repository root. The command produces `dist/seo-directory-submit-v1.0.7.zip` and its `.sha256` file.
+2. Compare the digest and check that the ZIP contains `SKILL.md` at its root. To build v1.0.8 from this checkout, run `python scripts/package.py` with Python 3.10+ in the repository root. The command produces `dist/seo-directory-submit-v1.0.8.zip` and its `.sha256` file.
 3. In WorkBuddy, open **技能 → 添加技能 → 上传技能** and select the skill ZIP. See [WorkBuddy’s upload guide](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market).
 
 ### Manual copy
@@ -51,15 +51,19 @@ The skill follows the [Agent Skills specification](https://agentskills.io/specif
 | Other compatibility targets | GitHub Copilot, Gemini CLI, OpenCode, Windsurf, Cline, Antigravity, Kiro CLI |
 | Additional targets | CodeBuddy, Qwen Code, Kimi Code CLI, Qoder, Trae, OpenClaw, Roo Code, Amp, Goose |
 
-Live tests confirmed public listings on Sites on Top, Listicle, Listed Startups, Canopy Launches and Yesaas. Site Stumble, Startup Alternatives, Bazhong and デザインのこと acknowledged submissions for review. These tests cover a subset of the 70 directories. A client that discovers the skill still needs permission to run Node.js, use HTTPS, save local history, and operate a browser for applicable routes. Scheduled verification also requires access to the local scheduler. If your Windows account cannot register a task, run the read-only verification command manually.
+Live tests confirmed public listings on Sites on Top, Listicle, Listed Startups, Canopy Launches, Yesaas and NETCITY LINK. Site Stumble, Startup Alternatives, Bazhong, デザインのこと and The Vibing Library acknowledged submissions for review. These tests cover a subset of the 72 directories. A client that discovers the skill still needs permission to run Node.js, use HTTPS, save local history, and operate a browser for applicable routes. Scheduled verification also requires access to the local scheduler. If your Windows account cannot register a task, run the read-only verification command manually.
 
 For a first look, ask “Preview which free directories match example.com without submitting.” Replace the example with your site. A preview checks the homepage and local rules. Final eligibility depends on the live form and terms.
 
 ## Directory selection
 
-The [catalog](../skills/seo-directory-submit/references/directories.md) records **38 previously reviewed free routes** and **32 more with a provider-stated free option**. Some providers offer paid upgrades. The agent uses only the free path.
+The [catalog](../skills/seo-directory-submit/references/directories.md) records **40 previously reviewed free routes** and **32 more with a provider-stated free option**. Some providers offer paid upgrades. The agent uses only the free path.
 
 [Listed Startups](https://listedstartups.com/docs/agents) can publish products immediately. The skill validates the product URL before publication and checks the public record by slug. [Canopy Launches](https://canopystack.dev/launches) keeps the newest 500 entries, asks search engines to skip the directory and marks links nofollow. A confirmed listing can expire.
+
+[NETCITY LINK](https://link.netcity.co.kr/submit.php) generates a thumbnail of the submitted site. A capture job confirms registration. The skill verifies the main website link on the public detail page separately.
+
+[The Vibing Library](https://vibing.inc/for-agents) reviews creative web tools and community suggestions. The skill checks the domain and project name before sending. It counts a listing only when the public search result and detail record agree on the homepage and library page.
 
 [Yesaas](https://yesaas.com/submit/) groups subdomains into one profile. The skill supports a two-label domain such as example.org, with or without www. It checks the profile and searches for the exact domain before submitting. It verifies the public profile separately. The [terms](https://yesaas.com/terms/) prohibit automated bulk submissions. Submit one website only and leave ratings and reviews untouched.
 
@@ -70,8 +74,8 @@ The [catalog](../skills/seo-directory-submit/references/directories.md) records 
 
 | Route | Directories | What runs |
 |---|---:|---|
-| Official API | 6 | Node.js sends the provider’s required public fields. |
-| Playwright | 19 | An isolated browser session handles supported forms. |
+| Official API | 7 | Node.js sends the provider’s required public fields. |
+| Playwright | 20 | An isolated browser session handles supported forms. |
 | Agent browser | 45 | The agent checks and completes eligible forms with its browser tools. The CLI marks these forms for the agent to handle. |
 
 ### Content and permissions

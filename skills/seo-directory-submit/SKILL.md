@@ -47,6 +47,14 @@ Use the Canopy form once for a project the user is authorized to list. Use only 
 
 Use the [website form](https://yesaas.com/submit/) for one authorized site. The [terms](https://yesaas.com/terms/) prohibit automated bulk submissions. Never batch domains, claim a profile, rate a website or write a review. Yesaas groups subdomains, so only submit a two-label domain with optional www. Require a missing profile and an empty exact domain search before sending. Check the public profile and its primary link independently.
 
+### NETCITY LINK
+
+For online services, check the [directory](https://link.netcity.co.kr/) by domain first. Require an explicit empty result. The directory generates a thumbnail from the public site. Use the site's language, leave country blank and stop if this category does not fit. A capture job confirms delivery only. Check the primary website on the public detail page independently.
+
+### The Vibing Library
+
+Follow the [agent instructions](https://vibing.inc/for-agents). Suggest a distinctive design or developer tool, component or creative interactive writing experience only when its public content demonstrates that fit. Skip generic product pages. Check both domain and project name before suggesting a site. Omit contact details. Keep review links private. A pending suggestion requires later verification through public search and the gem record.
+
 ### Permissions and public assets
 
 The single-domain instruction covers publishing the authorized site's factual metadata and granting the directory ordinary, non-exclusive permission to store, display, format, shorten or edit that listing. Read the actual terms first. An agreement checkbox for this limited purpose may be selected when every statement is accurate. Leave unrelated optional boxes empty. Skip if the platform separately prohibits automated submissions, requires prior permission you lack, or requires a personal declaration you cannot substantiate. Never infer a transfer of rights, waiver, CC0 dedication, advertising rights or third-party reuse. Only use an existing CC0 work where the exact permission is evidenced.

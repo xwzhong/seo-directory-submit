@@ -22,10 +22,10 @@ const publicUrl='https://techtools.cz/launchpad-api/tools/42'
 const opts=db=>({host,dirs:[first],db,action:'submit',getProfile:async()=>site,
   lookup:async()=>({result:'not_seen'}),api:async()=>accepted,forms:{close(){}}})
 
-test('catalog contains 70 distinct free routes with public evidence rules',()=>{
-  assert.equal(catalog.length,70)
-  assert.equal(new Set(catalog.map(d=>new URL(d.submit).hostname)).size,70)
-  assert.deepEqual(['api','form','agent'].map(mode=>catalog.filter(d=>d.mode===mode).length),[6,19,45])
+test('catalog contains 72 distinct free routes with public evidence rules',()=>{
+  assert.equal(catalog.length,72)
+  assert.equal(new Set(catalog.map(d=>new URL(d.submit).hostname)).size,72)
+  assert.deepEqual(['api','form','agent'].map(mode=>catalog.filter(d=>d.mode===mode).length),[7,20,45])
   assert.equal(new Set(catalog.map(x=>x.id)).size,catalog.length)
   for(const d of catalog){
     assert.match(d.id,/^[a-z0-9-]+$/)
@@ -654,4 +654,91 @@ test('Yesaas needs both a missing profile and a domain-specific empty search bef
     await run({...opts(db),dirs:[d],forms:{close(){},send:()=>assert.fail('duplicate')},lookup:async()=>({url:page})})
     assert.equal(db.get(host,d.id).state,'existing')
   }finally{db.close()}
+})
+
+test('NETCITY requires an explicit empty search and a new registration receipt',async()=>{
+  const d=by('netcity')
+  const url='https://link.netcity.co.kr/search.php?q=example.org'
+  const empty='<h1>검색 결과</h1><p>'+host+'</p><p class="search-page__empty">일치하는 사이트를 찾지 못했습니다.</p>'
+  const check=r=>verify(d,site,{},async path=>{assert.equal(path,url);return r})
+  assert.deepEqual(await check(html(empty,url)),{result:'not_seen'})
+  for(const r of [html('Trending '+host,url),html(empty.replace(host,'other.org'),url),
+    html(empty,url+'&page=2'),html(empty+'<article class="search-result">Item</article>',url),
+    {...html(empty,url),status:403}]){
+    const val=await check(r)
+    assert.ok(!val.url && val.result!=='not_seen')
+  }
+  assert.equal((await check({...html(empty,url),status:429})).result,'limited')
+  const notice='등록 완료: demo / 캡처 작업 ID 123'
+  assert.equal(recognize(d,notice).state,'submitted')
+  for(const msg of ['캡처 완료','등록 완료: demo',notice+' rejected'])
+    assert.notEqual(recognize(d,msg).state,'submitted')
+  assert.notEqual(recognize(d,notice,notice).state,'submitted')
+})
+
+test('NETCITY verifies the canonical entry and its primary site link, never a sidebar',async()=>{
+  const d=by('netcity'),origin='https://link.netcity.co.kr'
+  const query=origin+'/search.php?q='+host
+  const path='/?route=site&slug=demo',url=origin+path
+  const result='<article class="search-result"><a href="'+path+'">Demo</a><div class="search-result__actions"><a href="'+path+'">Details</a></div></article><aside><a href="/?route=site&slug=other">Popular</a></aside>'
+  const profile=(title=base,canonical=url,cls='site-hero__url')=>html(
+    '<link rel="canonical" href="'+canonical+'"><h1>Demo</h1><p class="'+cls+'">'+
+    '<a href="/out.php?slug=demo" title="'+title+'">'+host+'</a></p>',url)
+  const check=(r,proof='',markup=result)=>verify(d,site,{},async path=>{
+    if(path===query)return html(markup,query)
+    assert.equal(path,url)
+    return r
+  },proof)
+  assert.deepEqual(await check(profile()),{url})
+  assert.deepEqual(await check(profile(),url),{url})
+  for(const r of [profile('https://other.org/'),profile(base,url+'2'),profile(base,url,'site-related__url'),
+    {...profile(),status:404},{...profile(),url:url+'&draft=1'}]){
+    const val=await check(r)
+    assert.ok(!val.url && val.result!=='not_seen')
+  }
+  assert.ok(!(await check(profile(),url+'&token=private')).url)
+  assert.ok(!(await check(profile(),'',result.replaceAll(path,'https://example.org/'+path))).url)
+  assert.equal((await check({...profile(),status:429})).result,'limited')
+})
+
+const libraryResponse=(url,obj,status=200)=>({...json(obj,status),url,headers:{'content-type':'application/json'}})
+test('Vibing checks both domain and name, and requires an independent public gem',async()=>{
+  const d=by('vibing'),pageUrl='https://vibing.inc/library/demo-42'
+  const item={domain:host,slug:'demo-42',url:base,pageUrl}
+  const results=(url,entries)=>libraryResponse(url,{query:{q:new URL(url).searchParams.get('q'),offset:0},
+    count:entries.length,total:entries.length,nextCursor:null,results:entries})
+  const seen=[]
+  const empty=async url=>{seen.push(new URL(url).searchParams.get('q'));return results(url,[])}
+  assert.equal((await verify(d,site,{},empty)).result,'not_seen')
+  assert.deepEqual(seen,[host,site.name])
+  const read=gem=>async url=>url.endsWith('/gems/demo-42')?libraryResponse(url,{gem}):results(url,[item])
+  assert.deepEqual(await verify(d,site,{},read(item)),{url:pageUrl})
+  for(const change of [{url:base+'post'},{domain:'other.org'},{pageUrl:pageUrl+'?draft=1'},{status:'pending'}])
+    assert.equal((await verify(d,site,{},read({...item,...change}))).result,'unavailable')
+  assert.equal((await verify(d,site,{},read(item),pageUrl+'?key=1')).result,'unavailable')
+  assert.equal((await verify(d,site,{},async url=>results(url,[{...item,url:'https://evil.org/'}]))).result,'unavailable')
+  assert.equal((await verify(d,site,{},async url=>libraryResponse(url,{}))).result,'unavailable')
+})
+
+test('Vibing treats a pending receipt as delivery only and drops review credentials',async()=>{
+  const d=by('vibing')
+  const body=payload(d,site)
+  assert.deepEqual(body,{name:site.name,url:base,description:site.description,submittedBy:'agent'})
+  const receipt={id:'a1000000-0000-0000-0000-000000000000',status:'pending',url:base,reviewUrl:'private'}
+  const submit=(data,status=201)=>send(d,site,body,async url=>libraryResponse(url,data,status))
+  assert.deepEqual(await submit(receipt),{state:'submitted',reason:'queued'})
+  for(const change of [{url:'https://example.com/'},{id:''},{status:'listed'},{duplicate:{verdict:'duplicate'}}])
+    assert.equal((await submit({...receipt,...change})).state,'uncertain')
+  assert.equal((await submit(receipt,200)).state,'uncertain')
+  assert.equal((await submit({},409)).reason,'duplicate_signal')
+  assert.equal((await submit({},429)).state,'limited')
+})
+
+test('Vibing community suggestions require evidence of illustrated writing',async()=>{
+  const d=by('vibing')
+  const read=extra=>profile(host,async()=>html('<title>Demo</title><meta name="description" content="Read notes and reply privately.">'+extra))
+  assert.equal(eligible(d,await read('')),'not_a_fit')
+  const illustrated=await read('<picture><img src="/art.jpg"></picture><article>Note</article>')
+  assert.equal(eligible(d,illustrated),'')
+  assert.equal(payload(d,illustrated).category,'Community Finds')
 })

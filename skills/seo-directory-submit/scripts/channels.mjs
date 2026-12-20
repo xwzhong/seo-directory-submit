@@ -115,6 +115,80 @@ export function yesaasHost(host) {
   return bare.split('.').length===2?bare:''
 }
 
+const library='https://vibing.inc/library/'
+const libraryAPI='https://vibing.inc/api/public/library/'
+
+function sameHome(raw,p) {
+  try {
+    const u=cleanURL(raw)
+    return authorizedHost(u.hostname,p.host) && u.pathname===new URL(p.url).pathname && !u.search && !u.hash
+  } catch { return false }
+}
+
+async function checkVibing(d,p,get,proof) {
+  const matches=item=>slug(item?.slug) && item.pageUrl===library+item.slug &&
+    authorizedHost(item.domain,p.host) && sameHome(item.url,p)
+  let page
+  for(const q of new Set([p.host,p.name].filter(Boolean))) {
+    const url=libraryAPI+'search?q='+encodeURIComponent(q)
+    const r=await get(url,{redirects:0})
+    if(r.status===429)return busy(r)
+    const data=responseJSON(r)
+    if(r.status!==200 || r.url!==url || data?.query?.q!==q || data.query.offset!==0 ||
+       !Array.isArray(data.results) || data.count!==data.results.length)return unknown
+    const hits=data.results.filter(matches)
+    if(hits.length===1){page=hits[0];break}
+    // A partial, ambiguous or non-empty result is unsafe for a new suggestion.
+    if(data.total!==0 || data.count!==0 || data.nextCursor!==null)return unknown
+  }
+  if(!page)return proof?unknown:absent
+  if(proof && proof!==page.pageUrl)return unknown
+  const url=libraryAPI+'gems/'+page.slug
+  const r=await get(url,{redirects:0})
+  if(r.status===429)return busy(r)
+  const item=responseJSON(r)?.gem
+  if(r.status!==200 || r.url!==url || !matches(item) || item.slug!==page.slug ||
+     (item.status && item.status!=='published'))return unknown
+  return {url:item.pageUrl}
+}
+
+async function checkNetcity(d,p,get,proof) {
+  const query=checkURL(d,p)
+  const base=new URL(d.submit).origin
+  const path=/^\/\?route=site&slug=([a-zA-Z0-9_-]+)$/
+  const isPage=(r,url)=>r.status===200 && r.url===url && /^text\/html\b/i.test(r.headers?.['content-type']||'')
+  const hasClass=(n,cls)=>n.a.class?.split(/\s+/).includes(cls)
+  let url=proof
+  if(!url){
+    const search=await get(query,{redirects:0})
+    if(search.status===429)return busy(search)
+    if(!isPage(search,query))return unknown
+    const doc=documentOf(search.text)
+    const cards=doc.filter(n=>n.tag==='article' && hasClass(n,'search-result'))
+    const empty=doc.some(n=>n.tag==='p' && hasClass(n,'search-page__empty') && n.text==='일치하는 사이트를 찾지 못했습니다.')
+    const matches=doc.filter(n=>n.tag==='a' && n.parentClass?.split(/\s+/).includes('search-result__actions') &&
+      path.test(n.a.href)).map(n=>n.a.href)
+    if(empty && !cards.length && !matches.length && doc.some(n=>n.tag==='h1' && n.text==='검색 결과') &&
+       doc.some(n=>n.tag==='body' && n.text.includes(p.host)))return absent
+    if(empty || cards.length!==1 || matches.length!==1)return held
+    url=base+matches[0]
+  }
+  if(!url.startsWith(base))return unknown
+  const slug=path.exec(url.slice(base.length))?.[1]
+  if(!slug)return unknown
+  const page=await get(url,{redirects:0})
+  if(page.status===429)return busy(page)
+  if(!isPage(page,url))return unknown
+  const doc=documentOf(page.text)
+  const primary=doc.filter(n=>n.tag==='a' && n.parentClass?.split(/\s+/).includes('site-hero__url'))
+  const canonical=doc.filter(n=>n.tag==='link' && n.a.rel==='canonical')
+  if(canonical.length!==1 || canonical[0].a.href!==url || primary.length!==1 ||
+     primary[0].a.href!=='/out.php?slug='+slug || !doc.some(n=>n.tag==='h1' && n.text))return held
+  const dest=cleanURL(primary[0].a.title)
+  return authorizedHost(dest.hostname,p.host) && authorizedHost(primary[0].text.toLowerCase(),p.host) &&
+    dest.pathname==='/' && !dest.search?{url}:held
+}
+
 async function checkYesaas(d,p,get,proof) {
   const host=yesaasHost(p.host)
   if(!host)return unknown
@@ -304,6 +378,8 @@ export async function verify(d,p,row={},get=http,proof='') {
   try {
     if(d.id==='sitesontop')return await checkSitesOnTop(d,p,get,proof)
     if(d.id==='yesaas')return await checkYesaas(d,p,get,proof)
+    if(d.id==='vibing')return await checkVibing(d,p,get,proof)
+    if(d.id==='netcity')return await checkNetcity(d,p,get,proof)
     if(d.id==='canopy')return await checkCanopy(d,p,get,proof)
     if(d.id==='listedstartups')return await checkStartup(d,p,row,get,proof)
     if(editorial.has(d.id))return await checkEditorial(d,p,row,get,proof)
@@ -387,6 +463,11 @@ export async function verify(d,p,row={},get=http,proof='') {
 
 export function payload(d,p) {
   if(d.id==='sitesontop')return {domain:p.host}
+  if(d.id==='vibing'){
+    const body={name:p.name,url:p.url,description:p.description,submittedBy:'agent'}
+    if(p.features.includes('illustrated-writing'))body.category='Community Finds'
+    return body
+  }
   if(d.id==='listedstartups'){
     const description=p.description?.trim()
     const ref=p.name?.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
@@ -444,6 +525,15 @@ export async function send(d,p,body,post=http,save=saveKey) {
     return {state:'uncertain',reason:'duplicate_signal'}
   if([400,403,415,422].includes(r.status))return {state:'rejected',reason:'refused_'+r.status}
   const uncertain={state:'uncertain',reason:'no_receipt'}
+  if(d.id==='vibing'){
+    const receipt=responseJSON(r)
+    if(receipt?.status==='duplicate' || receipt?.duplicate?.verdict==='duplicate')
+      return {state:'uncertain',reason:'duplicate_signal'}
+    if(r.status===201 && receipt?.status==='pending' && typeof receipt.id==='string' &&
+       /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(receipt.id) && sameHome(receipt.url,p))
+      return {state:'submitted',reason:'queued'}
+    return uncertain
+  }
   if(d.id==='seventhfeed'){
     if(data?.domain && data.domain!==p.host) return uncertain
     if(r.status===202 && data?.status==='queued')return {state:'submitted',reason:'queued'}

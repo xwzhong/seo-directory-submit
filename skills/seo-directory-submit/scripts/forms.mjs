@@ -55,6 +55,13 @@ async function pick(form,page,spec,p,id) {
   }
   const field=form.locator(selector(spec)).first()
   if(!await field.isVisible())return false
+  if(id==='netcity') {
+    const secondary=form.locator('select[name=category_id]')
+    if(await secondary.count()!==1 || !await secondary.isVisible())return false
+    await field.selectOption({label:'컴퓨터와 인터넷'})
+    await secondary.selectOption({label:'인터넷 서비스'})
+    return true
+  }
   const choices=await field.locator('option:not([disabled])').evaluateAll(list=>
     list.filter(o=>o.value).map(o=>[o.value,o.textContent.trim()]))
   let value
@@ -98,7 +105,7 @@ export class Forms {
     const origins=new Set([origin])
     if(d.id==='navbar')origins.add('https://api.navbar.gallery')
     let attempted=false,dialog='',limited=false
-    let profileRedirect=false,sentProfile=false,profileLoaded=''
+    let profileRedirect=false,sentProfile=false,profileLoaded='',registered=false
     try {
       if(d.id==='linkwith' && (p.description.length<40 || p.description.length>600))return {skip:'insufficient_metadata'}
       if(d.id==='pithmark') {
@@ -113,7 +120,8 @@ export class Forms {
           req.isNavigationRequest() && u.origin!==origin ||
           !['GET','HEAD','OPTIONS'].includes(req.method()) && !(attempted && req.method()==='POST'))
           return route.abort()
-        if(d.id==='yesaas' && req.method()==='POST'){
+        if(d.id==='netcity' && u.pathname==='/submit_category_suggest.php')return route.abort()
+        if((d.id==='yesaas' || d.id==='netcity') && req.method()==='POST'){
           if(sentProfile || u.href!==d.submit || !req.isNavigationRequest())return route.abort()
           sentProfile=true
         }
@@ -126,7 +134,12 @@ export class Forms {
       })
       page.on('response',r=>{
         if(r.status()===429)limited=true
-        if(d.id!=='yesaas' || !sentProfile || !r.request().isNavigationRequest() || r.frame()!==page.mainFrame())return
+        if(!sentProfile || !r.request().isNavigationRequest() || r.frame()!==page.mainFrame())return
+        if(d.id==='netcity'){
+          registered=r.request().method()==='POST' && r.url()===d.submit && r.status()===200
+          return
+        }
+        if(d.id!=='yesaas')return
         if(r.request().method()==='POST' && r.url()===d.submit && r.status()===303)
           profileRedirect=true
         if(profileRedirect && r.request().method()==='GET')
@@ -153,6 +166,16 @@ export class Forms {
       if(d.id==='indexall')await form.getByLabel('App',{exact:true}).check()
       const values={...p,tagline:p.description.slice(0,100),pitch:p.description}
       if(d.id==='yesaas')values.host=yesaasHost(p.host)
+      if(d.id==='netcity'){
+        if(action!=='/submit.php' || (await form.getAttribute('method'))?.toLowerCase()!=='post')
+          return {skip:'form_changed'}
+        if(/유료|자동등록 방지|보안문자|로그인 필수|본인인증|인증번호/.test(await form.innerText()))
+          return {skip:'verification_required'}
+        const country=form.locator('input[name=country_code]')
+        if(await country.count()!==1 || await country.getAttribute('required')!==null)return {skip:'form_changed'}
+        await country.fill('')
+        values.language=p.lang||''
+      }
       if(d.id==='canopy')values.description=p.description.split(/(?<=[.!?。！？])\s+/)[0]
       for(const [key,spec] of Object.entries(d.fields)) {
         if(key==='category') {
@@ -161,6 +184,7 @@ export class Forms {
         }
         const control=form.locator(selector(spec)).filter({visible:true}).first()
         if(!await control.isVisible())return {skip:'form_changed'}
+        if(key==='language' && d.id==='netcity'){await control.fill(values.language);continue}
         if(key==='lang') {await control.selectOption(p.lang==='zh'?'zh':'en');continue}
         const val=values[key]
         if(!val && await control.getAttribute('required')!==null)return {skip:'insufficient_metadata'}
@@ -182,9 +206,10 @@ export class Forms {
       const button=form.locator('button[type=submit],input[type=submit],button:not([type])').filter({visible:true})
       if(await button.count()!==1 || !await button.isEnabled())return {skip:'form_changed'}
       const label=await button.evaluate(b=>b.innerText||b.value)
-      const expected=d.id==='yesaas'?/^Add website$/i:d.id==='canopy'?/^List it\s*→?$/i:/submit|list (?:my|your)|suggest|send|提交|投稿|申请|收录/i
+      const expected=d.id==='netcity'?/^등록하고\s*캡처 큐에 추가$/:d.id==='yesaas'?/^Add website$/i:d.id==='canopy'?/^List it\s*→?$/i:/submit|list (?:my|your)|suggest|send|提交|投稿|申请|收录/i
       if(!expected.test(label.trim()) ||
         /pay|buy|boost|subscribe|checkout|购买|订阅|加急|登录|互换/i.test(label))return {skip:'unexpected_action'}
+      if(d.id==='netcity' && await form.locator('input[name=country_code]').inputValue())return {skip:'form_changed'}
       const before=await page.locator('body').innerText()
       const gate=consentGate(before)
       if(gate)return {skip:gate}
@@ -204,6 +229,7 @@ export class Forms {
         }
         if(d.id==='turinglinks' && /^\/link\/\d+\/[a-zA-Z0-9-]+\/?$/.test(new URL(page.url()).pathname))
           return {state:'uncertain',reason:'detail_returned',ref:new URL(page.url()).pathname}
+        if(d.id==='netcity' && (!registered || page.url()!==d.submit))continue
         const status=recognize(d,dialog+'\n'+await page.locator('body').innerText(),before)
         if(status.reason!=='no_receipt')return status
       }

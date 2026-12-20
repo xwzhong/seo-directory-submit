@@ -1533,5 +1533,49 @@
     "fee": "reviewed",
     "consent": "check",
     "terms": "https://yesaas.com/terms/"
+  },
+  {
+    "id": "netcity",
+    "name": "NETCITY LINK",
+    "mode": "form",
+    "submit": "https://link.netcity.co.kr/submit.php",
+    "requires": [
+      "tool or messaging-app"
+    ],
+    "fields": {
+      "name": "title",
+      "url": "site_url",
+      "description": "summary",
+      "category": "primary_category_id",
+      "language": "language_code"
+    },
+    "check": "https://link.netcity.co.kr/search.php?q={host}",
+    "receipt": "^등록 완료\\s*:\\s*\\S+\\s*/\\s*캡처 작업 ID\\s*\\d+\\s*$",
+    "verification": "For online services only. Select 컴퓨터와 인터넷 then 인터넷 서비스, use the site language and leave country blank. The directory captures a public thumbnail. Require an explicit empty domain search before posting and a fresh registration message with a capture job number for delivery. Confirm the result on its canonical detail page using the main website link, never the search text or capture queue.",
+    "days": 1,
+    "reviewed": "2026-12-20",
+    "fee": "reviewed",
+    "consent": "check"
+  },
+  {
+    "id": "vibing",
+    "name": "The Vibing Library",
+    "mode": "api",
+    "submit": "https://vibing.inc/api/public/library/submit",
+    "requires": [
+      "design or development or illustrated-writing"
+    ],
+    "fields": {
+      "name": "name",
+      "url": "url",
+      "description": "description"
+    },
+    "check": "https://vibing.inc/api/public/library/search?q={host}",
+    "receipt": "201 with pending status, a submission ID and the submitted URL",
+    "verification": "Suggest a distinctive web tool, creative component or illustrated interactive writing experience. Check the public library for the domain and project name first. A pending suggestion is private. Verify the exact homepage on both the public search result and its gem record before linking the canonical library page.",
+    "days": 7,
+    "reviewed": "2026-12-20",
+    "fee": "reviewed",
+    "consent": "check"
   }
 ]
