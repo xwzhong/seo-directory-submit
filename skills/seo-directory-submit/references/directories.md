@@ -94,6 +94,7 @@ Client-browser rules describe fields and expected evidence. Confirm the exact cu
 | 70 | [Yesaas](https://yesaas.com/submit/) | `yesaas` | Playwright | reviewed | [check](https://yesaas.com/terms/) | general | host, name, description | 1 | 2026-12-20 |
 | 71 | [NETCITY LINK](https://link.netcity.co.kr/submit.php) | `netcity` | Playwright | reviewed | check | tool or messaging-app | name, url, description, category, language | 1 | 2026-12-20 |
 | 72 | [The Vibing Library](https://vibing.inc/api/public/library/submit) | `vibing` | API | reviewed | check | design or development or illustrated-writing | name, url, description | 7 | 2026-12-20 |
+| 73 | [四好导航](https://www.4hao.com/submit) | `sihao` | Client browser | reviewed | [display](https://www.4hao.com/terms) | zh or zh-alternate | name, url, description | 7 | 2026-12-20 |
 
 ## Provider instructions
 
@@ -537,3 +538,9 @@ Client-browser rules describe fields and expected evidence. Confirm the exact cu
 - Check `https://vibing.inc/api/public/library/search?q={host}`
 - Receipt signal `201 with pending status, a submission ID and the submitted URL`
 - Suggest a distinctive web tool, creative component or illustrated interactive writing experience. Check the public library for the domain and project name first. A pending suggestion is private. Verify the exact homepage on both the public search result and its gem record before linking the canonical library page.
+
+### 四好导航
+
+- Check `https://www.4hao.com/sitemap`
+- Receipt signal `A fresh successful application with a receipt number and a private lookup credential`
+- Use the public directory map for duplicates and listing checks. Read the terms and privacy policy, leave optional fields blank and consent only to processing this request. Use a truthful Chinese purpose statement of at least ten characters. Keep the receipt and lookup credential in OS-protected storage only. Count a listing only when the full public map directly links to the homepage.

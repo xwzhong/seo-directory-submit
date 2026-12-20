@@ -2,7 +2,8 @@
 
 ## 1.0.8 (2026-12-20)
 
-- Added NETCITY LINK and The Vibing Library, bringing the catalog to 72 free routes.
+- Added NETCITY LINK, The Vibing Library and 四好导航, bringing the catalog to 73 free routes.
+- Verify 四好导航 against its public directory map and keep private receipt credentials out of reports.
 - Check NETCITY search results and the primary website on the public detail page independently of the screenshot queue.
 - Check The Vibing Library by domain and name before sending a suggestion. Keep pending receipts separate from public listings and discard private review links.
 

@@ -51,15 +51,17 @@ The skill follows the [Agent Skills specification](https://agentskills.io/specif
 | Other compatibility targets | GitHub Copilot, Gemini CLI, OpenCode, Windsurf, Cline, Antigravity, Kiro CLI |
 | Additional targets | CodeBuddy, Qwen Code, Kimi Code CLI, Qoder, Trae, OpenClaw, Roo Code, Amp, Goose |
 
-Live tests confirmed public listings on Sites on Top, Listicle, Listed Startups, Canopy Launches, Yesaas and NETCITY LINK. Site Stumble, Startup Alternatives, Bazhong, デザインのこと and The Vibing Library acknowledged submissions for review. These tests cover a subset of the 72 directories. A client that discovers the skill still needs permission to run Node.js, use HTTPS, save local history, and operate a browser for applicable routes. Scheduled verification also requires access to the local scheduler. If your Windows account cannot register a task, run the read-only verification command manually.
+Live tests confirmed public listings on Sites on Top, Listicle, Listed Startups, Canopy Launches, Yesaas and NETCITY LINK. Site Stumble, Startup Alternatives, Bazhong, デザインのこと, The Vibing Library and 四好导航 acknowledged submissions for review. These tests cover a subset of the 73 directories. A client that discovers the skill still needs permission to run Node.js, use HTTPS, save local history, and operate a browser for applicable routes. Scheduled verification also requires access to the local scheduler. If your Windows account cannot register a task, run the read-only verification command manually.
 
 For a first look, ask “Preview which free directories match example.com without submitting.” Replace the example with your site. A preview checks the homepage and local rules. Final eligibility depends on the live form and terms.
 
 ## Directory selection
 
-The [catalog](../skills/seo-directory-submit/references/directories.md) records **40 previously reviewed free routes** and **32 more with a provider-stated free option**. Some providers offer paid upgrades. The agent uses only the free path.
+The [catalog](../skills/seo-directory-submit/references/directories.md) records **41 previously reviewed free routes** and **32 more with a provider-stated free option**. Some providers offer paid upgrades. The agent uses only the free path.
 
 [Listed Startups](https://listedstartups.com/docs/agents) can publish products immediately. The skill validates the product URL before publication and checks the public record by slug. [Canopy Launches](https://canopystack.dev/launches) keeps the newest 500 entries, asks search engines to skip the directory and marks links nofollow. A confirmed listing can expire.
+
+[四好导航](https://www.4hao.com/submit) accepts a Chinese description of a site available in Chinese. Keep its private lookup credential in OS-protected storage. Check the [public directory map](https://www.4hao.com/sitemap) for a direct homepage link.
 
 [NETCITY LINK](https://link.netcity.co.kr/submit.php) generates a thumbnail of the submitted site. A capture job confirms registration. The skill verifies the main website link on the public detail page separately.
 
@@ -76,7 +78,7 @@ The [catalog](../skills/seo-directory-submit/references/directories.md) records 
 |---|---:|---|
 | Official API | 7 | Node.js sends the provider’s required public fields. |
 | Playwright | 20 | An isolated browser session handles supported forms. |
-| Agent browser | 45 | The agent checks and completes eligible forms with its browser tools. The CLI marks these forms for the agent to handle. |
+| Agent browser | 46 | The agent checks and completes eligible forms with its browser tools. The CLI marks these forms for the agent to handle. |
 
 ### Content and permissions
 

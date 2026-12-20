@@ -55,6 +55,10 @@ For online services, check the [directory](https://link.netcity.co.kr/) by domai
 
 Follow the [agent instructions](https://vibing.inc/for-agents). Suggest a distinctive design or developer tool, component or creative interactive writing experience only when its public content demonstrates that fit. Skip generic product pages. Check both domain and project name before suggesting a site. Omit contact details. Keep review links private. A pending suggestion requires later verification through public search and the gem record.
 
+### 四好导航
+
+Use the [official form](https://www.4hao.com/submit) for useful sites available in Chinese. Review the [terms](https://www.4hao.com/terms) and [privacy policy](https://www.4hao.com/privacy). Search the full public map for the project name and domain. Provide only the site name, homepage and a factual Chinese explanation of at least ten characters. Confirm rights only when authorized, and agree only to processing the application. Require an explicit success state and a new receipt. Protect the receipt and lookup credential with the operating system's secure storage. Never paste them into chat, commands, logs or the ledger. If secure handling is unavailable, skip. Use only the public map for scheduled checks.
+
 ### Permissions and public assets
 
 The single-domain instruction covers publishing the authorized site's factual metadata and granting the directory ordinary, non-exclusive permission to store, display, format, shorten or edit that listing. Read the actual terms first. An agreement checkbox for this limited purpose may be selected when every statement is accurate. Leave unrelated optional boxes empty. Skip if the platform separately prohibits automated submissions, requires prior permission you lack, or requires a personal declaration you cannot substantiate. Never infer a transfer of rights, waiver, CC0 dedication, advertising rights or third-party reuse. Only use an existing CC0 work where the exact permission is evidenced.

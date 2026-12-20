@@ -22,10 +22,10 @@ const publicUrl='https://techtools.cz/launchpad-api/tools/42'
 const opts=db=>({host,dirs:[first],db,action:'submit',getProfile:async()=>site,
   lookup:async()=>({result:'not_seen'}),api:async()=>accepted,forms:{close(){}}})
 
-test('catalog contains 72 distinct free routes with public evidence rules',()=>{
-  assert.equal(catalog.length,72)
-  assert.equal(new Set(catalog.map(d=>new URL(d.submit).hostname)).size,72)
-  assert.deepEqual(['api','form','agent'].map(mode=>catalog.filter(d=>d.mode===mode).length),[7,20,45])
+test('catalog contains 73 distinct free routes with public evidence rules',()=>{
+  assert.equal(catalog.length,73)
+  assert.equal(new Set(catalog.map(d=>new URL(d.submit).hostname)).size,73)
+  assert.deepEqual(['api','form','agent'].map(mode=>catalog.filter(d=>d.mode===mode).length),[7,20,46])
   assert.equal(new Set(catalog.map(x=>x.id)).size,catalog.length)
   for(const d of catalog){
     assert.match(d.id,/^[a-z0-9-]+$/)
@@ -741,4 +741,19 @@ test('Vibing community suggestions require evidence of illustrated writing',asyn
   const illustrated=await read('<picture><img src="/art.jpg"></picture><article>Note</article>')
   assert.equal(eligible(d,illustrated),'')
   assert.equal(payload(d,illustrated).category,'Community Finds')
+})
+
+test('Sihao requires a direct homepage link on its full directory map and a Chinese site',async()=>{
+  const d=by('sihao')
+  assert.equal(eligible(d,site),'not_a_fit')
+  assert.equal(eligible(d,{...site,features:['zh-alternate']}),'')
+  const entry=url=>'<a target="_blank" title="Demo" href="'+url+'">Demo</a>'
+  const page=body=>async()=>html('<html><body>网站地图 全部展开 '+body+'</body></html>',d.check)
+  const other=entry('https://another.example.org/').repeat(100)
+  assert.equal((await verify(d,site,{},page(''))).result,'unavailable')
+  assert.equal((await verify(d,site,{},page(other))).result,'not_seen')
+  assert.equal((await verify(d,site,{},page(other+host))).result,'unavailable')
+  assert.equal((await verify(d,site,{},page(other+entry(base+'blog')))).result,'unavailable')
+  assert.equal((await verify(d,site,{},page(entry(base)),'https://www.4hao.com/submit')).result,'unavailable')
+  assert.deepEqual(await verify(d,site,{},page(other+entry(base))),{url:d.check})
 })

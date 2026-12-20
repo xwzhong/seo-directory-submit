@@ -125,6 +125,24 @@ function sameHome(raw,p) {
   } catch { return false }
 }
 
+async function checkSihao(d,p,get,proof) {
+  if(proof && proof!==d.check)return unknown
+  const r=await get(d.check,{redirects:0})
+  if(r.status===429)return busy(r)
+  if(r.status!==200 || r.url!==d.check || !/^text\/html\b/i.test(r.headers?.['content-type']||'') ||
+     !/<\/html>\s*$/i.test(r.text))return unknown
+  const doc=documentOf(r.text)
+  const body=doc.find(n=>n.tag==='body')?.text||''
+  if(!body.includes('网站地图') || !body.includes('全部展开'))return unknown
+  const links=doc.filter(n=>n.tag==='a' && n.a.href && n.text.trim() && n.a.title &&
+    n.a.target==='_blank' && /^https:\/\//i.test(n.a.href))
+  if(links.some(n=>sameHome(n.a.href,p)))return {url:d.check}
+  // Never treat a shell, incomplete directory or related URL as an empty search.
+  if(links.length<100 || body.toLowerCase().includes(p.host) ||
+     links.some(n=>target(n.a.href,p)))return unknown
+  return absent
+}
+
 async function checkVibing(d,p,get,proof) {
   const matches=item=>slug(item?.slug) && item.pageUrl===library+item.slug &&
     authorizedHost(item.domain,p.host) && sameHome(item.url,p)
@@ -378,6 +396,7 @@ export async function verify(d,p,row={},get=http,proof='') {
   try {
     if(d.id==='sitesontop')return await checkSitesOnTop(d,p,get,proof)
     if(d.id==='yesaas')return await checkYesaas(d,p,get,proof)
+    if(d.id==='sihao')return await checkSihao(d,p,get,proof)
     if(d.id==='vibing')return await checkVibing(d,p,get,proof)
     if(d.id==='netcity')return await checkNetcity(d,p,get,proof)
     if(d.id==='canopy')return await checkCanopy(d,p,get,proof)

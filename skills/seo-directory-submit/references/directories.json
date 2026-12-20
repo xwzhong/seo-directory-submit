@@ -1577,5 +1577,27 @@
     "reviewed": "2026-12-20",
     "fee": "reviewed",
     "consent": "check"
+  },
+  {
+    "id": "sihao",
+    "name": "四好导航",
+    "mode": "agent",
+    "submit": "https://www.4hao.com/submit",
+    "requires": [
+      "zh or zh-alternate"
+    ],
+    "fields": {
+      "name": "subject",
+      "url": "website",
+      "description": "message"
+    },
+    "check": "https://www.4hao.com/sitemap",
+    "receipt": "A fresh successful application with a receipt number and a private lookup credential",
+    "verification": "Use the public directory map for duplicates and listing checks. Read the terms and privacy policy, leave optional fields blank and consent only to processing this request. Use a truthful Chinese purpose statement of at least ten characters. Keep the receipt and lookup credential in OS-protected storage only. Count a listing only when the full public map directly links to the homepage.",
+    "days": 7,
+    "reviewed": "2026-12-20",
+    "fee": "reviewed",
+    "consent": "display",
+    "terms": "https://www.4hao.com/terms"
   }
 ]
