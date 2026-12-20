@@ -109,9 +109,108 @@ async function submitSitesOnTop(d,p,post) {
   return unknown
 }
 
+// These providers expose directory search pages or sitemaps separately from
+// public entries. Never use a search hit or an echoed query as listing proof.
+const editorial=new Set(['listicle','sitestumble','startupalternatives','designnokoto','bazhong'])
+
+function detailURL(d,raw) {
+  try {
+    const u=cleanURL(new URL(raw,d.submit))
+    if(u.origin!==new URL(d.submit).origin || u.search || u.hash || !new RegExp(d.path).test(u.pathname))return ''
+    return within(d,u.href)
+  } catch { return '' }
+}
+
+async function checkDetail(d,p,url,get) {
+  if(!url)return unknown
+  const r=await get(url,{redirects:0})
+  if(r.status===429)return busy(r)
+  if(r.status!==200 || r.url!==url || !/^text\/html\b/i.test(r.headers?.['content-type']||''))return held
+  const nodes=documentOf(r.text)
+  const body=nodes.find(n=>n.tag==='body')?.text
+  if(!body || !nodes.some(n=>n.tag==='h1' && n.text) ||
+    /private preview|pending approval|awaiting (approval|moderation)|等待审核|仅供预览|captcha challenge/i.test(body))return held
+  // Some detail pages also link to competitors or show an unrelated footer.
+  const link=nodes.find(n=>{
+    if(n.tag!=='a' || !n.a.href)return false
+    if(d.id==='bazhong')return n.text==='立即访问'
+    if(d.id==='designnokoto')return /^https:\/\//i.test(n.text) && n.text===n.a.href
+    if(d.id==='sitestumble')return /^Visit site$/i.test(n.text)
+    return /^Visit\s+\S/i.test(n.text)
+  })
+  return link && target(link.a.href,p)?{url}:held
+}
+
+function mapDetails(d,text) {
+  if(!/<urlset(?:\s|>)/i.test(text) || !/<\/urlset>\s*$/i.test(text) || /<!DOCTYPE|<!ENTITY/i.test(text))return []
+  const urls=[]
+  for(const [,loc] of text.matchAll(/<loc>\s*(https:\/\/[^<\s]+)\s*<\/loc>/g)){
+    // Site Stumble publishes apex URLs but serves the actual pages on www.
+    const raw=d.id==='sitestumble'?loc.replace(/^https:\/\/sitestumble\.com\//,'https://www.sitestumble.com/'):loc
+    const url=detailURL(d,raw)
+    if(url)urls.push(url)
+  }
+  return urls
+}
+
+function candidateSlugs(p) {
+  const host=p.host.replace(/^www\./,'')
+  const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
+  const name=p.name?.split(/\s+[·|–—-]\s+/)[0]||''
+  return new Set([host,host.split('.')[0],name].map(normalize).filter(Boolean))
+}
+
+async function checkEditorial(d,p,row,get,proof) {
+  const stored=proof || row.listing
+  if(stored)return checkDetail(d,p,detailURL(d,stored),get)
+  if(d.id==='listicle' && slug(row.ref))return checkDetail(d,p,detailURL(d,'/tools/'+row.ref),get)
+  const candidates=new Set()
+  const search=checkURL(d,p)
+  const isMap=search.endsWith('.xml')
+  if(!isMap){
+    const r=await get(search,{redirects:0})
+    if(r.status===429)return busy(r)
+    if(r.status!==200 || r.url!==search || !/^text\/html\b/i.test(r.headers?.['content-type']||''))return unknown
+    const body=documentOf(r.text).find(n=>n.tag==='body')?.text||''
+    if(!body || /just a moment|access denied|verify you are human|captcha challenge|安全验证/i.test(body))return unknown
+    const links=pageLinks(r)
+    for(const u of links){
+      const page=detailURL(d,u)
+      if(page)candidates.add(page)
+    }
+    if(!candidates.size && links.some(u=>target(u,p)))return held
+    const empty={
+      listicle:/\b0 listings\b.*Nothing matches that search/i,
+      bazhong:/找到\s*0\s*个结果.*没有找到相关网站/,
+      designnokoto:/found[：:]\s*0\s*site.*何も見つかりませんでした/i
+    }
+    if(!candidates.size && !(body.toLowerCase().includes(p.host) && empty[d.id].test(body)))return held
+  }
+  // Domain search may lag the public sitemap, including after a successful POST.
+  if(isMap || (d.sitemap && !candidates.size)){
+    const url=d.sitemap||search
+    const r=await get(url,{redirects:0,headers:{Accept:'application/xml, text/xml'}})
+    if(r.status===429)return busy(r)
+    if(r.status!==200 || (r.url && r.url!==url) || !/^(application|text)\/xml\b/i.test(r.headers?.['content-type']||''))return unknown
+    const pages=mapDetails(d,r.text)
+    if(!pages.length)return unknown
+    const names=candidateSlugs(p)
+    for(const page of pages){
+      const name=new URL(page).pathname.split('/').filter(Boolean).pop()
+      if(names.has(name.replace(/-/g,'')))candidates.add(page)
+    }
+  }
+  for(const url of [...candidates].slice(0,3)){
+    const result=await checkDetail(d,p,url,get)
+    if(result.url || result.result==='limited')return result
+  }
+  return candidates.size?held:absent
+}
+
 export async function verify(d,p,row={},get=http,proof='') {
   try {
     if(d.id==='sitesontop')return await checkSitesOnTop(d,p,get,proof)
+    if(editorial.has(d.id))return await checkEditorial(d,p,row,get,proof)
     if(proof) {
       const r=await get(within(d,proof))
       return publicPage(r,p)?{url:within(d,r.url)}:absent
@@ -192,6 +291,14 @@ export async function verify(d,p,row={},get=http,proof='') {
 
 export function payload(d,p) {
   if(d.id==='sitesontop')return {domain:p.host}
+  if(d.id==='listicle'){
+    const description=p.description?.trim()||''
+    const tagline=description.split(/(?<=[.!?。！？])\s+/)[0]
+    if(description.length<80 || description.length>1500 || tagline.length<10 || tagline.length>120)return null
+    const category=({development:'developer-tools',ai:'ai',productivity:'productivity',design:'design'})[p.category]||
+      (p.features.includes('messaging-app') && /\b(notes?|letters?)\b/i.test(description)?'writing':'other')
+    return {url:p.url,name:p.name,tagline,description,categories:[category]}
+  }
   if(d.id==='seventhfeed')return {url:p.url}
   if(d.id==='techtools')return {url:p.url,name:p.name,submitted_by:'SEO Directory Submit'}
   if(d.id==='promoteindex') {
@@ -221,7 +328,14 @@ export async function send(d,p,body,post=http,save=saveKey) {
   }
   if(!data || r.status!==201) return uncertain
   let key,ref=''
-  if(d.id==='techtools') {
+  if(d.id==='listicle'){
+    const hasId=(typeof data.id==='string' && data.id.trim()) || (Number.isSafeInteger(data.id) && data.id>0)
+    if(!responseJSON(r) || !hasId || typeof data.token!=='string' || !data.token.trim() ||
+       typeof data.page!=='string' || !data.page.startsWith('https://') || detailURL(d,data.page)!==data.page)return uncertain
+    ref=new URL(data.page).pathname.split('/').pop()
+    if(!slug(ref))return uncertain
+    key=data.token
+  } else if(d.id==='techtools') {
     if(!data.success || !target(data.data?.url,p) || !/^\d+$/.test(data.data.id))return uncertain
     ref=String(data.data.id)
     key=data.manage_key

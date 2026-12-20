@@ -31,7 +31,7 @@ For a local checkout, run `npx skills add . -g` in the repository root.
 ### WorkBuddy
 
 1. Download [the v1.0.2 skill ZIP](https://github.com/xwzhong/seo-directory-submit/releases/download/v1.0.2/seo-directory-submit-v1.0.2.zip) and its [SHA-256 checksum](https://github.com/xwzhong/seo-directory-submit/releases/download/v1.0.2/seo-directory-submit-v1.0.2.zip.sha256) from the release.
-2. Compare the digest and check that the ZIP contains `SKILL.md` at its root. To build v1.0.3 from this checkout, run `python scripts/package.py` with Python 3.10+ in the repository root. The command produces `dist/seo-directory-submit-v1.0.3.zip` and its `.sha256` file.
+2. Compare the digest and check that the ZIP contains `SKILL.md` at its root. To build v1.0.4 from this checkout, run `python scripts/package.py` with Python 3.10+ in the repository root. The command produces `dist/seo-directory-submit-v1.0.4.zip` and its `.sha256` file.
 3. In WorkBuddy, open **技能 → 添加技能 → 上传技能** and select the skill ZIP. See [WorkBuddy’s upload guide](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market).
 
 ### Manual copy
@@ -51,13 +51,13 @@ The skill follows the [Agent Skills specification](https://agentskills.io/specif
 | Other compatibility targets | GitHub Copilot, Gemini CLI, OpenCode, Windsurf, Cline, Antigravity, Kiro CLI |
 | Additional targets | CodeBuddy, Qwen Code, Kimi Code CLI, Qoder, Trae, OpenClaw, Roo Code, Amp, Goose |
 
-A live Sites on Top submission returned a new receipt and a matching public listing. This check does not cover all 62 directories. A client that discovers the skill still needs permission to run Node.js, use HTTPS, save local history, and operate a browser for applicable routes. Scheduled verification also requires access to the local scheduler. If your Windows account cannot register a task, run the read-only verification command manually.
+Live tests confirmed public listings on Sites on Top and Listicle. Site Stumble, Startup Alternatives, Bazhong and デザインのこと acknowledged submissions for review. These tests cover a subset of the 67 directories. A client that discovers the skill still needs permission to run Node.js, use HTTPS, save local history, and operate a browser for applicable routes. Scheduled verification also requires access to the local scheduler. If your Windows account cannot register a task, run the read-only verification command manually.
 
 For a first look, ask “Preview which free directories match example.com without submitting.” Replace the example with your site. A preview checks the homepage and local rules. Final eligibility depends on the live form and terms.
 
 ## Directory selection
 
-The [catalog](../skills/seo-directory-submit/references/directories.md) records **32 previously reviewed free routes** and **30 more with a provider-stated free option**. Some providers offer paid upgrades. The agent uses only the free path.
+The [catalog](../skills/seo-directory-submit/references/directories.md) records **35 previously reviewed free routes** and **32 more with a provider-stated free option**. Some providers offer paid upgrades. The agent uses only the free path.
 
 1. The skill checks the public HTTPS homepage, redirects, canonical URL and indexing directives. It extracts the name, description, language and relevant site features.
 2. It matches the site to directory requirements. For example, a free tool can qualify for PromoteIndex. MCPVault looks for a public MCP server repository linked by the site.
@@ -66,9 +66,9 @@ The [catalog](../skills/seo-directory-submit/references/directories.md) records 
 
 | Route | Directories | What runs |
 |---|---:|---|
-| Official API | 4 | Node.js sends the provider’s required public fields. |
+| Official API | 5 | Node.js sends the provider’s required public fields. |
 | Playwright | 17 | An isolated browser session handles supported forms. |
-| Agent browser | 41 | The agent checks and completes eligible forms with its browser tools. The CLI marks these forms for the agent to handle. |
+| Agent browser | 45 | The agent checks and completes eligible forms with its browser tools. The CLI marks these forms for the agent to handle. |
 
 ### Content and permissions
 

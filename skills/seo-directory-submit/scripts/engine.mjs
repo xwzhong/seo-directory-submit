@@ -8,7 +8,7 @@ export function eligible(d,p) {
   if(authorizedHost(new URL(d.submit).hostname,p.host))return 'self_submission'
   if(!d.requires.every(rule=>rule.split(' or ').some(tag=>p.features.includes(tag))))return 'not_a_fit'
   if(d.id==='sitesontop')return ''
-  if(!p.name || (d.fields.description && !p.description))return 'insufficient_metadata'
+  if(!p.name || ((d.fields.description || d.fields.tagline==='description') && !p.description))return 'insufficient_metadata'
   for(const field of ['feed','repository','docs','skillURL']){
     if(d.fields[field] && !p.references?.[field])return 'insufficient_metadata'
   }

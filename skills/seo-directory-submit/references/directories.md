@@ -84,11 +84,16 @@ Client-browser rules describe fields and expected evidence. Confirm the exact cu
 | 60 | [RPGful](https://rpgful.com/submit) | `rpgful` | Client browser | stated | [display](https://rpgful.com/terms) | rpg | name, description, genre, creator, platforms, url | 5 | 2026-12-18 |
 | 61 | [Gratistack](https://gratistack.com/submit) | `gratistack` | Client browser | stated | [check](https://gratistack.com/terms) | free-tool | name, url | 7 | 2026-12-18 |
 | 62 | [AgentSkillsHub](https://agentskillshub.top/submit/) | `agentskillshub` | Client browser | stated | check | agent-resource | repository | 7 | 2026-12-18 |
+| 63 | [Listicle](https://listicle.fulinlabs.com/api/submissions) | `listicle` | API | stated | [check](https://listicle.fulinlabs.com/skill.md) | tool or messaging-app | url, name, tagline, description, categories | 1 | 2026-12-20 |
+| 64 | [Site Stumble](https://www.sitestumble.com/submit) | `sitestumble` | Client browser | reviewed | [display](https://www.sitestumble.com/terms) | unusual or tool or messaging-app or studio | url | 7 | 2026-12-20 |
+| 65 | [巴中信息港 · 自动秒收录网站目录](https://www.bazhong.cc/submit/) | `bazhong` | Client browser | stated | check | zh or zh-alternate | url | 5 | 2026-12-20 |
+| 66 | [Startup Alternatives](https://startupalternatives.com/submit) | `startupalternatives` | Client browser | reviewed | [display](https://startupalternatives.com/terms) | tool or messaging-app | name, url, tagline, category | 7 | 2026-12-20 |
+| 67 | [デザインのこと](https://designnokoto.com/submit) | `designnokoto` | Client browser | reviewed | [check](https://designnokoto.com/policy) | mobile or studio | name, url | 7 | 2026-12-20 |
 
 ## Provider instructions
 
 - [TuringLinks terms](https://turinglinks.com/terms) prohibit automated bulk submissions. Only a single relevant URL is in scope. Follow its [crawler rules](https://turinglinks.com/robots.txt).
-- See the public instructions for [TechTools](https://techtools.cz/launchpad-api/docs), [PromoteIndex](https://promoteindex.com/agents) and [Seventh Feed](https://seventhfeed.com/submit).
+- See the public instructions for [TechTools](https://techtools.cz/launchpad-api/docs), [PromoteIndex](https://promoteindex.com/agents), [Seventh Feed](https://seventhfeed.com/submit) and [Listicle](https://listicle.fulinlabs.com/skill.md).
 - [Add-Page rules](https://www.add-page.com/statute.php) exclude link collections. Leave optional notifications blank on The Free Tools Directory and Odd Sites.
 - Never use a paid tier or provide contact information. Skip forms that acquire a new requirement or forbid the action.
 
@@ -467,3 +472,33 @@ Client-browser rules describe fields and expected evidence. Confirm the exact cu
 - Check `https://agentskillshub.top/`
 - Receipt signal `New confirmation from AgentSkillsHub that this specific suggestion was received, queued or published.`
 - Only use the standard free skill or MCP review. Require an official public repository, README, license and either active commits or ten stars. Skip creator verification, paid fast-track and contact forms. Check the indexed result and origin.
+
+### Listicle
+
+- Check `https://listicle.fulinlabs.com/search?q={host}`
+- Receipt signal `201 JSON with a new ID, management token and public /tools/ URL.`
+- Use the free basic product listing. Require a factual 80–1500 character description and a 10–120 character tagline. Omit contacts, badges and upgrades. Search and check sitemap candidates even if domain search is empty. Confirm the Visit link on the detail page.
+
+### Site Stumble
+
+- Check `https://www.sitestumble.com/sitemap.xml`
+- Receipt signal `New message after sending the suggestion: Suggestion saved for review.`
+- Recommend an interesting, useful or playful public experience with editorial value. Check Browse and search by site name first. Leave contact fields blank. The review queue is private. Confirm the Visit site link on the public site page.
+
+### 巴中信息港 · 自动秒收录网站目录
+
+- Check `https://www.bazhong.cc/search?q={host}`
+- Receipt signal `New success alert containing 网站提交成功 and 等待管理员审核.`
+- Check the Chinese version and search for the domain and site name. Enter the full HTTPS homepage once. Skip the optional reciprocal-link shortcut. Allow 1–3 business days. Confirm the 立即访问 destination on a public detail page.
+
+### Startup Alternatives
+
+- Check `https://startupalternatives.com/sitemap.xml`
+- Receipt signal `New Thanks for sharing confirmation and a message that the submission will be reviewed.`
+- Only small products offering a credible alternative in an existing category. Search by name and domain. Give a factual one-line description and choose a matching category. Omit optional competitor, contact and artwork. Confirm the main Visit link, excluding related alternatives.
+
+### デザインのこと
+
+- Check `https://designnokoto.com/?s={host}`
+- Receipt signal `After final confirmation, /submit/complete displays both 送信完了 and 推薦ありがとうございます.`
+- Submit original web design only. Exclude ads and template sites. Check the gallery by name and domain. Omit email, studio and optional comments. Review the preview, then send once. Check weekly. Confirm the primary website URL on a public design detail page.

@@ -1348,5 +1348,118 @@
     "reviewed": "2026-12-18",
     "fee": "stated",
     "consent": "check"
+  },
+  {
+    "id": "listicle",
+    "name": "Listicle",
+    "mode": "api",
+    "submit": "https://listicle.fulinlabs.com/api/submissions",
+    "requires": [
+      "tool or messaging-app"
+    ],
+    "fields": {
+      "url": "url",
+      "name": "name",
+      "tagline": "description",
+      "description": "description",
+      "categories": "category"
+    },
+    "check": "https://listicle.fulinlabs.com/search?q={host}",
+    "sitemap": "https://listicle.fulinlabs.com/sitemap.xml",
+    "path": "^/tools/[a-z0-9-]+$",
+    "receipt": "201 JSON with a new ID, management token and public /tools/ URL.",
+    "verification": "Use the free basic product listing. Require a factual 80–1500 character description and a 10–120 character tagline. Omit contacts, badges and upgrades. Search and check sitemap candidates even if domain search is empty. Confirm the Visit link on the detail page.",
+    "days": 1,
+    "reviewed": "2026-12-20",
+    "fee": "stated",
+    "consent": "check",
+    "terms": "https://listicle.fulinlabs.com/skill.md"
+  },
+  {
+    "id": "sitestumble",
+    "name": "Site Stumble",
+    "mode": "agent",
+    "submit": "https://www.sitestumble.com/submit",
+    "requires": [
+      "unusual or tool or messaging-app or studio"
+    ],
+    "fields": {
+      "url": "url"
+    },
+    "check": "https://www.sitestumble.com/sitemap.xml",
+    "path": "^/sites/[a-z0-9-]+/?$",
+    "receipt": "New message after sending the suggestion: Suggestion saved for review.",
+    "verification": "Recommend an interesting, useful or playful public experience with editorial value. Check Browse and search by site name first. Leave contact fields blank. The review queue is private. Confirm the Visit site link on the public site page.",
+    "days": 7,
+    "reviewed": "2026-12-20",
+    "fee": "reviewed",
+    "consent": "display",
+    "terms": "https://www.sitestumble.com/terms"
+  },
+  {
+    "id": "bazhong",
+    "name": "巴中信息港 · 自动秒收录网站目录",
+    "mode": "agent",
+    "submit": "https://www.bazhong.cc/submit/",
+    "requires": [
+      "zh or zh-alternate"
+    ],
+    "fields": {
+      "url": "url"
+    },
+    "check": "https://www.bazhong.cc/search?q={host}",
+    "path": "^/detail/[0-9]+\\.html$",
+    "receipt": "New success alert containing 网站提交成功 and 等待管理员审核.",
+    "verification": "Check the Chinese version and search for the domain and site name. Enter the full HTTPS homepage once. Skip the optional reciprocal-link shortcut. Allow 1–3 business days. Confirm the 立即访问 destination on a public detail page.",
+    "days": 5,
+    "reviewed": "2026-12-20",
+    "fee": "stated",
+    "consent": "check"
+  },
+  {
+    "id": "startupalternatives",
+    "name": "Startup Alternatives",
+    "mode": "agent",
+    "submit": "https://startupalternatives.com/submit",
+    "requires": [
+      "tool or messaging-app"
+    ],
+    "fields": {
+      "name": "name",
+      "url": "url",
+      "tagline": "description",
+      "category": "category"
+    },
+    "check": "https://startupalternatives.com/sitemap.xml",
+    "path": "^/startups/[a-z0-9-]+/?$",
+    "receipt": "New Thanks for sharing confirmation and a message that the submission will be reviewed.",
+    "verification": "Only small products offering a credible alternative in an existing category. Search by name and domain. Give a factual one-line description and choose a matching category. Omit optional competitor, contact and artwork. Confirm the main Visit link, excluding related alternatives.",
+    "days": 7,
+    "reviewed": "2026-12-20",
+    "fee": "reviewed",
+    "consent": "display",
+    "terms": "https://startupalternatives.com/terms"
+  },
+  {
+    "id": "designnokoto",
+    "name": "デザインのこと",
+    "mode": "agent",
+    "submit": "https://designnokoto.com/submit",
+    "requires": [
+      "mobile or studio"
+    ],
+    "fields": {
+      "name": "サイト名",
+      "url": "サイトURL"
+    },
+    "check": "https://designnokoto.com/?s={host}",
+    "path": "^/wd/[0-9]+/?$",
+    "receipt": "After final confirmation, /submit/complete displays both 送信完了 and 推薦ありがとうございます.",
+    "verification": "Submit original web design only. Exclude ads and template sites. Check the gallery by name and domain. Omit email, studio and optional comments. Review the preview, then send once. Check weekly. Confirm the primary website URL on a public design detail page.",
+    "days": 7,
+    "reviewed": "2026-12-20",
+    "fee": "reviewed",
+    "consent": "check",
+    "terms": "https://designnokoto.com/policy"
   }
 ]

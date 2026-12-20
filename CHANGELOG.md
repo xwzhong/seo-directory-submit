@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.4 (2026-12-20)
+
+- Added the Listicle API and four browser routes for Site Stumble, Startup Alternatives, Bazhong and デザインのこと. The catalog now includes 67 directories.
+- Check public detail pages for the intended destination. Use sitemap entries to find candidates when a directory search lags behind publication.
+- Recognize a same-site Chinese language option for Bazhong. Keep the original homepage language for other directories.
+
 ## 1.0.3 (2026-12-19)
 
 - Corrected the free submission counts in the English and Simplified Chinese guides. The catalog includes 32 previously reviewed routes and 30 with a provider-stated free option, for 62 in total.

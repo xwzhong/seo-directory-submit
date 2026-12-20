@@ -6,15 +6,15 @@
 </p>
 
 <p align="center">
-  <a href="../../skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-62-087F71" alt="ディレクトリ"></a>
-  <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.3-4C6380" alt="バージョン"></a>
+  <a href="../../skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-67-087F71" alt="ディレクトリ"></a>
+  <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.4-4C6380" alt="バージョン"></a>
   <a href="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml"><img src="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg" alt="テスト"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="ライセンス"></a>
 </p>
 
 **ドメインを伝えるだけで、無料ディレクトリへの登録申請から掲載確認まで。**
 
-Codex、Claude Code、Cursor にドメインを伝えると、エージェントが [62 件のディレクトリ](../../skills/seo-directory-submit/references/directories.md)からサイトに合うものを選びます。公開トップページをもとにフォームを記入し、掲載を確認できたページのリンクを返します。
+Codex、Claude Code、Cursor にドメインを伝えると、エージェントが [67 件のディレクトリ](../../skills/seo-directory-submit/references/directories.md)からサイトに合うものを選びます。公開トップページをもとにフォームを記入し、掲載を確認できたページのリンクを返します。
 
 ディレクトリのアカウント、メールアドレス、API キーは不要です。進捗は端末に保存され、続きから再開できます。
 
@@ -76,9 +76,9 @@ example.com を無料のウェブディレクトリに登録申請して。
 | 中国語のサイト | [中文导航](../../skills/seo-directory-submit/references/directories.md#中文导航), [35 导航](../../skills/seo-directory-submit/references/directories.md#35-导航), [星云导航](../../skills/seo-directory-submit/references/directories.md#星云导航) |
 | ウェブデザイン作品 | [Navbar Gallery](../../skills/seo-directory-submit/references/directories.md#navbar-gallery), [Footer](../../skills/seo-directory-submit/references/directories.md#footer), [HOVERSTAT.ES](../../skills/seo-directory-submit/references/directories.md#hoverstates) |
 
-[全 62 件を見る](../../skills/seo-directory-submit/references/directories.md) · [選定基準（英語）](../../docs/guide.md#directory-selection)
+[全 67 件を見る](../../skills/seo-directory-submit/references/directories.md) · [選定基準（英語）](../../docs/guide.md#directory-selection)
 
-内訳は **API が 4 件**、**Playwright で操作するフォームが 17 件**、**エージェントのブラウザで操作するフォームが 41 件**です。利用できる範囲はサイトの内容、最新の規約、エージェントの機能によって変わります。
+内訳は **API が 5 件**、**Playwright で操作するフォームが 17 件**、**エージェントのブラウザで操作するフォームが 45 件**です。利用できる範囲はサイトの内容、最新の規約、エージェントの機能によって変わります。
 
 ## プライバシーと制限
 

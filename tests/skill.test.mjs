@@ -22,10 +22,10 @@ const publicUrl='https://techtools.cz/launchpad-api/tools/42'
 const opts=db=>({host,dirs:[first],db,action:'submit',getProfile:async()=>site,
   lookup:async()=>({result:'not_seen'}),api:async()=>accepted,forms:{close(){}}})
 
-test('catalog contains 62 distinct free routes with public evidence rules',()=>{
-  assert.equal(catalog.length,62)
-  assert.equal(new Set(catalog.map(d=>new URL(d.submit).hostname)).size,62)
-  assert.deepEqual(['api','form','agent'].map(mode=>catalog.filter(d=>d.mode===mode).length),[4,17,41])
+test('catalog contains 67 distinct free routes with public evidence rules',()=>{
+  assert.equal(catalog.length,67)
+  assert.equal(new Set(catalog.map(d=>new URL(d.submit).hostname)).size,67)
+  assert.deepEqual(['api','form','agent'].map(mode=>catalog.filter(d=>d.mode===mode).length),[5,17,45])
   assert.equal(new Set(catalog.map(x=>x.id)).size,catalog.length)
   for(const d of catalog){
     assert.match(d.id,/^[a-z0-9-]+$/)
@@ -47,6 +47,7 @@ test('all README editions and both guides match the shipped catalog and version'
   assert.equal(files.length,12)
   for(const file of files){
     const text=read(file)
+    assert.ok(text.includes('badge/directories-'+catalog.length+'-'),file)
     assert.ok(text.includes('badge/version-'+version+'-'),file)
     const line=text.split('\n').find(l=>l.includes('Playwright') && l.includes('**'))
     assert.deepEqual(line?.match(/\d+/g)?.map(Number),counts,file)
@@ -378,4 +379,131 @@ test('Sites on Top: API only, no profile needed, no duplicate after timeout or c
     assert.equal(writes,status===404?0:1)
     db.close()
   }
+})
+
+const sitemap=(...urls)=>({status:200,headers:{'content-type':'application/xml'},
+  text:'<urlset>'+urls.map(u=>'<url><loc>'+u+'</loc></url>').join('')+'</urlset>'})
+const listing=(url,label='Visit Demo',href=base)=>html('<h1>Demo</h1><a href="'+href+'">'+label+'</a>',url)
+const product={...site,description:'A development tool that compares two text files. See changes to each line in your browser.'}
+
+test('Listicle validates product metadata and keeps management credentials out of reports',async()=>{
+  const d=by('listicle')
+  assert.equal(payload(d,site),null)
+  assert.equal(eligible(by('startupalternatives'),{...site,description:''}),'insufficient_metadata')
+  const body=payload(d,product)
+  assert.deepEqual(body,{url:base,name:'Demo',description:product.description,
+    tagline:'A development tool that compares two text files.',categories:['developer-tools']})
+  const page='https://listicle.fulinlabs.com/tools/demo'
+  const response={page,id:'42',token:'private-key'}
+  const post=(obj,status=201)=>async()=>({...json(obj,status),headers:{'content-type':'application/json'}})
+  const save=(h,key,value)=>h===host && key===d.id && value==='private-key'
+  const receipt=await send(d,site,body,post(response),save)
+  assert.deepEqual(receipt,{state:'submitted',reason:'accepted_key_saved',ref:'demo'})
+  assert.equal((await send(d,site,body,post(response),()=>false)).reason,'accepted_key_unavailable')
+  for(const bad of [{...response,id:null},{...response,id:{}},{page, id:'42'}, {...response,page:page+'?key=abc'},
+    {...response,page:'https://example.org/tools/demo'}]){
+    assert.equal((await send(d,site,body,post(bad),()=>assert.fail('bad receipt'))).state,'uncertain')
+  }
+  assert.equal((await send(d,site,body,post(response,409),save)).reason,'duplicate_signal')
+  const live=await verify(d,site,receipt,async url=>{assert.equal(url,page);return listing(url)})
+  assert.deepEqual(live,{url:page})
+})
+
+test('an empty search can lag behind Listicle publication and must not cause a second POST',async()=>{
+  const db=new Ledger(':memory:'),d=by('listicle')
+  const page='https://listicle.fulinlabs.com/tools/demo'
+  const get=async url=>url===page?listing(url):url===d.sitemap?sitemap(page):
+    html('Results for “example.org” 0 listings Search Nothing matches that search.',url)
+  const lookup=(d,p,r)=>verify(d,p,r,get)
+  const cfg={...opts(db),dirs:[d],getProfile:async()=>product,lookup,api:()=>assert.fail('duplicate POST')}
+  const report=await run(cfg)
+  assert.equal(report.preexisting,1)
+  assert.equal(report.submitted,0)
+  assert.equal((await run(cfg)).listed,1)
+  db.close()
+})
+
+test('sitemaps discover public candidates without trusting slugs, unrelated links or redirects',async()=>{
+  for(const [id,origin,path,label]of [
+    ['sitestumble','https://sitestumble.com','/sites/','Visit site'],
+    ['startupalternatives','https://startupalternatives.com','/startups/','Visit Demo ↗']
+  ]){
+    const d=by(id), page=new URL(path+'example',d.submit).href
+    const map=sitemap(origin+path+'example','https://other.org'+path+'example')
+    const check=detail=>verify(d,site,{},async url=>{
+      if(url===d.check)return map
+      assert.equal(url,page)
+      return detail
+    })
+    assert.deepEqual(await check(listing(page,label)),{url:page})
+    assert.equal((await check(html('<h1>A</h1><a href="https://other.org/">Visit A</a><a href="'+base+'">Visit Demo</a>',page))).result,'pending')
+    assert.equal((await check(listing(page,label,'https://example.org.invalid/'))).result,'pending')
+    assert.equal((await check(listing(page+'/preview',label))).result,'pending')
+    assert.equal((await check({...listing(page,label),status:429})).result,'limited')
+    for(const map of [sitemap('https://other.org'+path+'example'),html('Checking your browser'),sitemap()]){
+      assert.equal((await verify(d,site,{},async()=>map)).result,'unavailable')
+    }
+    assert.equal((await verify(d,site,{},async()=>sitemap(origin+path+'other'))).result,'not_seen')
+    assert.equal((await verify(d,site,{},async url=>listing(url,label),origin+'/account')).result,'unavailable')
+  }
+})
+
+test('Chinese and Japanese results require a public detail and a matching primary link',async()=>{
+  for(const [id,path,label,empty] of [
+    ['bazhong','/detail/12.html','立即访问','搜索结果 找到 0 个结果 没有找到相关网站'],
+    ['designnokoto','/wd/123',base,'found： 0 site 何も見つかりませんでした']
+  ]){
+    const d=by(id),page=new URL(path,d.submit).href
+    const get=async url=>url===page?listing(page,label):
+      html('example.org <a href="'+path+'">Demo</a>',url)
+    assert.deepEqual(await verify(d,site,{},get),{url:page})
+    assert.equal((await verify(d,site,{},async url=>html(host+' '+empty,url))).result,'not_seen')
+    for(const text of ['example.org',host+' '+empty+' <a href="'+base+'">Demo</a>','Access denied']){
+      assert.ok(['pending','unavailable'].includes((await verify(d,site,{},async url=>html(text,url))).result))
+    }
+    assert.ok(!(await verify(d,site,{},async url=>listing(url,label),d.submit)).url)
+  }
+})
+
+test('only a same-site Chinese alternate qualifies a non-Chinese homepage for Bazhong',async()=>{
+  for(const href of ['/zh/','https://other.org/zh/']){
+    const p=await profile(host,async()=>html('<html lang="en"><title>Demo</title>'+
+      '<link rel="alternate" hreflang="zh-Hans" href="'+href+'"></html>'))
+    assert.equal(eligible(by('bazhong'),p),href==='/zh/'?'':'not_a_fit')
+    assert.ok(!p.features.includes('zh'))
+  }
+})
+
+test('Listicle stays locked after acceptance even while the public page is unavailable',async()=>{
+  const d=by('listicle'),db=new Ledger(':memory:')
+  let sends=0
+  const cfg={...opts(db),dirs:[d],getProfile:async()=>product,api:async()=>{
+    sends++
+    return {state:'submitted',reason:'accepted_key_saved',ref:'demo'}
+  },lookup:async(d,p,row)=>row.ref?{result:'unavailable'}:{result:'not_seen'}}
+  const first=await run(cfg)
+  assert.equal(first.pending,1)
+  assert.equal(first.listed,0)
+  await run({...cfg,now:new Date(Date.now()+3*86400000)})
+  assert.equal(sends,1)
+  db.close()
+})
+
+test('a competing search hit, an invalid map or an interrupted lookup never authorizes a post',async()=>{
+  const d=by('listicle'),db=new Ledger(':memory:')
+  const empty=url=>html('example.org 0 listings Search Nothing matches that search.',url)
+  const attempts=[
+    async url=>url.includes('/search')?html('<a href="/tools/demo">Demo</a>',url):listing(url,'Visit Example','https://example.net/'),
+    async url=>url===d.sitemap?{...sitemap(),text:'<urlset><url><loc>https://listicle.fulinlabs.com/tools/other</loc></url>'}:empty(url),
+    async url=>url===d.sitemap?{status:429,headers:{'retry-after':'60'}}:empty(url),
+    async()=>{throw Error('timeout')}
+  ]
+  for(const get of attempts){
+    const result=await verify(d,product,{},get)
+    assert.ok(['pending','unavailable','limited'].includes(result.result))
+    await run({...opts(db),dirs:[d],getProfile:async()=>product,lookup:async()=>result,
+      api:()=>assert.fail('unsafe submission')})
+  }
+  assert.equal(db.report(host,[d]).submitted,0)
+  db.close()
 })
