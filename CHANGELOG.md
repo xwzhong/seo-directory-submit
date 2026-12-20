@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.11 (2026-12-20)
+
+- Added Surf.sk, Lisää linkki, 1st.com.tr and Waslat after confirmed live submissions, bringing the catalog to 82 free routes.
+- Use verified language-specific homepages for these four forms. Check published links separately from submission receipts.
+
 ## 1.0.10 (2026-12-20)
 
 - Added Linki.hu, Best-Links.ru and Morfeo.cz after live acknowledgments, bringing the catalog to 78 free submission routes.

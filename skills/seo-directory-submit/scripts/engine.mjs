@@ -33,7 +33,8 @@ export async function run({host,dirs,db,action,now=new Date(),getProfile=profile
   try {
     for(const d of dirs) {
       const row=db.get(host,d.id)
-      const p=site||{host,url:row.siteURL||'https://'+host+'/'}
+      const localized=d.language && site?.languageURLs?.[d.language]
+      const p=localized ? {...site,url:localized} : site||{host,url:row.siteURL||'https://'+host+'/'}
       const skip=site ? eligible(d,p) : ''
       if(action==='dry-run') {
         outcomes.push({id:d.id,mode:d.mode,eligibility:skip||'candidate',state:row.state})

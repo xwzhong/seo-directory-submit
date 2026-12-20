@@ -6,15 +6,15 @@
 </p>
 
 <p align="center">
-  <a href="skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-78-087F71" alt="目录数量"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.10-4C6380" alt="版本"></a>
+  <a href="skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-82-087F71" alt="目录数量"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.11-4C6380" alt="版本"></a>
   <a href="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml"><img src="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg" alt="测试"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="许可证"></a>
 </p>
 
 **只给一个域名，自动投稿到免费导航站，拿到可核对的收录链接。**
 
-网站刚上线？在 Codex、Claude Code 或 Cursor 里说一句话，智能体就会从 [78 家导航站](skills/seo-directory-submit/references/directories.md)中筛选合适的目录，根据公开首页填写资料，并跟踪每次投稿。
+网站刚上线？在 Codex、Claude Code 或 Cursor 里说一句话，智能体就会从 [82 家导航站](skills/seo-directory-submit/references/directories.md)中筛选合适的目录，根据公开首页填写资料，并跟踪每次投稿。
 
 无需注册导航站账号、提供邮箱或 API Key，也不用自己维护投稿表。
 
@@ -76,9 +76,9 @@ npx skills add xwzhong/seo-directory-submit -g
 | 中文网站 | [中文导航](skills/seo-directory-submit/references/directories.md#中文导航)、[35 导航](skills/seo-directory-submit/references/directories.md#35-导航)、[星云导航](skills/seo-directory-submit/references/directories.md#星云导航) |
 | 网页设计作品 | [Navbar Gallery](skills/seo-directory-submit/references/directories.md#navbar-gallery)、[Footer](skills/seo-directory-submit/references/directories.md#footer)、[HOVERSTAT.ES](skills/seo-directory-submit/references/directories.md#hoverstates) |
 
-[查看全部 78 家导航站](skills/seo-directory-submit/references/directories.md) · [了解筛选规则](docs/guide.zh-CN.md#如何筛选导航站)
+[查看全部 82 家导航站](skills/seo-directory-submit/references/directories.md) · [了解筛选规则](docs/guide.zh-CN.md#如何筛选导航站)
 
-清单中有 **8 家提供 API**，**20 家支持 Playwright 填表**，**50 家由智能体调用浏览器处理**。实际可投数量取决于网站类型、各站当前规则和客户端能力。
+清单中有 **8 家提供 API**，**20 家支持 Playwright 填表**，**54 家由智能体调用浏览器处理**。实际可投数量取决于网站类型、各站当前规则和客户端能力。
 
 ## 隐私与限制
 

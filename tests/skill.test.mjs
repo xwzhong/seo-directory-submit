@@ -22,10 +22,10 @@ const publicUrl='https://techtools.cz/launchpad-api/tools/42'
 const opts=db=>({host,dirs:[first],db,action:'submit',getProfile:async()=>site,
   lookup:async()=>({result:'not_seen'}),api:async()=>accepted,forms:{close(){}}})
 
-test('catalog contains 78 distinct free routes with public evidence rules',()=>{
-  assert.equal(catalog.length,78)
-  assert.equal(new Set(catalog.map(d=>new URL(d.submit).hostname)).size,78)
-  assert.deepEqual(['api','form','agent'].map(mode=>catalog.filter(d=>d.mode===mode).length),[8,20,50])
+test('catalog contains 82 distinct free routes with public evidence rules',()=>{
+  assert.equal(catalog.length,82)
+  assert.equal(new Set(catalog.map(d=>new URL(d.submit).hostname)).size,82)
+  assert.deepEqual(['api','form','agent'].map(mode=>catalog.filter(d=>d.mode===mode).length),[8,20,54])
   assert.equal(new Set(catalog.map(x=>x.id)).size,catalog.length)
   for(const d of catalog){
     assert.match(d.id,/^[a-z0-9-]+$/)
@@ -916,4 +916,91 @@ test('Morfeo requires a complete catalog and the matching public website on a un
     [list(host,card('again',host)),detail()],[html('2 projekty '+card('one',host),d.check),detail()],
     [list('other.org'),detail()],[list(),{...detail(),url:url+'?preview=1'}]])
     assert.equal((await verify(d,site,{},get(a,b),url)).result,'unavailable')
+})
+
+
+test('localized submissions select trusted landing pages without changing other routes',async()=>{
+  for(const [id,lang] of [['surfsk','sk'],['lisaalinkki','fi'],['firsttr','tr'],['waslat','ar']]){
+    const d=by(id)
+    const get=async href=>profile(host,async()=>html('<html lang="en"><head><title>Example</title>'+
+      '<link rel="alternate" hreflang="'+lang+'-XX" href="'+href+'"></head><body><p>'+
+      'A site with information for local readers in their own language.</p></body></html>'))
+    assert.equal(eligible(d,await get('https://other.org/')),'not_a_fit')
+    assert.equal(eligible(d,await get('http://example.org/')),'not_a_fit')
+    for(const path of ['/draft','/'+lang+'/preview','/'+lang+'?token=1','/'+lang+'/#draft'])
+      assert.equal(eligible(d,await get(path)),'not_a_fit')
+    const local=await get('/'+lang+'/')
+    assert.equal(eligible(d,local),'')
+    assert.equal(eligible(d,{...site,features:[lang]}),'')
+    const db=new Ledger(':memory:')
+    try{
+      const setup={...opts(db),dirs:[d],action:'begin-form',checked:true,getProfile:async()=>local}
+      const ready=await run(setup)
+      assert.equal(ready.ready,true)
+      assert.equal(ready.site.url,base+lang+'/')
+      assert.equal(local.url,base)
+      assert.equal(db.get(host,id).siteURL,base+lang+'/')
+      assert.ok(db.finish(host,d,{state:'submitted',reason:'client_accepted'}))
+      assert.equal((await run(setup)).ready,false)
+      assert.equal(db.report(host,[d]).listed,0)
+    }finally{db.close()}
+  }
+})
+
+test('Surf.sk checks the search heading and published outbound listing',async()=>{
+  const d=by('surfsk'),search=d.check.replace('{host}',host)
+  const result=(url,href)=>html('<h1>Hľadanie: „'+new URL(url).searchParams.get('q')+'“</h1>'+
+    '<a class="listing" href="'+href+'">Example</a><a href="'+base+'">Footer</a>',url)
+  assert.deepEqual(await verify(d,site,{},async url=>result(url,base+'sk/')),{url:search})
+  const urls=[]
+  const missing=await verify(d,site,{},async url=>{urls.push(url);return result(url,'https://another.org/')})
+  assert.equal(missing.result,'not_seen')
+  assert.equal(urls.length,2)
+  assert.equal((await verify(d,site,{},async url=>result(url,'http://example.org/'))).result,'unavailable')
+  assert.equal((await verify(d,site,{},async url=>html('nič nenašli',url))).result,'unavailable')
+  assert.equal((await verify(d,site,{},async url=>result(url,base),'https://other.org/')).result,'unavailable')
+})
+
+test('Lisää linkki looks for a published title and the matching address, not form text',async()=>{
+  const d=by('lisaalinkki'),tag=d.check+'linkkihakemisto/?t1=esimerkki'
+  const page=(url,href,display=href)=>html('<h2>Viimeksi lisätty:</h2><a class="is-size-5" href="'+href+
+    '">Example</a><a class="has-text-weight-normal" href="'+href+'">'+display+'</a>',url)
+  assert.deepEqual(await verify(d,site,{},async url=>page(url,base+'fi/')),{url:d.check})
+  assert.deepEqual(await verify(d,site,{},async url=>page(url,base),tag),{url:tag})
+  assert.equal((await verify(d,site,{},async url=>page(url,'https://other.org/',base))).result,'unavailable')
+  assert.equal((await verify(d,site,{},async url=>page(url,base+'fi/preview'))).result,'unavailable')
+  assert.equal((await verify(d,site,{},async url=>page(url,base),tag+'&draft=1')).result,'unavailable')
+})
+
+test('1st.com.tr requires a complete sitemap, canonical profile and matching visit link',async()=>{
+  const d=by('firsttr'),detail='https://1st.com.tr/site/example',other=detail+'-other'
+  const map='<urlset><url><loc>'+detail+'</loc></url></urlset>'
+  const get=(href,xml=map,canonical=detail)=>async url=>url===d.check?
+    {status:200,url,headers:{'content-type':'application/xml'},text:xml}:
+    html('<link rel="canonical" href="'+canonical+'"><a class="ds-visit" href="'+href+'">Visit</a>',url)
+  assert.deepEqual(await verify(d,site,{},get(base+'tr')),{url:detail})
+  assert.deepEqual(await verify(d,site,{},get(base),detail),{url:detail})
+  assert.equal((await verify(d,site,{},get(base),other)).result,'unavailable')
+  assert.equal((await verify(d,site,{},get(base,map.replace(detail,other)))).result,'not_seen')
+  for(const read of [get(base,map.slice(0,-1)),get(base,map,other),get('https://example.org.evil.org/'),
+    get(base+'tr/preview'),get(base+'?draft=1'),get(base,'<!DOCTYPE x>'+map)])
+    assert.equal((await verify(d,site,{},read)).result,'unavailable')
+})
+
+test('Waslat verifies the title search and profile link independently',async()=>{
+  const d=by('waslat'), detail='https://waslat.com/I/'+host
+  const byTitle='https://waslat.com/search?q='+encodeURIComponent('أمثلة')
+  const result=(out=base+'ar/',visit=out,profile=detail)=>async url=>{
+    if(url===detail)return html('<a href="'+visit+'">زيارة الموقع</a>',url)
+    const row=url===byTitle?'<a class="global-icon" href="'+out+'"></a>'+
+      '<a class="anch-sitess" href="'+profile+'">أمثلة</a>':'لا يوجد شيئ عما تبحث عنه'
+    return html('<ul class="list-sitess-search"><h4>المواقع</h4>'+row+'</ul>',url)
+  }
+  assert.deepEqual(await verify(d,{...site,name:'أمثلة'},{},result()),{url:byTitle})
+  assert.deepEqual(await verify(d,site,{},result(),byTitle),{url:byTitle})
+  assert.equal((await verify(d,site,{},result())).result,'not_seen')
+  for(const read of [result(base,'https://other.org/'),result(base,base,'https://other.org/I/'+host),
+    async url=>html('<ul class="list-sitess-search"><h4>المواقع</h4></ul>',url)])
+    assert.equal((await verify(d,site,{},read,byTitle)).result,'unavailable')
+  assert.equal((await verify(d,site,{},result(),byTitle+'&extra=1')).result,'unavailable')
 })

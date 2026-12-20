@@ -31,7 +31,7 @@ For a local checkout, run `npx skills add . -g` in the repository root.
 ### WorkBuddy
 
 1. Download [the v1.0.2 skill ZIP](https://github.com/xwzhong/seo-directory-submit/releases/download/v1.0.2/seo-directory-submit-v1.0.2.zip) and its [SHA-256 checksum](https://github.com/xwzhong/seo-directory-submit/releases/download/v1.0.2/seo-directory-submit-v1.0.2.zip.sha256) from the release.
-2. Compare the digest and check that the ZIP contains `SKILL.md` at its root. To build v1.0.10 from this checkout, run `python scripts/package.py` with Python 3.10+ in the repository root. The command produces `dist/seo-directory-submit-v1.0.10.zip` and its `.sha256` file.
+2. Compare the digest and check that the ZIP contains `SKILL.md` at its root. To build v1.0.11 from this checkout, run `python scripts/package.py` with Python 3.10+ in the repository root. The command produces `dist/seo-directory-submit-v1.0.11.zip` and its `.sha256` file.
 3. In WorkBuddy, open **技能 → 添加技能 → 上传技能** and select the skill ZIP. See [WorkBuddy’s upload guide](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market).
 
 ### Manual copy
@@ -51,17 +51,19 @@ The skill follows the [Agent Skills specification](https://agentskills.io/specif
 | Other compatibility targets | GitHub Copilot, Gemini CLI, OpenCode, Windsurf, Cline, Antigravity, Kiro CLI |
 | Additional targets | CodeBuddy, Qwen Code, Kimi Code CLI, Qoder, Trae, OpenClaw, Roo Code, Amp, Goose |
 
-Live tests confirmed public listings on Sites on Top, Listicle, Listed Startups, Canopy Launches, Yesaas, NETCITY LINK and built.indie. Site Stumble, Startup Alternatives, Bazhong, デザインのこと, The Vibing Library, 四好导航, AI Web Directory, Linki.hu, Best-Links.ru and Morfeo.cz acknowledged submissions for review. These tests cover a subset of the 78 directories. A client that discovers the skill still needs permission to run Node.js, use HTTPS, save local history, and operate a browser for applicable routes. Scheduled verification also requires access to the local scheduler. If your Windows account cannot register a task, run the read-only verification command manually.
+Live tests confirmed public listings on Sites on Top, Listicle, Listed Startups, Canopy Launches, Yesaas, NETCITY LINK, built.indie and 1st.com.tr. Site Stumble, Startup Alternatives, Bazhong, デザインのこと, The Vibing Library, 四好导航, AI Web Directory, Linki.hu, Best-Links.ru, Morfeo.cz, Surf.sk, Lisää linkki and Waslat acknowledged submissions for review. These tests cover a subset of the 82 directories. A client that discovers the skill still needs permission to run Node.js, use HTTPS, save local history, and operate a browser for applicable routes. Scheduled verification also requires access to the local scheduler. If your Windows account cannot register a task, run the read-only verification command manually.
 
 For a first look, ask “Preview which free directories match example.com without submitting.” Replace the example with your site. A preview checks the homepage and local rules. Final eligibility depends on the live form and terms.
 
 ## Directory selection
 
-The [catalog](../skills/seo-directory-submit/references/directories.md) records **46 previously reviewed free routes** and **32 more with a provider-stated free option**. Some providers offer paid upgrades. The agent uses only the free path.
+The [catalog](../skills/seo-directory-submit/references/directories.md) records **50 previously reviewed free routes** and **32 more with a provider-stated free option**. Some providers offer paid upgrades. The agent uses only the free path.
 
 [Listed Startups](https://listedstartups.com/docs/agents) can publish products immediately. The skill validates the product URL before publication and checks the public record by slug. [Canopy Launches](https://canopystack.dev/launches) keeps the newest 500 entries, asks search engines to skip the directory and marks links nofollow. A confirmed listing can expire.
 
 [built.indie](https://built.indie.pit.world/help) can publish a product immediately. The skill sends just the homepage URL for preview and launch. A listing counts only when public search and the product API agree on a live entry for that homepage. No badge or ownership claim is required.
+
+For [Surf.sk](https://www.surf.sk/pridaj-stranku), [Lisää linkki](https://lisaalinkki.fi/ohjeet/) and [1st.com.tr](https://1st.com.tr/oner), check the Slovak, Finnish or Turkish homepage first. Surf.sk asks for a title, URL and category. Lisää linkki asks for a title, tags and a short description after the URL. 1st.com.tr needs just the URL. Verify each public listing separately using a catalog result, a published link or a public profile with a matching visit link. [Waslat](https://waslat.com/user/create-sites) accepts Arabic suggestions. Look up the public title as well as the domain and verify the website link on the directory profile.
 
 [Linki.hu](https://linki.hu/ajanlas) accepts a domain for Hungarian readers. [Best-Links.ru](https://best-links.ru/add/) accepts a URL with a short Russian recommendation. [Morfeo.cz](https://www.morfeo.cz/pridat-projekt/nova) prepares a Czech draft for review. Check the localized site, then search for the name and domain before sending. For Linki.hu and Best-Links.ru, use a public category page as evidence if the entry has left the recent list. For Morfeo.cz, verify both the catalog card and its profile’s website link.
 
@@ -84,7 +86,7 @@ The [catalog](../skills/seo-directory-submit/references/directories.md) records 
 |---|---:|---|
 | Official API | 8 | Node.js sends the provider’s required public fields. |
 | Playwright | 20 | An isolated browser session handles supported forms. |
-| Agent browser | 50 | The agent checks and completes eligible forms with its browser tools. The CLI marks these forms for the agent to handle. |
+| Agent browser | 54 | The agent checks and completes eligible forms with its browser tools. The CLI marks these forms for the agent to handle. |
 
 ### Content and permissions
 

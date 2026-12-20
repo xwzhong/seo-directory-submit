@@ -234,6 +234,141 @@ async function checkMorfeo(d,p,get,proof) {
   return out?.length===1 && sameHome(out[0].a.href,p)?{url}:unknown
 }
 
+// A same-host link to an insecure or unexpected path may be an existing
+// entry. Never follow it or clear the site for resubmission.
+function possibleListing(rows,p) {
+  return rows.some(n=>{
+    try { return authorizedHost(new URL(n.a.href).hostname,p.host) }
+    catch { return false }
+  })
+}
+
+// Accept the submitted homepage and a single optional trailing slash.
+// For an unrecorded domain, an exact locale landing path is also a lead.
+function localHome(raw,p,lang) {
+  try {
+    const u=cleanURL(raw), home=cleanURL(p.url)
+    if(!authorizedHost(u.hostname,p.host) || u.search || u.hash)return false
+    const path=u.pathname.replace(/\/$/,'')
+    if(!path || path==='/'+lang)return true
+    return path===home.pathname.replace(/\/$/,'') && /^\/[a-z]{2}(?:-[a-z]{2})?$/i.test(path)
+  } catch { return false }
+}
+
+async function checkSurf(d,p,get,proof) {
+  const queries=new Set([p.host,p.host.replace(/^www\./,'').split('.')[0].replaceAll('-','')])
+  const urls=[...queries].map(q=>d.check.replace('{host}',q))
+  if(proof && !urls.includes(proof))return unknown
+  let ambiguous=false
+  for(const url of proof?[proof]:urls) {
+    const r=await get(url,{redirects:0})
+    if(r.status===429)return busy(r)
+    const nodes=directoryHTML(r,url)
+    const query=new URL(url).searchParams.get('q')
+    if(!nodes?.some(n=>n.tag==='h1' && n.text==='Hľadanie: „'+query+'“'))return unknown
+    const rows=nodes.filter(n=>n.tag==='a' && n.a.class?.split(/\s+/).includes('listing') && n.a.href)
+    if(rows.some(n=>localHome(n.a.href,p,'sk')))return {url}
+    if(!rows.length && !nodes.some(n=>n.text.includes('nič nenašli')))return unknown
+    if(possibleListing(rows,p))ambiguous=true
+  }
+  return proof || ambiguous ? unknown : absent
+}
+
+async function checkFinnish(d,p,get,proof) {
+  const url=proof||d.check
+  if(url!==d.check && !/^https:\/\/lisaalinkki\.fi\/linkkihakemisto\/\?(?:t1=[a-z0-9-]{1,48}|p=\d{1,4})$/.test(url))return unknown
+  const r=await get(url,{redirects:0})
+  if(r.status===429)return busy(r)
+  const nodes=directoryHTML(r,url)
+  if(!nodes || (url===d.check && !nodes.some(n=>n.tag==='h2' && n.text==='Viimeksi lisätty:')))return unknown
+  const links=nodes.filter(n=>n.tag==='a' && n.a.href && n.text)
+  const titles=new Set(links.filter(n=>n.a.href!==n.text && !n.a.style &&
+    (url===d.check || n.a.class==='is-size-5')).map(n=>n.a.href))
+  const rows=links.filter(n=>titles.has(n.a.href) && n.text===n.a.href &&
+    (n.a.style==='font-weight:normal' || n.a.class==='has-text-weight-normal'))
+  if(!rows.length)return unknown
+  if(rows.some(n=>localHome(n.a.href,p,'fi')))return {url}
+  return proof || possibleListing(rows,p) ? unknown : absent
+}
+
+async function checkWaslat(d,p,get,proof) {
+  // Waslat indexes titles. Even a known listing may not appear for a domain.
+  const brand=p.host.replace(/^www\./,'').split('.')[0].replaceAll('-','')
+  const queries=new Set([p.host,brand])
+  if(p.name && /^[\p{L}\p{M}\p{N} .-]{1,80}$/u.test(p.name))queries.add(p.name)
+  const urls=[...queries].map(q=>d.check.replace('{host}',encodeURIComponent(q)))
+  if(proof && !urls.includes(proof)) {
+    const u=cleanURL(proof)
+    const q=u.searchParams.get('q')
+    if(!q || !/^[\p{L}\p{M}\p{N} .-]{1,80}$/u.test(q) ||
+       proof!==d.check.replace('{host}',encodeURIComponent(q)))return unknown
+  }
+  let ambiguous=false
+  for(const url of proof?[proof]:urls) {
+    const r=await get(url,{redirects:0})
+    if(r.status===429)return busy(r)
+    const nodes=directoryHTML(r,url)
+    const list=nodes?.filter(n=>n.tag==='ul' && n.a.class==='list-sitess-search')
+    if(list?.length!==1 || !list[0].text.startsWith('المواقع'))return unknown
+    const links=nodes.filter(n=>n.tag==='a' && n.parentClass==='list-sitess-search')
+    if(!links.length) {
+      if(!list[0].text.includes('لا يوجد شيئ عما تبحث عنه'))ambiguous=true
+      continue
+    }
+    if(links.length%2)return unknown
+    for(let i=0;i<links.length;i+=2) {
+      const out=links[i], card=links[i+1]
+      if(out.a.class!=='global-icon' || card.a.class!=='anch-sitess' || !card.text)return unknown
+      if(!localHome(out.a.href,p,'ar')) {
+        if(possibleListing([out],p))ambiguous=true
+        continue
+      }
+      const profile=card.a.href
+      if(!/^https:\/\/waslat\.com\/I\/[a-z0-9.-]+$/i.test(profile) ||
+         !authorizedHost(profile.split('/').pop().toLowerCase(),p.host))return unknown
+      const detail=await get(profile,{redirects:0})
+      if(detail.status===429)return busy(detail)
+      const visits=directoryHTML(detail,profile)?.filter(n=>n.tag==='a' && n.text==='زيارة الموقع')
+      if(visits?.length===1 && localHome(visits[0].a.href,p,'ar'))return {url}
+      return unknown
+    }
+  }
+  return proof || ambiguous ? unknown : absent
+}
+
+async function checkFirstTR(d,p,get,proof) {
+  const map=await get(d.check,{redirects:0,timeout:25000})
+  if(map.status===429)return busy(map)
+  if(map.status!==200 || map.url!==d.check || !/^(?:application|text)\/xml\b/i.test(map.headers?.['content-type']||'') ||
+     !/<urlset(?:\s|>)/i.test(map.text) || !/<\/urlset>\s*$/i.test(map.text) ||
+     /<!DOCTYPE|<!ENTITY/i.test(map.text))return unknown
+  const locs=[...map.text.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map(m=>m[1])
+  if(!locs.length || locs.length!==(map.text.match(/<url(?:\s|>)/gi)||[]).length)return unknown
+  const pages=locs.filter(s=>/^https:\/\/1st\.com\.tr\/site\/[a-z0-9-]+$/.test(s))
+  if(!pages.length)return unknown
+  const host=p.host.replace(/^www\./,'')
+  const slugs=new Set([host.split('.')[0],host.replaceAll('.','-')])
+  const candidates=pages.filter(s=>{
+    const slug=s.split('/').pop()
+    return slugs.has(slug) || slugs.has(slug.replace(/-\d+$/,''))
+  })
+  if(proof && !pages.includes(proof))return unknown
+  if(!proof && !candidates.length)return absent
+  if(!proof && candidates.length>3)return unknown
+  for(const url of proof?[proof]:candidates) {
+    const r=await get(url,{redirects:0})
+    if(r.status===429)return busy(r)
+    const nodes=directoryHTML(r,url)
+    if(!nodes)continue
+    const canonical=nodes.filter(n=>n.tag==='link' && n.a.rel==='canonical')
+    const visit=nodes.filter(n=>n.tag==='a' && n.a.class?.split(/\s+/).includes('ds-visit'))
+    if(canonical.length===1 && canonical[0].a.href===url && visit.length===1 &&
+       localHome(visit[0].a.href,p,'tr'))return {url}
+  }
+  return unknown
+}
+
+
 async function checkAIWebDir(d,p,get,proof) {
   const host=p.host.replace(/^www\./,'')
   const page='https://aiwebdir.com/site/'+host.replaceAll('.','-')
@@ -536,6 +671,10 @@ export async function verify(d,p,row={},get=http,proof='') {
     if(d.id==='yesaas')return await checkYesaas(d,p,get,proof)
     if(d.id==='linki' || d.id==='bestlinks')return await checkRecent(d,p,get,proof)
     if(d.id==='morfeo')return await checkMorfeo(d,p,get,proof)
+    if(d.id==='surfsk')return await checkSurf(d,p,get,proof)
+    if(d.id==='lisaalinkki')return await checkFinnish(d,p,get,proof)
+    if(d.id==='waslat')return await checkWaslat(d,p,get,proof)
+    if(d.id==='firsttr')return await checkFirstTR(d,p,get,proof)
     if(d.id==='aiwebdir')return await checkAIWebDir(d,p,get,proof)
     if(d.id==='builtindie')return await checkBuilt(d,p,get,proof)
     if(d.id==='sihao')return await checkSihao(d,p,get,proof)

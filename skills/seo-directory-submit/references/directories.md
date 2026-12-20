@@ -100,6 +100,10 @@ Client-browser rules describe fields and expected evidence. Confirm the exact cu
 | 76 | [Linki.hu](https://linki.hu/ajanlas) | `linki` | Client browser | reviewed | [check](https://linki.hu/ajanlas) | hu or hu-alternate | host | 1 | 2026-12-20 |
 | 77 | [Best-Links.ru](https://best-links.ru/add/) | `bestlinks` | Client browser | reviewed | [check](https://best-links.ru/add/) | ru or ru-alternate | url, description | 2 | 2026-12-20 |
 | 78 | [Morfeo.cz](https://www.morfeo.cz/pridat-projekt/nova) | `morfeo` | Client browser | reviewed | [check](https://www.morfeo.cz/jak-to-funguje) | cs or cs-alternate | url, name, category, tagline, description, tags, pricing, platforms | 1 | 2026-12-20 |
+| 79 | [Surf.sk](https://www.surf.sk/pridaj-stranku) | `surfsk` | Client browser | reviewed | [check](https://www.surf.sk/pridaj-stranku) | sk or sk-alternate | title, link, katalog_category_id | 2 | 2026-12-20 |
+| 80 | [Lisää linkki](https://lisaalinkki.fi/) | `lisaalinkki` | Client browser | reviewed | [check](https://lisaalinkki.fi/ohjeet/) | fi or fi-alternate | url, otsikko, t1, kuvaus | 2 | 2026-12-20 |
+| 81 | [1st.com.tr](https://1st.com.tr/oner) | `firsttr` | Client browser | reviewed | [check](https://1st.com.tr/kosullar) | tr or tr-alternate | url | 1 | 2026-12-20 |
+| 82 | [Waslat](https://waslat.com/user/create-sites) | `waslat` | Client browser | reviewed | [check](https://waslat.com/user/create-sites) | ar or ar-alternate | site_name, href, title, description, keyword, tags, category | 2 | 2026-12-20 |
 
 ## Provider instructions
 
@@ -579,3 +583,27 @@ Client-browser rules describe fields and expected evidence. Confirm the exact cu
 - Check `https://www.morfeo.cz/objevovat`
 - Receipt signal `A new Projekt odeslán k posouzení confirmation after Odeslat projekt`
 - Use the guest flow for projects serving Czech readers. Check the full catalog and the brand before submission. Review the generated Czech content, price and platform against the live site. The editorial target is 24 hours. Require a unique catalog card and matching Navštívit web link on its public profile.
+
+### Surf.sk
+
+- Check `https://katalog.surf.sk/hladat?q={host}`
+- Receipt signal `Ďakujeme, návrh sme prijali after sending the suggestion`
+- Confirm useful Slovak content. Check domain and name against catalog search, including a known positive example. Choose an accurate category and leave the optional email blank. Require a public listing link to the same website. No fixed review time.
+
+### Lisää linkki
+
+- Check `https://lisaalinkki.fi/`
+- Receipt signal `Linkkiehdotuksesi on vastaanotettu after the final form`
+- Finnish-language websites only. Check recent entries and relevant tags. Continue only with a blank new entry for the correct URL. Never edit an existing record. Verify a public title and displayed address linking to the same site on the recent list or a tag page. No fixed review time.
+
+### 1st.com.tr
+
+- Check `https://1st.com.tr/sitemap.xml`
+- Receipt signal `Öneriniz sıraya alındı after sending the URL`
+- Choose a site useful to Turkish readers. Check domain, name and sitemap before suggesting the homepage URL. Review typically takes 24 to 72 hours. Verify a sitemap entry, canonical public profile and matching visit link. A queued suggestion alone is pending.
+
+### Waslat
+
+- Check `https://waslat.com/search?q={host}`
+- Receipt signal `تم اضافة الموقع وهو في حالة انتظار المشرف للموافقة عليه after saving the guest form`
+- Confirm useful Arabic content. Check the full domain and brand in site search using a known public listing as a control. Use the global country option for a global site. Avoid paid article packages. Require a public search result and its matching visit link on the directory profile. No fixed review time.

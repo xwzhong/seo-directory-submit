@@ -191,12 +191,19 @@ export async function profile(host, get=http) {
   const lang=tags('html')[0]?.a.lang?.split('-')[0]?.toLowerCase() || (/[\u4e00-\u9fff]/.test(text)?'zh':'en')
   const tool=['ai','development','productivity','software','design'].includes(category)
   const features=['general',category,lang]
-  const localizations=new Set(['zh','hu','ru','cs'])
+  const languageURLs={}
+  const localizations=new Set(['zh','hu','ru','cs','sk','fi','tr','ar'])
   for(const {a} of tags('link')) {
     const code=a.hreflang?.toLowerCase().split('-')[0]
     if(!localizations.has(code) || !/\balternate\b/i.test(a.rel) || !a.href)continue
     try {
-      if(authorizedHost(cleanURL(new URL(a.href,final)).hostname,host)){
+      const alternate=cleanURL(new URL(a.href,final))
+      if(authorizedHost(alternate.hostname,host)){
+        if(['sk','fi','tr','ar'].includes(code)){
+          if(alternate.search || alternate.hash ||
+             !new RegExp('^/'+code+'(?:-[a-z]{2})?/?$','i').test(alternate.pathname))continue
+          languageURLs[code]=alternate.href
+        }
         features.push(code+'-alternate')
         localizations.delete(code)
       }
@@ -231,5 +238,5 @@ export async function profile(host, get=http) {
   if(/\b(just launched|newly launched)\b|刚刚上线|全新上线/i.test(text)) features.push('launch')
   const safe=s=>s.replace(/[\x00-\x1f\x7f]/g,' ').replace(/[\w.+-]+@[\w.-]+\.\w+/g,'').trim()
   return {host,url:final.href,name:safe(name).slice(0,120),description:safe(description).slice(0,800),
-    category,lang,features:[...new Set(features)],references}
+    category,lang,features:[...new Set(features)],references,languageURLs}
 }

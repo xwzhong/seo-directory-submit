@@ -1706,5 +1706,100 @@
     "fee": "reviewed",
     "consent": "check",
     "terms": "https://www.morfeo.cz/jak-to-funguje"
+  },
+  {
+    "id": "surfsk",
+    "name": "Surf.sk",
+    "mode": "agent",
+    "submit": "https://www.surf.sk/pridaj-stranku",
+    "language": "sk",
+    "requires": [
+      "sk or sk-alternate"
+    ],
+    "fields": {
+      "title": "title",
+      "link": "url",
+      "katalog_category_id": "category"
+    },
+    "check": "https://katalog.surf.sk/hladat?q={host}",
+    "receipt": "Ďakujeme, návrh sme prijali after sending the suggestion",
+    "verification": "Confirm useful Slovak content. Check domain and name against catalog search, including a known positive example. Choose an accurate category and leave the optional email blank. Require a public listing link to the same website. No fixed review time.",
+    "days": 2,
+    "reviewed": "2026-12-20",
+    "fee": "reviewed",
+    "consent": "check",
+    "terms": "https://www.surf.sk/pridaj-stranku"
+  },
+  {
+    "id": "lisaalinkki",
+    "name": "Lisää linkki",
+    "mode": "agent",
+    "submit": "https://lisaalinkki.fi/",
+    "language": "fi",
+    "requires": [
+      "fi or fi-alternate"
+    ],
+    "fields": {
+      "url": "url",
+      "otsikko": "title",
+      "t1": "keyword",
+      "kuvaus": "description"
+    },
+    "check": "https://lisaalinkki.fi/",
+    "receipt": "Linkkiehdotuksesi on vastaanotettu after the final form",
+    "verification": "Finnish-language websites only. Check recent entries and relevant tags. Continue only with a blank new entry for the correct URL. Never edit an existing record. Verify a public title and displayed address linking to the same site on the recent list or a tag page. No fixed review time.",
+    "days": 2,
+    "reviewed": "2026-12-20",
+    "fee": "reviewed",
+    "consent": "check",
+    "terms": "https://lisaalinkki.fi/ohjeet/"
+  },
+  {
+    "id": "firsttr",
+    "name": "1st.com.tr",
+    "mode": "agent",
+    "submit": "https://1st.com.tr/oner",
+    "language": "tr",
+    "requires": [
+      "tr or tr-alternate"
+    ],
+    "fields": {
+      "url": "url"
+    },
+    "check": "https://1st.com.tr/sitemap.xml",
+    "receipt": "Öneriniz sıraya alındı after sending the URL",
+    "verification": "Choose a site useful to Turkish readers. Check domain, name and sitemap before suggesting the homepage URL. Review typically takes 24 to 72 hours. Verify a sitemap entry, canonical public profile and matching visit link. A queued suggestion alone is pending.",
+    "days": 1,
+    "reviewed": "2026-12-20",
+    "fee": "reviewed",
+    "consent": "check",
+    "terms": "https://1st.com.tr/kosullar"
+  },
+  {
+    "id": "waslat",
+    "name": "Waslat",
+    "mode": "agent",
+    "submit": "https://waslat.com/user/create-sites",
+    "language": "ar",
+    "requires": [
+      "ar or ar-alternate"
+    ],
+    "fields": {
+      "site_name": "name",
+      "href": "url",
+      "title": "title",
+      "description": "description",
+      "keyword": "keywords",
+      "tags": "tags",
+      "category": "category"
+    },
+    "check": "https://waslat.com/search?q={host}",
+    "receipt": "تم اضافة الموقع وهو في حالة انتظار المشرف للموافقة عليه after saving the guest form",
+    "verification": "Confirm useful Arabic content. Check the full domain and brand in site search using a known public listing as a control. Use the global country option for a global site. Avoid paid article packages. Require a public search result and its matching visit link on the directory profile. No fixed review time.",
+    "days": 2,
+    "reviewed": "2026-12-20",
+    "fee": "reviewed",
+    "consent": "check",
+    "terms": "https://waslat.com/user/create-sites"
   }
 ]

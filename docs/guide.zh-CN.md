@@ -31,7 +31,7 @@ npx skills add xwzhong/seo-directory-submit -g
 ### WorkBuddy
 
 1. 下载 [v1.0.2 正式版技能 ZIP](https://github.com/xwzhong/seo-directory-submit/releases/download/v1.0.2/seo-directory-submit-v1.0.2.zip) 和 [SHA-256 校验文件](https://github.com/xwzhong/seo-directory-submit/releases/download/v1.0.2/seo-directory-submit-v1.0.2.zip.sha256)。
-2. 导入前核对摘要，确认压缩包根目录有 `SKILL.md`。如需从当前源码构建 v1.0.10，在仓库根目录使用 Python 3.10 或更高版本运行 `python scripts/package.py`，即可生成 `dist/seo-directory-submit-v1.0.10.zip` 和对应的 `.sha256` 校验文件。
+2. 导入前核对摘要，确认压缩包根目录有 `SKILL.md`。如需从当前源码构建 v1.0.11，在仓库根目录使用 Python 3.10 或更高版本运行 `python scripts/package.py`，即可生成 `dist/seo-directory-submit-v1.0.11.zip` 和对应的 `.sha256` 校验文件。
 3. 在 WorkBuddy 中进入 **技能 → 添加技能 → 上传技能**，选择生成的技能包。详见 [WorkBuddy 官方上传说明](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)。
 
 ### 手动复制
@@ -51,17 +51,19 @@ npx skills add xwzhong/seo-directory-submit -g
 | 其他兼容目标 | GitHub Copilot、Gemini CLI、OpenCode、Windsurf、Cline、Antigravity、Kiro CLI |
 | 更多兼容目标 | CodeBuddy、Qwen Code、Kimi Code CLI、Qoder、Trae、OpenClaw、Roo Code、Amp、Goose |
 
-实投后已核实 Sites on Top、Listicle、Listed Startups、Canopy Launches、Yesaas、NETCITY LINK 和 built.indie 的公开条目。Site Stumble、Startup Alternatives、巴中信息港、デザインのこと、The Vibing Library、四好导航、AI Web Directory、Linki.hu、Best-Links.ru 和 Morfeo.cz 均已确认受理，公开收录还需复查。实投未覆盖全部 78 家目录。客户端识别技能后，还需允许运行 Node.js、访问 HTTPS、保存本地记录。部分渠道要求浏览器操作权限，开启定时复查还需要本机调度权限。如果 Windows 账户无法创建计划任务，可以手动执行只读复查。
+实投后已核实 Sites on Top、Listicle、Listed Startups、Canopy Launches、Yesaas、NETCITY LINK、built.indie 和 1st.com.tr 的公开条目。Site Stumble、Startup Alternatives、巴中信息港、デザインのこと、The Vibing Library、四好导航、AI Web Directory、Linki.hu、Best-Links.ru、Morfeo.cz、Surf.sk、Lisää linkki 和 Waslat 均已确认受理，公开收录还需复查。实投未覆盖全部 82 家目录。客户端识别技能后，还需允许运行 Node.js、访问 HTTPS、保存本地记录。部分渠道要求浏览器操作权限，开启定时复查还需要本机调度权限。如果 Windows 账户无法创建计划任务，可以手动执行只读复查。
 
 初次使用可以说“预览 example.com 适合哪些免费导航站，不投稿”。把示例域名换成你的网站。预览会根据首页和本地规则筛选，能否提交还取决于实际表单和现行条款。
 
 ## 如何筛选导航站
 
-[清单](../skills/seo-directory-submit/references/directories.md)中，**46 家**有既往免费投稿路径记录，另有 **32 家**在公开页面明确提供免费选项。部分平台另有付费加速服务，智能体只使用免费渠道。
+[清单](../skills/seo-directory-submit/references/directories.md)中，**50 家**有既往免费投稿路径记录，另有 **32 家**在公开页面明确提供免费选项。部分平台另有付费加速服务，智能体只使用免费渠道。
 
 [Listed Startups](https://listedstartups.com/docs/agents) 可以即时发布产品。技能会在发布前校验产品网址，再通过条目标识核对公开记录。[Canopy Launches](https://canopystack.dev/launches) 只保留最新 500 条记录，要求搜索引擎不索引目录，并为外链添加 nofollow 标记。已确认的条目也可能过期。
 
 [built.indie](https://built.indie.pit.world/help) 可即时公开产品。预览和发布时均只发送首页网址。公开搜索与产品接口均确认条目已上线并指向该首页后，才会计为收录。无需添加徽章或认领所有权。
+
+[Surf.sk](https://www.surf.sk/pridaj-stranku)、[Lisää linkki](https://lisaalinkki.fi/ohjeet/) 和 [1st.com.tr](https://1st.com.tr/oner) 分别优先选择斯洛伐克语、芬兰语和土耳其语首页。提交前确认页面对当地读者有用。Surf.sk 需要标题、网址和分类。Lisää linkki 在网址确认后需要标题、标签和简短介绍。1st.com.tr 只需网址。分别核验公开搜索结果、目录链接和详情页官网链接。[Waslat](https://waslat.com/user/create-sites) 接受阿拉伯语推荐。查重时同时搜索公开站名和域名，并核对详情页的官网链接。
 
 [Linki.hu](https://linki.hu/ajanlas) 只需域名，适合对匈牙利读者有用的网站。[Best-Links.ru](https://best-links.ru/add/) 接受网址和简短的俄语推荐。[Morfeo.cz](https://www.morfeo.cz/pridat-projekt/nova) 会生成捷克语草稿。提交前核实对应语言页面，按名称和域名查重。Linki.hu 和 Best-Links.ru 的条目离开最新列表后，可用公开分类页举证。Morfeo.cz 需同时核实目录卡片和项目详情页的官网链接。
 
@@ -84,7 +86,7 @@ npx skills add xwzhong/seo-directory-submit -g
 |---|---:|---|
 | 官方 API | 8 | Node.js 向对应平台发送必要的公开信息。 |
 | Playwright 表单 | 20 | 使用独立的临时浏览器会话填写适配的表单。 |
-| 客户端浏览器 | 50 | 由智能体通过浏览器工具核对并提交。单独运行命令行时，这些渠道会标为等待客户端处理。 |
+| 客户端浏览器 | 54 | 由智能体通过浏览器工具核对并提交。单独运行命令行时，这些渠道会标为等待客户端处理。 |
 
 ### 投稿授权与素材
 
