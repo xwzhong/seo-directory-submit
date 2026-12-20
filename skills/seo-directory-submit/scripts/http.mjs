@@ -191,11 +191,17 @@ export async function profile(host, get=http) {
   const lang=tags('html')[0]?.a.lang?.split('-')[0]?.toLowerCase() || (/[\u4e00-\u9fff]/.test(text)?'zh':'en')
   const tool=['ai','development','productivity','software','design'].includes(category)
   const features=['general',category,lang]
-  if(tags('link').some(({a})=>{
-    if(!/\balternate\b/i.test(a.rel) || !/^zh(?:-|$)/i.test(a.hreflang) || !a.href)return false
-    try { return authorizedHost(cleanURL(new URL(a.href,final)).hostname,host) }
-    catch { return false }
-  }))features.push('zh-alternate')
+  const localizations=new Set(['zh','hu','ru','cs'])
+  for(const {a} of tags('link')) {
+    const code=a.hreflang?.toLowerCase().split('-')[0]
+    if(!localizations.has(code) || !/\balternate\b/i.test(a.rel) || !a.href)continue
+    try {
+      if(authorizedHost(cleanURL(new URL(a.href,final)).hostname,host)){
+        features.push(code+'-alternate')
+        localizations.delete(code)
+      }
+    } catch { /* Ignore invalid or insecure alternate links. */ }
+  }
   const references=publicReferences(tags,meta,final)
   const signal=text+' '+(tags('body')[0]?.text.slice(0,1800)||'')
   for(const [tag,rule] of Object.entries(scopes))if(rule.test(signal))features.push(tag)

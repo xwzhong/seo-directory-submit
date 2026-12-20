@@ -178,6 +178,62 @@ async function launchBuilt(d,p,post) {
   return {state:'uncertain',reason:'no_receipt'}
 }
 
+function directoryHTML(r,url) {
+  if(r.status!==200 || r.url!==url || !/^text\/html\b/i.test(r.headers?.['content-type']||''))return null
+  const nodes=documentOf(r.text)
+  const body=nodes.find(n=>n.tag==='body')?.text
+  if(!body || /pending approval|private preview|awaiting moderation|access denied|checking your browser/i.test(body))return null
+  return nodes
+}
+
+// Recent lists are positive evidence only. Before reserving, the agent also
+// searches the full catalog in the browser using both domain and site name.
+async function checkRecent(d,p,get,proof) {
+  const url=proof||d.check
+  if(url!==d.check) {
+    const path=d.id==='linki'?/^\/[a-z0-9-]+(?:\/[a-z0-9-]+)?$/:/^\/category-[a-z0-9-]+\/$/
+    if(within(d,url)!==url || !path.test(new URL(url).pathname))return unknown
+  }
+  const r=await get(url,{redirects:0})
+  if(r.status===429)return busy(r)
+  const nodes=directoryHTML(r,url)
+  if(!nodes)return unknown
+  const links=nodes.filter(n=>n.tag==='a' && n.a.href && n.text)
+  if(d.id==='linki') {
+    const canonical=nodes.filter(n=>n.tag==='link' && n.a.rel==='canonical')
+    const rows=links.filter(n=>n.a.class?.split(/\s+/).includes('link-row') && /^https?:\/\//i.test(n.a.href))
+    if(canonical.length!==1 || canonical[0].a.href!==url || !rows.length)return unknown
+    return rows.some(n=>sameHome(n.a.href,p))?{url}:absent
+  }
+  // The directory publishes the destination as text with spacing around
+  // dots. Match its heading and URL row, without following tracking redirects.
+  const titles=new Set(links.filter(n=>n.parentClass==='part' && /^\/url\d+\/$/.test(n.a.href)).map(n=>n.a.href))
+  const rows=links.filter(n=>n.parentClass==='url' && titles.has(n.a.href))
+  if(!rows.length)return unknown
+  return rows.some(n=>sameHome(n.text.replace(/\s*\.\s*/g,'.'),p))?{url}:absent
+}
+
+async function checkMorfeo(d,p,get,proof) {
+  const r=await get(d.check,{redirects:0,timeout:25000})
+  if(r.status===429)return busy(r)
+  const nodes=directoryHTML(r,d.check)
+  if(!nodes)return unknown
+  const count=Number(nodes.find(n=>n.tag==='body').text.match(/\b(\d+)\s+projekt(?:ů|y)?\s/i)?.[1])
+  const cards=nodes.filter(n=>n.tag==='a' && n.a.class?.split(/\s+/).includes('project-card'))
+  if(!count || cards.length!==count || new Set(cards.map(n=>n.a.href)).size!==count ||
+     cards.some(n=>!/^\/projekt\/[a-z0-9-]+$/.test(n.a.href)))return unknown
+  const hits=cards.filter(n=>n.text.toLowerCase().split(/\s+/).some(word=>
+    authorizedHost(word.split('/')[0],p.host)))
+  if(!hits.length)return proof?unknown:absent
+  if(hits.length!==1)return unknown
+  const url=new URL(hits[0].a.href,d.check).href
+  if(proof && proof!==url)return unknown
+  const detail=await get(url,{redirects:0})
+  if(detail.status===429)return busy(detail)
+  const out=directoryHTML(detail,url)?.filter(n=>n.tag==='a' && n.text==='Navštívit web')
+  return out?.length===1 && sameHome(out[0].a.href,p)?{url}:unknown
+}
+
 async function checkAIWebDir(d,p,get,proof) {
   const host=p.host.replace(/^www\./,'')
   const page='https://aiwebdir.com/site/'+host.replaceAll('.','-')
@@ -478,6 +534,8 @@ export async function verify(d,p,row={},get=http,proof='') {
   try {
     if(d.id==='sitesontop')return await checkSitesOnTop(d,p,get,proof)
     if(d.id==='yesaas')return await checkYesaas(d,p,get,proof)
+    if(d.id==='linki' || d.id==='bestlinks')return await checkRecent(d,p,get,proof)
+    if(d.id==='morfeo')return await checkMorfeo(d,p,get,proof)
     if(d.id==='aiwebdir')return await checkAIWebDir(d,p,get,proof)
     if(d.id==='builtindie')return await checkBuilt(d,p,get,proof)
     if(d.id==='sihao')return await checkSihao(d,p,get,proof)

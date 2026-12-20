@@ -97,6 +97,9 @@ Client-browser rules describe fields and expected evidence. Confirm the exact cu
 | 73 | [四好导航](https://www.4hao.com/submit) | `sihao` | Client browser | reviewed | [display](https://www.4hao.com/terms) | zh or zh-alternate | name, url, description | 7 | 2026-12-20 |
 | 74 | [AI Web Directory](https://aiwebdir.com/submit) | `aiwebdir` | Client browser | reviewed | check | general | host | 1 | 2026-12-20 |
 | 75 | [built.indie](https://built.indie.pit.world/api/v1/products) | `builtindie` | API | reviewed | [check](https://profullstack.com/terms) | tool or messaging-app | url | 1 | 2026-12-20 |
+| 76 | [Linki.hu](https://linki.hu/ajanlas) | `linki` | Client browser | reviewed | [check](https://linki.hu/ajanlas) | hu or hu-alternate | host | 1 | 2026-12-20 |
+| 77 | [Best-Links.ru](https://best-links.ru/add/) | `bestlinks` | Client browser | reviewed | [check](https://best-links.ru/add/) | ru or ru-alternate | url, description | 2 | 2026-12-20 |
+| 78 | [Morfeo.cz](https://www.morfeo.cz/pridat-projekt/nova) | `morfeo` | Client browser | reviewed | [check](https://www.morfeo.cz/jak-to-funguje) | cs or cs-alternate | url, name, category, tagline, description, tags, pricing, platforms | 1 | 2026-12-20 |
 
 ## Provider instructions
 
@@ -558,3 +561,21 @@ Client-browser rules describe fields and expected evidence. Confirm the exact cu
 - Check `https://built.indie.pit.world/api/v1/search?q={host}`
 - Receipt signal `201 with a new live product for the exact site and a matching public page URL`
 - Use only the free launch API for a working product. Verify the homepage preview first. Exclude adult content, restricted sites and drafts. Compare the public search result and product API record for the domain, homepage, live status and canonical product page. Never claim a site or install a badge.
+
+### Linki.hu
+
+- Check `https://linki.hu/frissen-felvett`
+- Receipt signal `After sending, the form is replaced by a thank-you screen with Ajánlok még egyet and Vissza a főoldalra`
+- Confirm a useful Hungarian experience. Check the latest entries and search the full directory for the domain and name with a known positive control. Send the domain only. Review usually takes one or two days. Require a matching link-row homepage on a canonical recent or category page.
+
+### Best-Links.ru
+
+- Check `https://best-links.ru/`
+- Receipt signal `The editor reports Сообщение отправлено! after sending the recommendation`
+- For distinctive, original sites useful to Russian readers. Check a known listing and then search the domain and name at https://best-links.ru/search/. Use the single recommendation field. Confirm the published URL label and heading refer to the same entry on the homepage or category page. No review deadline is promised.
+
+### Morfeo.cz
+
+- Check `https://www.morfeo.cz/objevovat`
+- Receipt signal `A new Projekt odeslán k posouzení confirmation after Odeslat projekt`
+- Use the guest flow for projects serving Czech readers. Check the full catalog and the brand before submission. Review the generated Czech content, price and platform against the live site. The editorial target is 24 hours. Require a unique catalog card and matching Navštívit web link on its public profile.

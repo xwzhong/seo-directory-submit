@@ -22,10 +22,10 @@ const publicUrl='https://techtools.cz/launchpad-api/tools/42'
 const opts=db=>({host,dirs:[first],db,action:'submit',getProfile:async()=>site,
   lookup:async()=>({result:'not_seen'}),api:async()=>accepted,forms:{close(){}}})
 
-test('catalog contains 75 distinct free routes with public evidence rules',()=>{
-  assert.equal(catalog.length,75)
-  assert.equal(new Set(catalog.map(d=>new URL(d.submit).hostname)).size,75)
-  assert.deepEqual(['api','form','agent'].map(mode=>catalog.filter(d=>d.mode===mode).length),[8,20,47])
+test('catalog contains 78 distinct free routes with public evidence rules',()=>{
+  assert.equal(catalog.length,78)
+  assert.equal(new Set(catalog.map(d=>new URL(d.submit).hostname)).size,78)
+  assert.deepEqual(['api','form','agent'].map(mode=>catalog.filter(d=>d.mode===mode).length),[8,20,50])
   assert.equal(new Set(catalog.map(x=>x.id)).size,catalog.length)
   for(const d of catalog){
     assert.match(d.id,/^[a-z0-9-]+$/)
@@ -850,4 +850,70 @@ test('built.indie requires a matching public search and live product record',asy
     for(let i=0;i<2;i++)assert.equal((await run(args)).preexisting,1)
     assert.equal(posts,0)
   }finally{db.close()}
+})
+
+test('localized routes require the correct language or a same-site alternate and reserve only once',async()=>{
+  for(const [id,lang] of [['linki','hu'],['bestlinks','ru'],['morfeo','cs']]){
+    const d=by(id)
+    const get=async href=>profile(host,async()=>html('<html lang="en"><head><title>Example</title>'+
+      '<link rel="alternate" hreflang="'+lang+'-XX" href="'+href+'"></head><body><p>'+
+      'A site with information for local readers in their own language.</p></body></html>'))
+    assert.equal(eligible(d,await get('https://other.org/')),'not_a_fit')
+    assert.equal(eligible(d,await get('http://example.org/')),'not_a_fit')
+    const local=await get('/'+lang+'/')
+    assert.equal(eligible(d,local),'')
+    assert.equal(eligible(d,{...site,features:[lang]}),'')
+    const db=new Ledger(':memory:')
+    try{
+      const setup={...opts(db),dirs:[d],action:'begin-form',checked:true,getProfile:async()=>local}
+      assert.equal((await run(setup)).ready,true)
+      assert.ok(db.finish(host,d,{state:'submitted',reason:'client_accepted'}))
+      assert.equal((await run(setup)).ready,false)
+      assert.equal(db.report(host,[d]).listed,0)
+    }finally{db.close()}
+  }
+})
+
+test('Linki.hu checks canonical directory rows and ignores unrelated and pending links',async()=>{
+  const d=by('linki'),cat='https://linki.hu/eletmod'
+  const page=(href,url=d.check)=>html('<link rel="canonical" href="'+url+'"><a class="link-row" href="'+href+
+    '">Example</a><a href="'+base+'">Footer</a>',url)
+  assert.deepEqual(await verify(d,site,{},async()=>page(base)),{url:d.check})
+  assert.deepEqual(await verify(d,site,{},async()=>page(base,cat),cat),{url:cat})
+  for(const href of [base+'draft','https://other.org/','https://example.org.evil.org/'])
+    assert.equal((await verify(d,site,{},async()=>page(href))).result,'not_seen')
+  for(const res of [html('<p>Thanks</p>',d.check),page(base,cat),{...page(base,cat),url:d.check},
+    {...page(base),text:page(base).text+'pending approval'}])
+    assert.equal((await verify(d,site,{},async()=>res)).result,'unavailable')
+})
+
+test('Best-Links checks matching title and address rows without following tracking links',async()=>{
+  const d=by('bestlinks')
+  const page=(text,id='42')=>html('<h1 class="part"><a href="/url42/">Example</a></h1>'+
+    '<p class="url"><a href="/url'+id+'/">'+text+'</a></p>',d.check)
+  const calls=[]
+  assert.deepEqual(await verify(d,site,{},async u=>{calls.push(u);return page('https://example .org')}),{url:d.check})
+  assert.deepEqual(calls,[d.check])
+  assert.equal((await verify(d,site,{},async()=>page(base,'41'))).result,'unavailable')
+  assert.equal((await verify(d,site,{},async()=>page('https://example.org.evil.org'))).result,'not_seen')
+  for(const channel of [d,by('linki'),by('morfeo')]){
+    let requested=false
+    await verify(channel,site,{},async u=>{if(u!==channel.check)requested=true;return html('',u)},'https://evil.org/')
+    assert.equal(requested,false)
+    assert.equal((await verify(channel,site,{},async()=>({status:429,headers:{'retry-after':'61'}}))).wait,61)
+  }
+})
+
+test('Morfeo requires a complete catalog and the matching public website on a unique project',async()=>{
+  const d=by('morfeo'),url='https://www.morfeo.cz/projekt/demo'
+  const card=(slug,domain)=>'<a class="project-card" href="/projekt/'+slug+'">Project '+domain+' More</a>'
+  const list=(domain=host,extra='')=>html('2 projekty '+card('demo',domain)+card('other','other.org')+extra,d.check)
+  const detail=(href=base)=>html('<a href="'+base+'">Footer</a><a href="'+href+'">Navštívit web</a>',url)
+  const get=(a,b)=>async u=>u===d.check?a:b
+  assert.deepEqual(await verify(d,site,{},get(list(),detail())),{url})
+  assert.equal((await verify(d,site,{},get(list('example.org.evil.org')))).result,'not_seen')
+  for(const [a,b] of [[list(),detail(base+'blog')],[list(),detail('https://other.org/')],
+    [list(host,card('again',host)),detail()],[html('2 projekty '+card('one',host),d.check),detail()],
+    [list('other.org'),detail()],[list(),{...detail(),url:url+'?preview=1'}]])
+    assert.equal((await verify(d,site,{},get(a,b),url)).result,'unavailable')
 })

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.10 (2026-12-20)
+
+- Added Linki.hu, Best-Links.ru and Morfeo.cz after live acknowledgments, bringing the catalog to 78 free submission routes.
+- Check the relevant localized website and existing entries before submitting through an agent browser. Verify public listings separately from editorial acknowledgments.
+
 ## 1.0.9 (2026-12-20)
 
 - Added AI Web Directory and built.indie, bringing the catalog to 75 free routes. Check generated previews against a real language version of the website before submission.

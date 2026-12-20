@@ -6,15 +6,15 @@
 </p>
 
 <p align="center">
-  <a href="../../skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-75-087F71" alt="Diretórios"></a>
-  <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.9-4C6380" alt="Versão"></a>
+  <a href="../../skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-78-087F71" alt="Diretórios"></a>
+  <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.10-4C6380" alt="Versão"></a>
   <a href="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml"><img src="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg" alt="Testes"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="Licença"></a>
 </p>
 
 **Envie seu site a diretórios gratuitos com um único pedido e acompanhe quais páginas foram publicadas.**
 
-Informe seu domínio ao Codex, Claude Code ou Cursor. O agente seleciona os diretórios mais adequados entre [75 opções](../../skills/seo-directory-submit/references/directories.md), preenche os formulários com os dados da página inicial pública e traz os links para você conferir.
+Informe seu domínio ao Codex, Claude Code ou Cursor. O agente seleciona os diretórios mais adequados entre [78 opções](../../skills/seo-directory-submit/references/directories.md), preenche os formulários com os dados da página inicial pública e traz os links para você conferir.
 
 Não é preciso criar contas nos diretórios, fornecer e-mail ou usar chaves de API. Retome o trabalho sem manter uma planilha.
 
@@ -76,9 +76,9 @@ O agente considera idioma, tema e funcionalidades. Clique no nome de um diretór
 | Site em chinês | [中文导航](../../skills/seo-directory-submit/references/directories.md#中文导航), [35 导航](../../skills/seo-directory-submit/references/directories.md#35-导航), [星云导航](../../skills/seo-directory-submit/references/directories.md#星云导航) |
 | Projeto de web design | [Navbar Gallery](../../skills/seo-directory-submit/references/directories.md#navbar-gallery), [Footer](../../skills/seo-directory-submit/references/directories.md#footer), [HOVERSTAT.ES](../../skills/seo-directory-submit/references/directories.md#hoverstates) |
 
-[Ver os 75 diretórios](../../skills/seo-directory-submit/references/directories.md) · [Critérios de seleção (em inglês)](../../docs/guide.md#directory-selection)
+[Ver os 78 diretórios](../../skills/seo-directory-submit/references/directories.md) · [Critérios de seleção (em inglês)](../../docs/guide.md#directory-selection)
 
-O catálogo inclui **8 APIs**, **20 formulários via Playwright** e **47 formulários tratados pelo navegador do agente**. A disponibilidade depende do seu site, das regras atuais e das ferramentas do agente.
+O catálogo inclui **8 APIs**, **20 formulários via Playwright** e **50 formulários tratados pelo navegador do agente**. A disponibilidade depende do seu site, das regras atuais e das ferramentas do agente.
 
 ## Privacidade e limites
 

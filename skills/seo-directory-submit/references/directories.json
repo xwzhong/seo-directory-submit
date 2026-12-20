@@ -1638,5 +1638,73 @@
     "fee": "reviewed",
     "consent": "check",
     "terms": "https://profullstack.com/terms"
+  },
+  {
+    "id": "linki",
+    "name": "Linki.hu",
+    "mode": "agent",
+    "submit": "https://linki.hu/ajanlas",
+    "requires": [
+      "hu or hu-alternate"
+    ],
+    "fields": {
+      "host": "domain"
+    },
+    "check": "https://linki.hu/frissen-felvett",
+    "receipt": "After sending, the form is replaced by a thank-you screen with Ajánlok még egyet and Vissza a főoldalra",
+    "verification": "Confirm a useful Hungarian experience. Check the latest entries and search the full directory for the domain and name with a known positive control. Send the domain only. Review usually takes one or two days. Require a matching link-row homepage on a canonical recent or category page.",
+    "days": 1,
+    "reviewed": "2026-12-20",
+    "fee": "reviewed",
+    "consent": "check",
+    "terms": "https://linki.hu/ajanlas"
+  },
+  {
+    "id": "bestlinks",
+    "name": "Best-Links.ru",
+    "mode": "agent",
+    "submit": "https://best-links.ru/add/",
+    "requires": [
+      "ru or ru-alternate"
+    ],
+    "fields": {
+      "url": "url",
+      "description": "description"
+    },
+    "check": "https://best-links.ru/",
+    "receipt": "The editor reports Сообщение отправлено! after sending the recommendation",
+    "verification": "For distinctive, original sites useful to Russian readers. Check a known listing and then search the domain and name at https://best-links.ru/search/. Use the single recommendation field. Confirm the published URL label and heading refer to the same entry on the homepage or category page. No review deadline is promised.",
+    "days": 2,
+    "reviewed": "2026-12-20",
+    "fee": "reviewed",
+    "consent": "check",
+    "terms": "https://best-links.ru/add/"
+  },
+  {
+    "id": "morfeo",
+    "name": "Morfeo.cz",
+    "mode": "agent",
+    "submit": "https://www.morfeo.cz/pridat-projekt/nova",
+    "requires": [
+      "cs or cs-alternate"
+    ],
+    "fields": {
+      "url": "url",
+      "name": "name",
+      "category": "category",
+      "tagline": "description",
+      "description": "description",
+      "tags": "tags",
+      "pricing": "pricing",
+      "platforms": "platforms"
+    },
+    "check": "https://www.morfeo.cz/objevovat",
+    "receipt": "A new Projekt odeslán k posouzení confirmation after Odeslat projekt",
+    "verification": "Use the guest flow for projects serving Czech readers. Check the full catalog and the brand before submission. Review the generated Czech content, price and platform against the live site. The editorial target is 24 hours. Require a unique catalog card and matching Navštívit web link on its public profile.",
+    "days": 1,
+    "reviewed": "2026-12-20",
+    "fee": "reviewed",
+    "consent": "check",
+    "terms": "https://www.morfeo.cz/jak-to-funguje"
   }
 ]
