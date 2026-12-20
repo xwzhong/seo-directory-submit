@@ -1511,5 +1511,27 @@
     "fee": "reviewed",
     "consent": "check",
     "terms": "https://canopystack.dev/terms"
+  },
+  {
+    "id": "yesaas",
+    "name": "Yesaas",
+    "mode": "form",
+    "submit": "https://yesaas.com/submit/",
+    "requires": [
+      "general"
+    ],
+    "fields": {
+      "host": "identifier",
+      "name": "name",
+      "description": "description"
+    },
+    "check": "https://yesaas.com/website/{host}/",
+    "receipt": "^.+ reviews$",
+    "verification": "Add one website only. No ratings, reviews, outreach or bulk submissions. Yesaas merges subdomains. Use a two-label domain with optional www and a factual description of at most 300 characters. Require both a missing profile and an empty exact domain search. Confirm a 303 redirect to the profile and verify its canonical URL and primary outbound link independently.",
+    "days": 1,
+    "reviewed": "2026-12-20",
+    "fee": "reviewed",
+    "consent": "check",
+    "terms": "https://yesaas.com/terms/"
   }
 ]

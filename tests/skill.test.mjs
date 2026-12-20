@@ -22,10 +22,10 @@ const publicUrl='https://techtools.cz/launchpad-api/tools/42'
 const opts=db=>({host,dirs:[first],db,action:'submit',getProfile:async()=>site,
   lookup:async()=>({result:'not_seen'}),api:async()=>accepted,forms:{close(){}}})
 
-test('catalog contains 69 distinct free routes with public evidence rules',()=>{
-  assert.equal(catalog.length,69)
-  assert.equal(new Set(catalog.map(d=>new URL(d.submit).hostname)).size,69)
-  assert.deepEqual(['api','form','agent'].map(mode=>catalog.filter(d=>d.mode===mode).length),[6,18,45])
+test('catalog contains 70 distinct free routes with public evidence rules',()=>{
+  assert.equal(catalog.length,70)
+  assert.equal(new Set(catalog.map(d=>new URL(d.submit).hostname)).size,70)
+  assert.deepEqual(['api','form','agent'].map(mode=>catalog.filter(d=>d.mode===mode).length),[6,19,45])
   assert.equal(new Set(catalog.map(x=>x.id)).size,catalog.length)
   for(const d of catalog){
     assert.match(d.id,/^[a-z0-9-]+$/)
@@ -610,4 +610,48 @@ test('Listed Startups can find a hyphenated domain with no saved record or produ
   assert.deepEqual(await verify(d,p,{},async()=>search([other])),{result:'not_seen'})
   const partial=apiJSON({listings:[other],total_count:12,has_more:true})
   assert.deepEqual(await verify(d,p,{},async()=>partial),{result:'unavailable'})
+})
+
+test('Yesaas accepts only a canonical profile with a matching primary website',async()=>{
+  const d=by('yesaas')
+  const page='https://yesaas.com/website/example.org/'
+  const card=(destination=base,canonical=page)=>html(
+    '<link rel="canonical" href="'+canonical+'"><h1>Demo reviews</h1>'+
+    '<a class="profile-address" href="'+destination+'">example.org</a><footer><a href="'+base+'">footer</a></footer>',page)
+  const check=(r,proof='')=>verify(d,site,{},async url=>{assert.equal(url,page);return r},proof)
+  assert.deepEqual(await check(card(base+'?utm_source=yesaas.com')),{url:page})
+  assert.deepEqual(await check(card(),page),{url:page})
+  const www={...site,host:'www.example.org',url:'https://www.example.org/'}
+  assert.deepEqual(await verify(d,www,{},async url=>{
+    assert.equal(url,page)
+    return card(www.url)
+  }),{url:page})
+  for(const r of [card('https://other.org/'),card(base,page+'preview/'),html('<h1>Demo reviews</h1>',page),
+    {...card(),url:page+'?draft=1'}, {...card(),status:503}]){
+    const status=await check(r)
+    assert.ok(!status.url && status.result!=='not_seen')
+  }
+  assert.ok(!(await check(card(),page+'?token=private')).url)
+  assert.equal((await check({...card(),status:429})).result,'limited')
+  assert.equal(eligible(d,{...site,host:'app.example.org',url:'https://app.example.org/'}),'not_a_fit')
+  assert.equal(eligible(d,{...site,description:'x'.repeat(301)}),'insufficient_metadata')
+  assert.equal(eligible(d,site),'')
+})
+
+test('Yesaas needs both a missing profile and a domain-specific empty search before sending',async()=>{
+  const d=by('yesaas'),page='https://yesaas.com/website/example.org/'
+  const search='https://yesaas.com/explore/?q=example.org'
+  const check=(query,count)=>verify(d,site,{},async url=>{
+    if(url===page)return {status:404}
+    assert.equal(url,search)
+    return html('<main>Results for “'+query+'” '+count+' Sort by Featured No matching profiles</main>',search)
+  })
+  assert.deepEqual(await check(host,0),{result:'not_seen'})
+  assert.notEqual((await check('other.org',0)).result,'not_seen')
+  assert.notEqual((await check(host,1)).result,'not_seen')
+  const db=new Ledger(':memory:')
+  try{
+    await run({...opts(db),dirs:[d],forms:{close(){},send:()=>assert.fail('duplicate')},lookup:async()=>({url:page})})
+    assert.equal(db.get(host,d.id).state,'existing')
+  }finally{db.close()}
 })

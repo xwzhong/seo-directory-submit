@@ -1,3 +1,4 @@
+import { checkURL, yesaasHost } from './channels.mjs'
 import { dependency } from './runtime.mjs'
 import { cleanURL, http } from './http.mjs'
 
@@ -97,6 +98,7 @@ export class Forms {
     const origins=new Set([origin])
     if(d.id==='navbar')origins.add('https://api.navbar.gallery')
     let attempted=false,dialog='',limited=false
+    let profileRedirect=false,sentProfile=false,profileLoaded=''
     try {
       if(d.id==='linkwith' && (p.description.length<40 || p.description.length>600))return {skip:'insufficient_metadata'}
       if(d.id==='pithmark') {
@@ -111,6 +113,10 @@ export class Forms {
           req.isNavigationRequest() && u.origin!==origin ||
           !['GET','HEAD','OPTIONS'].includes(req.method()) && !(attempted && req.method()==='POST'))
           return route.abort()
+        if(d.id==='yesaas' && req.method()==='POST'){
+          if(sentProfile || u.href!==d.submit || !req.isNavigationRequest())return route.abort()
+          sentProfile=true
+        }
         await route.continue()
       })
       await context.routeWebSocket('**/*',ws=>ws.close())
@@ -118,7 +124,14 @@ export class Forms {
         dialog=e.message()
         await e.dismiss().catch(()=>{})
       })
-      page.on('response',r=>{ if(r.status()===429)limited=true })
+      page.on('response',r=>{
+        if(r.status()===429)limited=true
+        if(d.id!=='yesaas' || !sentProfile || !r.request().isNavigationRequest() || r.frame()!==page.mainFrame())return
+        if(r.request().method()==='POST' && r.url()===d.submit && r.status()===303)
+          profileRedirect=true
+        if(profileRedirect && r.request().method()==='GET')
+          profileLoaded=r.status()===200?r.url():''
+      })
       const entry=await page.goto(d.submit,{waitUntil:'domcontentloaded',timeout:18000})
       if(!entry?.ok()||limited)return {skip:limited?'rate_limited':'unavailable'}
       if(d.id==='weblist'||d.id==='xiaoluo') {
@@ -133,10 +146,13 @@ export class Forms {
       if(await form.count()!==1)return {skip:'form_changed'}
       const action=await form.getAttribute('action')
       if(action && !origins.has(new URL(action,page.url()).origin))return {skip:'form_changed'}
+      if(d.id==='yesaas' && (action!=='/submit/' || (await form.getAttribute('method'))?.toLowerCase()!=='post'))
+        return {skip:'form_changed'}
       if(d.id==='canopy' && (action!=='/launches' || (await form.getAttribute('method'))?.toLowerCase()!=='post'))
         return {skip:'form_changed'}
       if(d.id==='indexall')await form.getByLabel('App',{exact:true}).check()
       const values={...p,tagline:p.description.slice(0,100),pitch:p.description}
+      if(d.id==='yesaas')values.host=yesaasHost(p.host)
       if(d.id==='canopy')values.description=p.description.split(/(?<=[.!?。！？])\s+/)[0]
       for(const [key,spec] of Object.entries(d.fields)) {
         if(key==='category') {
@@ -166,7 +182,7 @@ export class Forms {
       const button=form.locator('button[type=submit],input[type=submit],button:not([type])').filter({visible:true})
       if(await button.count()!==1 || !await button.isEnabled())return {skip:'form_changed'}
       const label=await button.evaluate(b=>b.innerText||b.value)
-      const expected=d.id==='canopy'?/^List it\s*→?$/i:/submit|list (?:my|your)|suggest|send|提交|投稿|申请|收录/i
+      const expected=d.id==='yesaas'?/^Add website$/i:d.id==='canopy'?/^List it\s*→?$/i:/submit|list (?:my|your)|suggest|send|提交|投稿|申请|收录/i
       if(!expected.test(label.trim()) ||
         /pay|buy|boost|subscribe|checkout|购买|订阅|加急|登录|互换/i.test(label))return {skip:'unexpected_action'}
       const before=await page.locator('body').innerText()
@@ -180,6 +196,12 @@ export class Forms {
         await page.waitForTimeout(850)
         if(limited)return {state:'uncertain',reason:'rate_limited'}
         if(new URL(page.url()).origin!==origin)return {state:'uncertain',reason:'redirected'}
+        if(d.id==='yesaas'){
+          if(profileLoaded===checkURL(d,values) && page.url()===profileLoaded &&
+             await page.locator('h1').filter({hasText:new RegExp(d.receipt,'i')}).count()===1)
+            return {state:'submitted',reason:'confirmed_form'}
+          continue
+        }
         if(d.id==='turinglinks' && /^\/link\/\d+\/[a-zA-Z0-9-]+\/?$/.test(new URL(page.url()).pathname))
           return {state:'uncertain',reason:'detail_returned',ref:new URL(page.url()).pathname}
         const status=recognize(d,dialog+'\n'+await page.locator('body').innerText(),before)

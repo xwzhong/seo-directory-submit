@@ -109,6 +109,37 @@ async function submitSitesOnTop(d,p,post) {
   return unknown
 }
 
+// Yesaas groups subdomains on the same profile. Never add a different site's parent.
+export function yesaasHost(host) {
+  const bare=host.replace(/^www\./,'')
+  return bare.split('.').length===2?bare:''
+}
+
+async function checkYesaas(d,p,get,proof) {
+  const host=yesaasHost(p.host)
+  if(!host)return unknown
+  const url=checkURL(d,{host})
+  if(proof && proof!==url)return unknown
+  const r=await get(url,{redirects:0})
+  if(r.status===429)return busy(r)
+  if(r.status===404 && !proof){
+    const query=new URL('/explore/?q='+host,d.submit).href
+    const search=await get(query,{redirects:0})
+    if(search.status===429)return busy(search)
+    if(search.status!==200 || search.url!==query || !/^text\/html\b/i.test(search.headers?.['content-type']||''))return unknown
+    const text=documentOf(search.text).find(n=>n.tag==='body')?.text || ''
+    return text.includes('Results for “'+host+'” 0 ') && text.includes('No matching profiles')?absent:held
+  }
+  if(r.status!==200 || r.url!==url || !/^text\/html\b/i.test(r.headers?.['content-type']||''))return unknown
+  const nodes=documentOf(r.text)
+  const links=nodes.filter(n=>n.tag==='a' && n.a.class?.split(/\s+/).includes('profile-address'))
+  const canonical=nodes.filter(n=>n.tag==='link' && n.a.rel==='canonical')
+  if(canonical.length!==1 || canonical[0].a.href!==url || links.length!==1 ||
+     !nodes.some(n=>n.tag==='h1' && / reviews$/i.test(n.text)))return held
+  const dest=cleanURL(links[0].a.href)
+  return authorizedHost(dest.hostname,host) && dest.pathname==='/'?{url}:held
+}
+
 // These providers expose directory search pages or sitemaps separately from
 // public entries. Never use a search hit or an echoed query as listing proof.
 const editorial=new Set(['listicle','sitestumble','startupalternatives','designnokoto','bazhong'])
@@ -272,6 +303,7 @@ async function checkStartup(d,p,row,get,proof) {
 export async function verify(d,p,row={},get=http,proof='') {
   try {
     if(d.id==='sitesontop')return await checkSitesOnTop(d,p,get,proof)
+    if(d.id==='yesaas')return await checkYesaas(d,p,get,proof)
     if(d.id==='canopy')return await checkCanopy(d,p,get,proof)
     if(d.id==='listedstartups')return await checkStartup(d,p,row,get,proof)
     if(editorial.has(d.id))return await checkEditorial(d,p,row,get,proof)

@@ -6,15 +6,15 @@
 </p>
 
 <p align="center">
-  <a href="../../skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-69-087F71" alt="目錄數量"></a>
-  <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.6-4C6380" alt="版本"></a>
+  <a href="../../skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-70-087F71" alt="目錄數量"></a>
+  <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.7-4C6380" alt="版本"></a>
   <a href="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml"><img src="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg" alt="測試"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="授權條款"></a>
 </p>
 
 **只要提供網域名稱，就能向免費網站目錄提交資料，並取得可核對的收錄連結。**
 
-網站剛上線？告訴 Codex、Claude Code 或 Cursor 你的網域，AI 助理就會從 [69 個網站目錄](../../skills/seo-directory-submit/references/directories.md)中找出合適的選項，根據公開首頁填寫表單，並追蹤每次提交的結果。
+網站剛上線？告訴 Codex、Claude Code 或 Cursor 你的網域，AI 助理就會從 [70 個網站目錄](../../skills/seo-directory-submit/references/directories.md)中找出合適的選項，根據公開首頁填寫表單，並追蹤每次提交的結果。
 
 無須註冊目錄帳戶、提供電郵地址或 API 金鑰。進度會儲存在本機，方便你隨時繼續。
 
@@ -76,9 +76,9 @@ npx skills add xwzhong/seo-directory-submit -g
 | 中文網站 | [中文导航](../../skills/seo-directory-submit/references/directories.md#中文导航)、[35 导航](../../skills/seo-directory-submit/references/directories.md#35-导航)、[星云导航](../../skills/seo-directory-submit/references/directories.md#星云导航) |
 | 網頁設計作品 | [Navbar Gallery](../../skills/seo-directory-submit/references/directories.md#navbar-gallery)、[Footer](../../skills/seo-directory-submit/references/directories.md#footer)、[HOVERSTAT.ES](../../skills/seo-directory-submit/references/directories.md#hoverstates) |
 
-[查看全部 69 個目錄](../../skills/seo-directory-submit/references/directories.md) · [篩選準則（簡體中文）](../../docs/guide.zh-CN.md#如何筛选导航站)
+[查看全部 70 個目錄](../../skills/seo-directory-submit/references/directories.md) · [篩選準則（簡體中文）](../../docs/guide.zh-CN.md#如何筛选导航站)
 
-清單涵蓋 **6 個 API**、**18 份 Playwright 表單**和 **45 份由助理透過瀏覽器處理的表單**。實際可用的目錄取決於你的網站、平台現行規則和用戶端功能。
+清單涵蓋 **6 個 API**、**19 份 Playwright 表單**和 **45 份由助理透過瀏覽器處理的表單**。實際可用的目錄取決於你的網站、平台現行規則和用戶端功能。
 
 ## 私隱與限制
 

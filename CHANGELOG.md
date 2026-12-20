@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.7 (2026-12-20)
+
+- Added the Yesaas website form, bringing the catalog to 70 free routes.
+- Check both the profile and the exact domain search before submitting a single site. Skip subdomains other than www to avoid listing a different site.
+- Verify the public profile's canonical URL and primary website link independently of the submission receipt.
+
 ## 1.0.6 (2026-12-20)
 
 - Find Listed Startups products on a fresh install when the directory misses a domain search. Use a compact domain label as a search hint and confirm the website on the public record.

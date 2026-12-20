@@ -91,6 +91,7 @@ Client-browser rules describe fields and expected evidence. Confirm the exact cu
 | 67 | [デザインのこと](https://designnokoto.com/submit) | `designnokoto` | Client browser | reviewed | [check](https://designnokoto.com/policy) | mobile or studio | name, url | 7 | 2026-12-20 |
 | 68 | [Listed Startups](https://listedstartups.com/api/listings) | `listedstartups` | API | reviewed | [check](https://listedstartups.com/docs/agents) | tool or messaging-app | url, name, tagline, description, categories, slug | 1 | 2026-12-20 |
 | 69 | [Canopy Launches](https://canopystack.dev/launches) | `canopy` | Playwright | reviewed | [check](https://canopystack.dev/terms) | general | name, url, description, category | 1 | 2026-12-20 |
+| 70 | [Yesaas](https://yesaas.com/submit/) | `yesaas` | Playwright | reviewed | [check](https://yesaas.com/terms/) | general | host, name, description | 1 | 2026-12-20 |
 
 ## Provider instructions
 
@@ -516,3 +517,9 @@ Client-browser rules describe fields and expected evidence. Confirm the exact cu
 - Check `https://canopystack.dev/api/launches`
 - Receipt signal `^You['’]re listed\s*[—–-]\s*thanks for adding\s+\S`
 - Use the free form once for a project you can represent. Check only the documented public JSON feed for the target URL and a Canopy permalink. Only the newest 500 listings persist. The directory requests no indexing and marks links nofollow.
+
+### Yesaas
+
+- Check `https://yesaas.com/website/{host}/`
+- Receipt signal `^.+ reviews$`
+- Add one website only. No ratings, reviews, outreach or bulk submissions. Yesaas merges subdomains. Use a two-label domain with optional www and a factual description of at most 300 characters. Require both a missing profile and an empty exact domain search. Confirm a 303 redirect to the profile and verify its canonical URL and primary outbound link independently.

@@ -1,6 +1,6 @@
 import { pending } from './store.mjs'
 import { profile, authorizedHost } from './http.mjs'
-import { payload, send, verify } from './channels.mjs'
+import { payload, send, verify, yesaasHost } from './channels.mjs'
 import { Forms } from './forms.mjs'
 
 export function eligible(d,p) {
@@ -8,6 +8,8 @@ export function eligible(d,p) {
   if(authorizedHost(new URL(d.submit).hostname,p.host))return 'self_submission'
   if(!d.requires.every(rule=>rule.split(' or ').some(tag=>p.features.includes(tag))))return 'not_a_fit'
   if(d.id==='sitesontop')return ''
+  if(d.id==='yesaas' && !yesaasHost(p.host))return 'not_a_fit'
+  if(d.id==='yesaas' && p.description?.length>300)return 'insufficient_metadata'
   if(!p.name || ((d.fields.description || d.fields.tagline==='description') && !p.description))return 'insufficient_metadata'
   for(const field of ['feed','repository','docs','skillURL']){
     if(d.fields[field] && !p.references?.[field])return 'insufficient_metadata'
