@@ -57,7 +57,8 @@ async function pick(form,page,spec,p,id) {
   const choices=await field.locator('option:not([disabled])').evaluateAll(list=>
     list.filter(o=>o.value).map(o=>[o.value,o.textContent.trim()]))
   let value
-  if(id==='weblist') value=choices.find(([v])=>v==='selfhosted')?.[0]
+  if(id==='canopy' && p.features.includes('messaging-app'))value=choices.find(([,text])=>text==='Community')?.[0]
+  else if(id==='weblist') value=choices.find(([v])=>v==='selfhosted')?.[0]
   else {
     const chosen=choose(choices.map(o=>o[1]),p)
     if(!chosen)return false
@@ -132,8 +133,11 @@ export class Forms {
       if(await form.count()!==1)return {skip:'form_changed'}
       const action=await form.getAttribute('action')
       if(action && !origins.has(new URL(action,page.url()).origin))return {skip:'form_changed'}
+      if(d.id==='canopy' && (action!=='/launches' || (await form.getAttribute('method'))?.toLowerCase()!=='post'))
+        return {skip:'form_changed'}
       if(d.id==='indexall')await form.getByLabel('App',{exact:true}).check()
       const values={...p,tagline:p.description.slice(0,100),pitch:p.description}
+      if(d.id==='canopy')values.description=p.description.split(/(?<=[.!?。！？])\s+/)[0]
       for(const [key,spec] of Object.entries(d.fields)) {
         if(key==='category') {
           if(!await pick(form,page,spec,p,d.id))return {skip:'category_unavailable'}
@@ -162,7 +166,8 @@ export class Forms {
       const button=form.locator('button[type=submit],input[type=submit],button:not([type])').filter({visible:true})
       if(await button.count()!==1 || !await button.isEnabled())return {skip:'form_changed'}
       const label=await button.evaluate(b=>b.innerText||b.value)
-      if(!/submit|list (?:my|your)|suggest|send|提交|投稿|申请|收录/i.test(label) ||
+      const expected=d.id==='canopy'?/^List it\s*→?$/i:/submit|list (?:my|your)|suggest|send|提交|投稿|申请|收录/i
+      if(!expected.test(label.trim()) ||
         /pay|buy|boost|subscribe|checkout|购买|订阅|加急|登录|互换/i.test(label))return {skip:'unexpected_action'}
       const before=await page.locator('body').innerText()
       const gate=consentGate(before)

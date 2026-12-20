@@ -22,10 +22,10 @@ const publicUrl='https://techtools.cz/launchpad-api/tools/42'
 const opts=db=>({host,dirs:[first],db,action:'submit',getProfile:async()=>site,
   lookup:async()=>({result:'not_seen'}),api:async()=>accepted,forms:{close(){}}})
 
-test('catalog contains 67 distinct free routes with public evidence rules',()=>{
-  assert.equal(catalog.length,67)
-  assert.equal(new Set(catalog.map(d=>new URL(d.submit).hostname)).size,67)
-  assert.deepEqual(['api','form','agent'].map(mode=>catalog.filter(d=>d.mode===mode).length),[5,17,45])
+test('catalog contains 69 distinct free routes with public evidence rules',()=>{
+  assert.equal(catalog.length,69)
+  assert.equal(new Set(catalog.map(d=>new URL(d.submit).hostname)).size,69)
+  assert.deepEqual(['api','form','agent'].map(mode=>catalog.filter(d=>d.mode===mode).length),[6,18,45])
   assert.equal(new Set(catalog.map(x=>x.id)).size,catalog.length)
   for(const d of catalog){
     assert.match(d.id,/^[a-z0-9-]+$/)
@@ -506,4 +506,88 @@ test('a competing search hit, an invalid map or an interrupted lookup never auth
   }
   assert.equal(db.report(host,[d]).submitted,0)
   db.close()
+})
+
+const apiJSON=(value,status=200)=>({...json(value,status),headers:{'content-type':'application/json'}})
+
+test('Canopy confirms only the matching public feed record and its own permalink',async()=>{
+  const d=by('canopy'), url='https://canopystack.dev/launches/demolink01'
+  const item={name:'Demo',url:base,permalink:url}
+  const check=(entries,total=entries.length,proof='')=>verify(d,site,{},async link=>{
+    assert.equal(link,d.check)
+    return apiJSON({ok:true,total,entries})
+  },proof)
+  assert.deepEqual(await check([item]),{url})
+  assert.deepEqual(await check([{...item,url:'https://other.org/?link='+base}]),{result:'not_seen'})
+  for(const result of [await check([],1),await check([{...item,permalink:url+'?token=secret'}]),
+    await check([{...item,permalink:'https://elsewhere.org/launches/123'}]),await check([item],1,url+'2')])
+    assert.ok(!result.url && result.result!=='not_seen')
+  assert.equal(recognize(d,"You're listed — thanks for adding Demo.").state,'submitted')
+  assert.equal(recognize(d,"You're listed — thanks for adding Demo.","You're listed — thanks for adding Demo.").state,'uncertain')
+  assert.equal(eligible(d,{...site,description:''}),'insufficient_metadata')
+})
+
+test('Listed Startups validates identity before publication and verifies the public product separately',async()=>{
+  const d=by('listedstartups'),body=payload(d,site),item=body.listing
+  assert.equal(item.listing_type,'product')
+  assert.equal(item.slug,'demo')
+  assert.equal(item.url,base)
+  assert.equal(payload(d,{...site,description:''}),null)
+  assert.equal(eligible(d,{...site,features:['general']}),'not_a_fit')
+  const page='https://listedstartups.com/products/demo'
+  const valid={valid:true,identity_available:true,domain_available:true,existing_slug:null,
+    website:{status:200,normalized_domain:host,final_url:base}}
+  const receipt={status:'published',profile_url:'/products/demo',listing:item}
+  const timeout=await send(d,site,body,async()=>{throw Error('probe timeout')})
+  assert.equal(timeout.state,'skipped')
+  const limited=await send(d,site,body,async()=>apiJSON({},429))
+  assert.equal(limited.state,'limited')
+  const requests=[]
+  const sent=await send(d,site,body,async(url,o)=>{
+    requests.push(url)
+    assert.deepEqual(o.body.listing,item)
+    return url===d.submit+'/validate'?apiJSON(valid):apiJSON(receipt,201)
+  })
+  assert.deepEqual(requests,[d.submit+'/validate',d.submit])
+  assert.equal(sent.state,'submitted')
+  assert.equal(sent.ref,'demo')
+  for(const data of [{}, {...receipt,status:'draft'}, {...receipt,profile_url:'https://example.org/products/demo'},
+    {...receipt,listing:{...item,url:'https://other.org/'}}]){
+    const r=await send(d,site,body,async url=>url===d.submit?apiJSON(data,201):apiJSON(valid))
+    assert.equal(r.state,'uncertain')
+  }
+  const check=(entry,proof='')=>verify(d,site,sent,async url=>{
+    assert.equal(url,d.submit+'/demo')
+    return apiJSON({listing:entry})
+  },proof)
+  assert.deepEqual(await check(item),{url:page})
+  assert.ok(!(await check({...item,url:'https://other.org/'})).url)
+  assert.ok(!(await check({...item,listing_type:'company'})).url)
+  assert.ok(!(await check(item,page+'?secret=abc')).url)
+  for(const data of [{...valid,identity_available:false},{...valid,website:{...valid.website,final_url:'https://other.org/'}},{}]){
+    const r=await send(d,site,body,async url=>{
+      assert.equal(url,d.submit+'/validate')
+      return apiJSON(data)
+    })
+    assert.equal(r.state,'skipped')
+  }
+})
+
+test('An empty Listed Startups search and a validation conflict never create a second product',async()=>{
+  const d=by('listedstartups'),db=new Ledger(':memory:')
+  const empty=apiJSON({listings:[],total_count:0,has_more:false})
+  const item={...payload(d,site).listing,slug:'prior'}
+  const optsRun={...opts(db),dirs:[d],lookup:(dir,p,row)=>verify(dir,p,row,async url=>
+    url===d.submit+'/prior'?apiJSON({listing:item}):empty),
+    api:(dir,p,body)=>send(dir,p,body,async url=>{
+      assert.equal(url,d.submit+'/validate')
+      return apiJSON({valid:false,existing_slug:'prior',identity_available:false},409)
+    })}
+  try{
+    const result=await run(optsRun)
+    assert.equal(result.submitted,0)
+    assert.equal(db.get(host,d.id).state,'existing')
+    assert.equal(db.get(host,d.id).listing,'https://listedstartups.com/products/prior')
+    await run({...optsRun,api:()=>assert.fail('resubmission')})
+  }finally{db.close()}
 })

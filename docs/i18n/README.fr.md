@@ -6,15 +6,15 @@
 </p>
 
 <p align="center">
-  <a href="../../skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-67-087F71" alt="Annuaires"></a>
-  <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.4-4C6380" alt="Version"></a>
+  <a href="../../skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-69-087F71" alt="Annuaires"></a>
+  <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.5-4C6380" alt="Version"></a>
   <a href="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml"><img src="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg" alt="Tests"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="Licence"></a>
 </p>
 
 **Proposez votre site à des annuaires gratuits en une seule demande et vérifiez où il apparaît.**
 
-Donnez votre nom de domaine à Codex, Claude Code ou Cursor. L’agent sélectionne les annuaires pertinents parmi [67 annuaires](../../skills/seo-directory-submit/references/directories.md), remplit les formulaires à partir de votre page d’accueil publique et vous fournit des liens vérifiables.
+Donnez votre nom de domaine à Codex, Claude Code ou Cursor. L’agent sélectionne les annuaires pertinents parmi [69 annuaires](../../skills/seo-directory-submit/references/directories.md), remplit les formulaires à partir de votre page d’accueil publique et vous fournit des liens vérifiables.
 
 Aucun compte sur les annuaires, aucune adresse e-mail ni clé d’API à fournir. Reprenez là où vous en étiez sans tenir de tableau de suivi.
 
@@ -76,9 +76,9 @@ L’agent tient compte de la langue, du thème et des fonctionnalités. Cliquez 
 | Site en chinois | [中文导航](../../skills/seo-directory-submit/references/directories.md#中文导航), [35 导航](../../skills/seo-directory-submit/references/directories.md#35-导航), [星云导航](../../skills/seo-directory-submit/references/directories.md#星云导航) |
 | Création web | [Navbar Gallery](../../skills/seo-directory-submit/references/directories.md#navbar-gallery), [Footer](../../skills/seo-directory-submit/references/directories.md#footer), [HOVERSTAT.ES](../../skills/seo-directory-submit/references/directories.md#hoverstates) |
 
-[Voir les 67 annuaires](../../skills/seo-directory-submit/references/directories.md) · [Critères de sélection (en anglais)](../../docs/guide.md#directory-selection)
+[Voir les 69 annuaires](../../skills/seo-directory-submit/references/directories.md) · [Critères de sélection (en anglais)](../../docs/guide.md#directory-selection)
 
-Le catalogue comprend **5 API**, **17 formulaires traités avec Playwright** et **45 formulaires gérés dans le navigateur de l’agent**. Les possibilités dépendent de votre site, des règles en vigueur et des outils disponibles.
+Le catalogue comprend **6 API**, **18 formulaires traités avec Playwright** et **45 formulaires gérés dans le navigateur de l’agent**. Les possibilités dépendent de votre site, des règles en vigueur et des outils disponibles.
 
 ## Confidentialité et limites
 

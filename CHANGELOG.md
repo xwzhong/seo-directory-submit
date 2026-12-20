@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.5 (2026-12-20)
+
+- Added Listed Startups and Canopy Launches for a total of 69 free routes.
+- Check product identity before publishing to Listed Startups, even if domain search is empty. Verify the public product independently.
+- Verify Canopy permalinks against its public API. Canopy keeps the latest 500 listings.
+
 ## 1.0.4 (2026-12-20)
 
 - Added the Listicle API and four browser routes for Site Stumble, Startup Alternatives, Bazhong and デザインのこと. The catalog now includes 67 directories.

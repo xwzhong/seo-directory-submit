@@ -1461,5 +1461,55 @@
     "fee": "reviewed",
     "consent": "check",
     "terms": "https://designnokoto.com/policy"
+  },
+  {
+    "id": "listedstartups",
+    "name": "Listed Startups",
+    "mode": "api",
+    "submit": "https://listedstartups.com/api/listings",
+    "requires": [
+      "tool or messaging-app"
+    ],
+    "fields": {
+      "url": "url",
+      "name": "name",
+      "tagline": "description",
+      "description": "description",
+      "categories": "category",
+      "slug": "name"
+    },
+    "check": "https://listedstartups.com/api/listings?q={host}",
+    "path": "^/products/[a-z0-9-]+$",
+    "receipt": "201 published with the same product, website and canonical product path.",
+    "verification": "Publish a web product from public facts only. Search and validate before publishing. Do not claim an owner or parent, upload media, or send personal details. Confirm the published product via its public listing API, even when domain search is empty.",
+    "days": 1,
+    "reviewed": "2026-12-20",
+    "fee": "reviewed",
+    "consent": "check",
+    "terms": "https://listedstartups.com/docs/agents"
+  },
+  {
+    "id": "canopy",
+    "name": "Canopy Launches",
+    "mode": "form",
+    "submit": "https://canopystack.dev/launches",
+    "requires": [
+      "general"
+    ],
+    "fields": {
+      "name": "name",
+      "url": "url",
+      "description": "tagline",
+      "category": "category"
+    },
+    "check": "https://canopystack.dev/api/launches",
+    "path": "^/launches/[a-z0-9]+$",
+    "receipt": "^You['’]re listed\\s*[—–-]\\s*thanks for adding\\s+\\S",
+    "verification": "Use the free form once for a project you can represent. Check only the documented public JSON feed for the target URL and a Canopy permalink. Only the newest 500 listings persist. The directory requests no indexing and marks links nofollow.",
+    "days": 1,
+    "reviewed": "2026-12-20",
+    "fee": "reviewed",
+    "consent": "check",
+    "terms": "https://canopystack.dev/terms"
   }
 ]

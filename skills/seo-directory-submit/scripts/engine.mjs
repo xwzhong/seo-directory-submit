@@ -72,7 +72,8 @@ export async function run({host,dirs,db,action,now=new Date(),getProfile=profile
         }
         const saved=db.finish(host,d,result)
         if(saved?.state==='submitted')acceptedThisRun++
-        if(saved && ['submitted','uncertain'].includes(saved.state) && saved.reason!=='rate_limited' && !result.wait){
+        const conflict=saved?.reason==='possible_duplicate' && saved.ref
+        if(saved && (conflict || ['submitted','uncertain'].includes(saved.state)) && saved.reason!=='rate_limited' && !result.wait){
           db.checked(host,d,await lookup(d,p,saved))
         }
       } catch {

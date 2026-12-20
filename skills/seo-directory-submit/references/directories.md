@@ -89,11 +89,13 @@ Client-browser rules describe fields and expected evidence. Confirm the exact cu
 | 65 | [巴中信息港 · 自动秒收录网站目录](https://www.bazhong.cc/submit/) | `bazhong` | Client browser | stated | check | zh or zh-alternate | url | 5 | 2026-12-20 |
 | 66 | [Startup Alternatives](https://startupalternatives.com/submit) | `startupalternatives` | Client browser | reviewed | [display](https://startupalternatives.com/terms) | tool or messaging-app | name, url, tagline, category | 7 | 2026-12-20 |
 | 67 | [デザインのこと](https://designnokoto.com/submit) | `designnokoto` | Client browser | reviewed | [check](https://designnokoto.com/policy) | mobile or studio | name, url | 7 | 2026-12-20 |
+| 68 | [Listed Startups](https://listedstartups.com/api/listings) | `listedstartups` | API | reviewed | [check](https://listedstartups.com/docs/agents) | tool or messaging-app | url, name, tagline, description, categories, slug | 1 | 2026-12-20 |
+| 69 | [Canopy Launches](https://canopystack.dev/launches) | `canopy` | Playwright | reviewed | [check](https://canopystack.dev/terms) | general | name, url, description, category | 1 | 2026-12-20 |
 
 ## Provider instructions
 
 - [TuringLinks terms](https://turinglinks.com/terms) prohibit automated bulk submissions. Only a single relevant URL is in scope. Follow its [crawler rules](https://turinglinks.com/robots.txt).
-- See the public instructions for [TechTools](https://techtools.cz/launchpad-api/docs), [PromoteIndex](https://promoteindex.com/agents), [Seventh Feed](https://seventhfeed.com/submit) and [Listicle](https://listicle.fulinlabs.com/skill.md).
+- See the public instructions for [TechTools](https://techtools.cz/launchpad-api/docs), [PromoteIndex](https://promoteindex.com/agents), [Seventh Feed](https://seventhfeed.com/submit), [Listicle](https://listicle.fulinlabs.com/skill.md), [Listed Startups](https://listedstartups.com/docs/agents) and [Canopy](https://canopystack.dev/docs).
 - [Add-Page rules](https://www.add-page.com/statute.php) exclude link collections. Leave optional notifications blank on The Free Tools Directory and Odd Sites.
 - Never use a paid tier or provide contact information. Skip forms that acquire a new requirement or forbid the action.
 
@@ -502,3 +504,15 @@ Client-browser rules describe fields and expected evidence. Confirm the exact cu
 - Check `https://designnokoto.com/?s={host}`
 - Receipt signal `After final confirmation, /submit/complete displays both 送信完了 and 推薦ありがとうございます.`
 - Submit original web design only. Exclude ads and template sites. Check the gallery by name and domain. Omit email, studio and optional comments. Review the preview, then send once. Check weekly. Confirm the primary website URL on a public design detail page.
+
+### Listed Startups
+
+- Check `https://listedstartups.com/api/listings?q={host}`
+- Receipt signal `201 published with the same product, website and canonical product path.`
+- Publish a web product from public facts only. Search and validate before publishing. Do not claim an owner or parent, upload media, or send personal details. Confirm the published product via its public listing API, even when domain search is empty.
+
+### Canopy Launches
+
+- Check `https://canopystack.dev/api/launches`
+- Receipt signal `^You['’]re listed\s*[—–-]\s*thanks for adding\s+\S`
+- Use the free form once for a project you can represent. Check only the documented public JSON feed for the target URL and a Canopy permalink. Only the newest 500 listings persist. The directory requests no indexing and marks links nofollow.

@@ -6,15 +6,15 @@
 </p>
 
 <p align="center">
-  <a href="../../skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-67-087F71" alt="Verzeichnisse"></a>
-  <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.4-4C6380" alt="Version"></a>
+  <a href="../../skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-69-087F71" alt="Verzeichnisse"></a>
+  <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.5-4C6380" alt="Version"></a>
   <a href="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml"><img src="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg" alt="Tests"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="Lizenz"></a>
 </p>
 
 **Mit einer Anfrage deine Website bei kostenlosen Verzeichnissen anmelden und veröffentlichte Einträge prüfen.**
 
-Gib Codex, Claude Code oder Cursor deine Domain. Dein Agent sucht aus [67 Verzeichnissen](../../skills/seo-directory-submit/references/directories.md) passende Angebote heraus, füllt die Formulare anhand deiner öffentlichen Startseite aus und liefert dir überprüfbare Links.
+Gib Codex, Claude Code oder Cursor deine Domain. Dein Agent sucht aus [69 Verzeichnissen](../../skills/seo-directory-submit/references/directories.md) passende Angebote heraus, füllt die Formulare anhand deiner öffentlichen Startseite aus und liefert dir überprüfbare Links.
 
 Du brauchst weder Konten bei den Verzeichnissen noch eine E-Mail-Adresse oder API-Schlüssel. Du kannst jederzeit weitermachen, ohne selbst eine Tabelle zu führen.
 
@@ -76,9 +76,9 @@ Der Agent wählt nach Sprache, Thema und Funktionen aus. Klicke auf einen Namen,
 | Chinesischsprachige Website | [中文导航](../../skills/seo-directory-submit/references/directories.md#中文导航), [35 导航](../../skills/seo-directory-submit/references/directories.md#35-导航), [星云导航](../../skills/seo-directory-submit/references/directories.md#星云导航) |
 | Webdesign | [Navbar Gallery](../../skills/seo-directory-submit/references/directories.md#navbar-gallery), [Footer](../../skills/seo-directory-submit/references/directories.md#footer), [HOVERSTAT.ES](../../skills/seo-directory-submit/references/directories.md#hoverstates) |
 
-[Alle 67 Verzeichnisse](../../skills/seo-directory-submit/references/directories.md) · [Auswahlkriterien (Englisch)](../../docs/guide.md#directory-selection)
+[Alle 69 Verzeichnisse](../../skills/seo-directory-submit/references/directories.md) · [Auswahlkriterien (Englisch)](../../docs/guide.md#directory-selection)
 
-Der Katalog enthält **5 APIs**, **17 Playwright-Formulare** und **45 Formulare für den Browser des Agenten**. Die verfügbaren Optionen hängen von deiner Website, den aktuellen Regeln und den Werkzeugen deines Agenten ab.
+Der Katalog enthält **6 APIs**, **18 Playwright-Formulare** und **45 Formulare für den Browser des Agenten**. Die verfügbaren Optionen hängen von deiner Website, den aktuellen Regeln und den Werkzeugen deines Agenten ab.
 
 ## Datenschutz und Grenzen
 

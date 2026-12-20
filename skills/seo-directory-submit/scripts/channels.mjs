@@ -207,9 +207,65 @@ async function checkEditorial(d,p,row,get,proof) {
   return candidates.size?held:absent
 }
 
+// Canopy publishes the entire (rolling) directory through its documented JSON API.
+async function checkCanopy(d,p,get,proof) {
+  const r=await get(d.check,{redirects:0})
+  if(r.status===429)return busy(r)
+  const data=r.status===200 && responseJSON(r)
+  if(data?.ok!==true || !Array.isArray(data.entries) || data.total!==data.entries.length)return unknown
+  for(const entry of data.entries){
+    if(typeof entry?.url!=='string')return unknown
+    if(!target(entry.url,p))continue
+    const url=detailURL(d,entry.permalink)
+    if(!url || url!==entry.permalink || typeof entry.name!=='string' || !entry.name.trim() || (proof && proof!==url))return unknown
+    return {url}
+  }
+  return absent
+}
+
+function matchesProduct(entry,p,ref) {
+  return entry?.listing_type==='product' && entry.slug===ref && target(entry.url,p)
+}
+
+async function checkStartup(d,p,row,get,proof) {
+  const detail=proof || row.listing
+  let ref=row.ref
+  if(detail){
+    if(detailURL(d,detail)!==detail)return unknown
+    ref=new URL(detail).pathname.split('/').pop()
+  }
+  // A freshly published product may be found by name before domain search catches up.
+  if(!ref){
+    const queries=[checkURL(d,p)]
+    if(p.name)queries.push(d.submit+'?q='+encodeURIComponent(p.name))
+    for(const query of queries){
+      const r=await get(query,{redirects:0})
+      if(r.status===429)return busy(r)
+      const data=r.status===200 && responseJSON(r)
+      if(!Array.isArray(data?.listings) || data.listings.some(x=>typeof x?.slug!=='string'))return unknown
+      const item=data.listings.find(x=>target(x?.url,p))
+      if(item){
+        if(item.listing_type!=='product' || !slug(item.slug))return held
+        ref=item.slug
+        break
+      }
+      if(data.has_more!==false || data.total_count!==data.listings.length)return unknown
+    }
+    if(!ref)return absent
+  }
+  if(!slug(ref))return unknown
+  const r=await get(d.submit+'/'+ref,{redirects:0})
+  if(r.status===429)return busy(r)
+  const url=detailURL(d,'/products/'+ref)
+  if(!url || r.status!==200 || !matchesProduct(responseJSON(r)?.listing,p,ref))return held
+  return {url}
+}
+
 export async function verify(d,p,row={},get=http,proof='') {
   try {
     if(d.id==='sitesontop')return await checkSitesOnTop(d,p,get,proof)
+    if(d.id==='canopy')return await checkCanopy(d,p,get,proof)
+    if(d.id==='listedstartups')return await checkStartup(d,p,row,get,proof)
     if(editorial.has(d.id))return await checkEditorial(d,p,row,get,proof)
     if(proof) {
       const r=await get(within(d,proof))
@@ -291,6 +347,18 @@ export async function verify(d,p,row={},get=http,proof='') {
 
 export function payload(d,p) {
   if(d.id==='sitesontop')return {domain:p.host}
+  if(d.id==='listedstartups'){
+    const description=p.description?.trim()
+    const ref=p.name?.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
+    if(!description || !slug(ref) || ref.length<2 || ref.length>80)return null
+    const tagline=description.split(/(?<=[.!?。！？])\s+/)[0]
+    if(tagline.length>160)return null
+    const category=({ai:'AI',development:'Developer Tools',design:'Design',productivity:'Productivity',
+      software:'Software'})[p.category] || (p.features.includes('messaging-app')?'Communication':'')
+    if(!category)return null
+    return {listing:{listing_type:'product',name:p.name,slug:ref,url:p.url,tagline,description,
+      categories:[category],type_data:{platforms:['web']}},attribution:{agent_name:'SEO Directory Submit'}}
+  }
   if(d.id==='listicle'){
     const description=p.description?.trim()||''
     const tagline=description.split(/(?<=[.!?。！？])\s+/)[0]
@@ -311,6 +379,23 @@ export function payload(d,p) {
 
 export async function send(d,p,body,post=http,save=saveKey) {
   if(d.id==='sitesontop')return submitSitesOnTop(d,p,post)
+  if(d.id==='listedstartups'){
+    // Validation does not publish. Do not send on a conflict, redirect or ambiguous probe.
+    let probe
+    try {
+      probe=await post(d.submit+'/validate',{body:{listing:body.listing},timeout:20000,redirects:0})
+    } catch {
+      return {state:'skipped',reason:'validation_failed'}
+    }
+    if(probe.status===429)return {state:'limited',reason:'rate_limited',wait:delay(probe)}
+    const v=responseJSON(probe)
+    if(probe.status===409 || (probe.status===200 &&
+       (v?.identity_available===false || v?.domain_available===false || v?.existing_slug)))
+      return {state:'skipped',reason:'possible_duplicate',ref:slug(v?.existing_slug)?v.existing_slug:''}
+    if(probe.status!==200 || v?.valid!==true || v.identity_available!==true || v.domain_available!==true ||
+       v.website?.status!==200 || !target(v.website.final_url,p) || !authorizedHost(v.website.normalized_domain,p.host))
+      return {state:'skipped',reason:'validation_failed'}
+  }
   const r=await post(d.submit,{body,timeout:20000,redirects:0,
     headers:d.id==='promoteindex'?agentHeaders:{}})
   const data=json(r)
@@ -327,6 +412,13 @@ export async function send(d,p,body,post=http,save=saveKey) {
     return uncertain
   }
   if(!data || r.status!==201) return uncertain
+  if(d.id==='listedstartups'){
+    const ref=body.listing.slug
+    const url=detailURL(d,'/products/'+ref)
+    if(!responseJSON(r) || !url || data.status!=='published' || !matchesProduct(data.listing,p,ref) ||
+       detailURL(d,data.profile_url)!==url)return uncertain
+    return {state:'submitted',reason:'published',ref}
+  }
   let key,ref=''
   if(d.id==='listicle'){
     const hasId=(typeof data.id==='string' && data.id.trim()) || (Number.isSafeInteger(data.id) && data.id>0)
