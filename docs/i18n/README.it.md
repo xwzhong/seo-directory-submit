@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="../../skills/seo-directory-submit/references/directories.md"><img src="https://img.shields.io/badge/directories-69-087F71" alt="Directory"></a>
-  <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.5-4C6380" alt="Versione"></a>
+  <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.6-4C6380" alt="Versione"></a>
   <a href="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml"><img src="https://github.com/xwzhong/seo-directory-submit/actions/workflows/ci.yml/badge.svg" alt="Test"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="Licenza"></a>
 </p>

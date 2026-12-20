@@ -236,8 +236,16 @@ async function checkStartup(d,p,row,get,proof) {
   }
   // A freshly published product may be found by name before domain search catches up.
   if(!ref){
-    const queries=[checkURL(d,p)]
-    if(p.name)queries.push(d.submit+'?q='+encodeURIComponent(p.name))
+    const queries=new Set([checkURL(d,p)])
+    // Read-only checks have no homepage metadata. Use the first label as a search
+    // hint only. Both the search hit and the public product must point to the site.
+    const label=p.host.replace(/^www\./,'').split('.')[0]
+    if(!label.startsWith('xn--')){
+      const hint=label.replace(/-/g,'')
+      if(hint.length>=3)queries.add(d.submit+'?q='+encodeURIComponent(hint))
+    }
+    if(p.name)queries.add(d.submit+'?q='+encodeURIComponent(p.name))
+    let incomplete=false
     for(const query of queries){
       const r=await get(query,{redirects:0})
       if(r.status===429)return busy(r)
@@ -249,9 +257,9 @@ async function checkStartup(d,p,row,get,proof) {
         ref=item.slug
         break
       }
-      if(data.has_more!==false || data.total_count!==data.listings.length)return unknown
+      if(data.has_more!==false || data.total_count!==data.listings.length)incomplete=true
     }
-    if(!ref)return absent
+    if(!ref)return incomplete?unknown:absent
   }
   if(!slug(ref))return unknown
   const r=await get(d.submit+'/'+ref,{redirects:0})

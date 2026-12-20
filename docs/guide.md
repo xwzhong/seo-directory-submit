@@ -31,7 +31,7 @@ For a local checkout, run `npx skills add . -g` in the repository root.
 ### WorkBuddy
 
 1. Download [the v1.0.2 skill ZIP](https://github.com/xwzhong/seo-directory-submit/releases/download/v1.0.2/seo-directory-submit-v1.0.2.zip) and its [SHA-256 checksum](https://github.com/xwzhong/seo-directory-submit/releases/download/v1.0.2/seo-directory-submit-v1.0.2.zip.sha256) from the release.
-2. Compare the digest and check that the ZIP contains `SKILL.md` at its root. To build v1.0.5 from this checkout, run `python scripts/package.py` with Python 3.10+ in the repository root. The command produces `dist/seo-directory-submit-v1.0.5.zip` and its `.sha256` file.
+2. Compare the digest and check that the ZIP contains `SKILL.md` at its root. To build v1.0.6 from this checkout, run `python scripts/package.py` with Python 3.10+ in the repository root. The command produces `dist/seo-directory-submit-v1.0.6.zip` and its `.sha256` file.
 3. In WorkBuddy, open **技能 → 添加技能 → 上传技能** and select the skill ZIP. See [WorkBuddy’s upload guide](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market).
 
 ### Manual copy

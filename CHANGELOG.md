@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.6 (2026-12-20)
+
+- Find Listed Startups products on a fresh install when the directory misses a domain search. Use a compact domain label as a search hint and confirm the website on the public record.
+
 ## 1.0.5 (2026-12-20)
 
 - Added Listed Startups and Canopy Launches for a total of 69 free routes.

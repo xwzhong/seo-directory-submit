@@ -591,3 +591,23 @@ test('An empty Listed Startups search and a validation conflict never create a s
     await run({...optsRun,api:()=>assert.fail('resubmission')})
   }finally{db.close()}
 })
+
+test('Listed Startups can find a hyphenated domain with no saved record or product name',async()=>{
+  const d=by('listedstartups'),p={host:'sample-project.org',url:'https://sample-project.org/'}
+  const other={slug:'other',listing_type:'product',url:'https://unrelated.org/'}
+  const item={slug:'sampleproject',listing_type:'product',url:p.url}
+  const search=listings=>apiJSON({listings,total_count:listings.length,has_more:false})
+  const calls=[]
+  const result=await verify(d,p,{},async link=>{
+    calls.push(link)
+    if(link===d.submit+'?q=sample-project.org')return search([])
+    if(link===d.submit+'?q=sampleproject')return search([other,item])
+    if(link===d.submit+'/sampleproject')return apiJSON({listing:item})
+    assert.fail('unexpected request')
+  })
+  assert.equal(calls.length,3)
+  assert.deepEqual(result,{url:'https://listedstartups.com/products/sampleproject'})
+  assert.deepEqual(await verify(d,p,{},async()=>search([other])),{result:'not_seen'})
+  const partial=apiJSON({listings:[other],total_count:12,has_more:true})
+  assert.deepEqual(await verify(d,p,{},async()=>partial),{result:'unavailable'})
+})
